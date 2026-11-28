@@ -5,13 +5,17 @@ import type { PropsSurface } from '@/app/shared/types/props/surface.props';
 import type { PropsSizeVariant } from '@/app/shared/types/props/size.props';
 import type { PropsAppText } from '@/app/shared/components/elements/typography/AppText.vue';
 import type { PropsDisabled } from '@/app/shared/types/props/interaction.props';
-import { computed } from 'vue';
+import type { PropsInput } from '@/app/shared/types/props/input.props';
+import { computed, ref } from 'vue';
 import AppText from '@/app/shared/components/elements/typography/AppText.vue';
 import AppIcon from '@/app/shared/components/elements/media/AppIcon.vue';
 import type { PropsAppIcon } from '@/app/shared/components/elements/media/AppIcon.vue';
-import AppInteractionScale from '@/app/shared/components/effects/interaction/AppInteractionScale.vue';
 import { useControlSize } from '@/app/shared/composables/style/useControlSize';
 import { LibStyle } from '@/core/lib/style';
+import { Input } from '@/core/input';
+import type { iInputTargetEvent } from '@/core/input';
+import { useInputTarget } from '@/app/shared/composables/input/useInputTarget';
+import { useInputOptions } from '@/app/shared/composables/input/useInputOptions';
 
 import type { tBaseSizeVariant } from '@/app/shared/styles/contracts/base';
 import { resolveColorValue, type tColorValue } from '@/app/shared/styles/contracts/color.contract';
@@ -34,7 +38,7 @@ export type tAppButtonIconOptions = {
 
 export type tAppButtonTextOptions = Pick<PropsAppText, 'text' | 'color' | 'fontSize' | 'fontWeight' | 'uppercase' | 'lineHeight'>;
 
-export interface PropsAppButton extends PropsWidth, PropsPadding, PropsSurface, PropsSizeVariant, PropsDisabled {
+export interface PropsAppButton extends PropsWidth, PropsPadding, PropsSurface, PropsSizeVariant, PropsDisabled, PropsInput {
   optionsText?: tAppButtonTextOptions;
   optionsIcon?: tAppButtonIconOptions;
   textColor?: tColorValue;
@@ -48,6 +52,7 @@ const props = withDefaults(defineProps<PropsAppButton>(), {
   textColor: undefined,
   ariaLabel: undefined,
   variant: 'primary',
+  input: undefined,
   size: 'middle',
   width: 'auto',
   maxWidth: '100%',
@@ -61,31 +66,42 @@ const props = withDefaults(defineProps<PropsAppButton>(), {
   disabled: false,
 });
 
-defineEmits<{
-  click: [event: MouseEvent];
+const emit = defineEmits<{
+  click: [event: iInputTargetEvent];
 }>();
+
+const buttonElement = ref<HTMLButtonElement | null>(null);
+const { inputFocus, inputAction } = useInputOptions(props);
+
+useInputTarget(buttonElement, inputAction, (event) => {
+  if (event.phase === 'release' && !props.disabled) emit('click', event);
+});
 
 const VARIANT_MAP: Record<
   tAppButtonVariant,
   {
     backgroundColor: tColorValue;
     borderColor: tColorValue;
+    focusBorderColor: tColorValue;
     textColor: tColorValue;
   }
 > = {
   primary: {
     backgroundColor: 'primary',
     borderColor: 'primary',
+    focusBorderColor: 'on-primary',
     textColor: 'on-primary',
   },
   secondary: {
     backgroundColor: 'surface-primary',
     borderColor: 'border-contrast',
+    focusBorderColor: 'error',
     textColor: 'text-primary',
   },
   danger: {
     backgroundColor: 'error-background',
     borderColor: 'error',
+    focusBorderColor: 'border-contrast',
     textColor: 'error-text',
   },
 };
@@ -123,14 +139,12 @@ const buttonSurface = computed(() =>
 const buttonTextColor = computed(() => resolveColorValue(props.textColor ?? variantConfig.value.textColor));
 const buttonFontSize = computed(() => resolveFontSizeValue(fontSize.value));
 
-const interactionStyle = computed(() => ({
+const buttonStyle = computed(() => ({
   width: LibStyle.toSizeValue(props.width),
   maxWidth: LibStyle.toSizeValue(props.maxWidth),
-}));
-
-const buttonStyle = computed(() => ({
   '--cp-button-background-color': buttonSurface.value.backgroundColor,
   '--cp-button-border-color': buttonSurface.value.borderColor,
+  '--cp-button-focus-border-color': resolveColorValue(variantConfig.value.focusBorderColor),
   '--cp-button-text-color': buttonTextColor.value,
   '--cp-button-border-width': buttonSurface.value.borderWidth,
   '--cp-button-border-style': buttonSurface.value.borderStyle,
@@ -149,39 +163,40 @@ const buttonClass = computed(() => [
   {
     'app-button--icon-only': !props.optionsText?.text && Boolean(props.optionsIcon),
     'app-button--icon-end': props.optionsIcon?.position === 'end',
+    'app-button--danger': props.variant === 'danger',
   },
 ]);
 </script>
 
 <template>
-  <AppInteractionScale :disabled="disabled" :style="interactionStyle">
-    <button
-      :class="buttonClass"
-      :style="buttonStyle"
-      :disabled="disabled"
-      :aria-label="ariaLabel"
-      type="button"
-      @click="$emit('click', $event)"
-    >
-      <span class="app-button__content">
-        <AppIcon v-if="optionsIcon" class="app-button__icon" :group="optionsIcon.group" :icon="optionsIcon.icon" v-bind="iconStyle" />
+  <button
+    ref="buttonElement"
+    v-bind="inputFocus ? { [Input.Attributes.Focus]: '' } : {}"
+    :class="buttonClass"
+    :style="buttonStyle"
+    :disabled="disabled"
+    :aria-label="ariaLabel"
+    type="button"
+    @keydown.space.prevent
+  >
+    <span class="app-button__content">
+      <AppIcon v-if="optionsIcon" class="app-button__icon" :group="optionsIcon.group" :icon="optionsIcon.icon" v-bind="iconStyle" />
 
-        <AppText
-          v-if="optionsText?.text"
-          class="app-button__text"
-          :text="optionsText.text"
-          tag="span"
-          :color="optionsText?.color ?? 'inherit'"
-          :font-size="optionsText?.fontSize ?? 'inherit'"
-          :font-weight="optionsText?.fontWeight ?? 'medium'"
-          :uppercase="optionsText?.uppercase ?? true"
-          :ellipsis="true"
-          :max-lines="1"
-          :line-height="optionsText?.lineHeight ?? 'tight'"
-        />
-      </span>
-    </button>
-  </AppInteractionScale>
+      <AppText
+        v-if="optionsText?.text"
+        class="app-button__text"
+        :text="optionsText.text"
+        tag="span"
+        :color="optionsText?.color ?? 'inherit'"
+        :font-size="optionsText?.fontSize ?? 'inherit'"
+        :font-weight="optionsText?.fontWeight ?? 'medium'"
+        :uppercase="optionsText?.uppercase ?? true"
+        :ellipsis="true"
+        :max-lines="1"
+        :line-height="optionsText?.lineHeight ?? 'tight'"
+      />
+    </span>
+  </button>
 </template>
 
 <style scoped>
@@ -205,27 +220,39 @@ const buttonClass = computed(() => [
   user-select: none;
   appearance: none;
   -webkit-tap-highlight-color: transparent;
+  transform: scale(1);
+  transform-origin: center;
+  backface-visibility: hidden;
   transition:
     background-color var(--app-motion-duration-base) var(--app-motion-ease-default),
     border-color var(--app-motion-duration-base) var(--app-motion-ease-default),
     color var(--app-motion-duration-base) var(--app-motion-ease-default),
-    box-shadow var(--app-motion-duration-base) var(--app-motion-ease-default);
+    box-shadow var(--app-motion-duration-base) var(--app-motion-ease-default),
+    transform var(--app-motion-duration-fast) var(--app-motion-ease-enter);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .app-button:not(:disabled):hover {
-    background: color-mix(in srgb, var(--cp-button-background-color) 90%, var(--cp-button-border-color));
-    box-shadow: 0 0 0 var(--app-border-width-medium) color-mix(in srgb, var(--cp-button-border-color) 16%, transparent);
-  }
+.app-button:not(:disabled):focus {
+  border-color: var(--cp-button-focus-border-color);
+  background: color-mix(in srgb, var(--cp-button-background-color) 90%, var(--cp-button-border-color));
+}
+
+.app-button--danger:not(:disabled) {
+  border-color: var(--cp-button-focus-border-color);
+  background: color-mix(in srgb, var(--cp-button-background-color) 90%, var(--cp-button-border-color));
+}
+
+.app-button--danger:not(:disabled):focus {
+  border-color: var(--cp-button-border-color);
+  background: var(--cp-button-background-color);
 }
 
 .app-button:not(:disabled):active {
   background: color-mix(in srgb, var(--cp-button-background-color) 82%, var(--cp-button-border-color));
+  transform: scale(0.97);
 }
 
-.app-button:focus-visible {
-  outline: var(--app-border-width-medium) var(--app-border-style-solid) var(--app-color-primary);
-  outline-offset: 2px;
+.app-button--danger:not(:disabled):focus:active {
+  background: color-mix(in srgb, var(--cp-button-background-color) 82%, var(--cp-button-border-color));
 }
 
 .app-button:disabled {
@@ -262,5 +289,14 @@ const buttonClass = computed(() => [
   flex: 0 0 auto;
   max-width: 100%;
   max-height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-button,
+  .app-button:not(:disabled):focus,
+  .app-button:not(:disabled):active {
+    transform: none;
+    transition: none;
+  }
 }
 </style>

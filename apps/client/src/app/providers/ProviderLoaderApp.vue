@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import { nextTick, watch } from 'vue';
+import { nextTick, ref, watch } from 'vue';
 import { useLoaderProvider } from '@/app/overlay/loader/composables/useLoaderProvider';
 import { useEventListener } from '@/app/shared/composables/dom/useEventListener';
 import WidgetLoaderApp from '@/app/overlay/loader/widgets/WidgetLoaderApp.vue';
+import { useInputLayer } from '@/app/shared/composables/input/useInputLayer';
+import { UI_INPUT_LAYER_PRIORITY } from '@/app/shared/constants/input/uiInput.const';
 
 const loader = useLoaderProvider();
+const loaderElement = ref<HTMLElement | null>(null);
+useInputLayer(loaderElement, { active: loader.isInputBlocked, priority: UI_INPUT_LAYER_PRIORITY.loader });
 
 const LOADER_ROOT_SELECTOR = '[data-app-loader-root]';
 const FOCUSABLE_SELECTOR =
@@ -94,8 +98,11 @@ watch(
     }
 
     await nextTick();
-    getLoaderRoot()?.focus({ preventScroll: true });
+    if (!loader.isVisible.value) return;
+    loaderElement.value = getLoaderRoot();
+    loaderElement.value?.focus({ preventScroll: true });
   },
+  { immediate: true },
 );
 
 useEventListener(document, 'keydown', handleDocumentKeydown, {

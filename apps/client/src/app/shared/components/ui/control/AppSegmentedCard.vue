@@ -4,13 +4,17 @@ import type { PropsPadding, PropsGap } from '@/app/shared/types/props/spacing.pr
 import type { PropsBorderRadius } from '@/app/shared/types/props/surface.props';
 import type { PropsSizeVariant } from '@/app/shared/types/props/size.props';
 import type { PropsDisabled, PropsSelectionFeedback } from '@/app/shared/types/props/interaction.props';
+import type { PropsInput } from '@/app/shared/types/props/input.props';
 import { computed } from 'vue';
 import AppImage from '@/app/shared/components/elements/media/AppImage.vue';
 import AppText from '@/app/shared/components/elements/typography/AppText.vue';
 import type { PropsAppText } from '@/app/shared/components/elements/typography/AppText.vue';
 import { useSelectionFeedback } from '@/app/shared/composables/interaction/useSelectionFeedback';
+import { useInputTargets } from '@/app/shared/composables/input/useInputTargets';
+import { useInputOptions } from '@/app/shared/composables/input/useInputOptions';
 import { useAppThemeMode } from '@/app/shared/composables/system/useAppThemeMode';
 import { LibStyle } from '@/core/lib/style';
+import { Input } from '@/core/input';
 import type { tStyleSizeValue } from '@/core/lib/style';
 import type { tBaseSizeVariant } from '@/app/shared/styles/contracts/base';
 import {
@@ -40,7 +44,7 @@ export interface iAppSegmentedCardOption {
 }
 
 export interface PropsAppSegmentedCard
-  extends PropsWidth, PropsPadding, PropsGap, PropsBorderRadius, PropsSizeVariant, PropsDisabled, PropsSelectionFeedback {
+  extends PropsWidth, PropsPadding, PropsGap, PropsBorderRadius, PropsSizeVariant, PropsDisabled, PropsSelectionFeedback, PropsInput {
   modelValue: string;
   options: readonly iAppSegmentedCardOption[];
   optionsText?: tAppSegmentedCardTextOptions;
@@ -74,6 +78,7 @@ const props = withDefaults(defineProps<PropsAppSegmentedCard>(), {
   size: 'middle',
   equalWidth: true,
   direction: 'row',
+  input: undefined,
   borderRadius: 'md',
   width: 'auto',
   minWidth: '0',
@@ -156,6 +161,15 @@ function handleSelect(option: iAppSegmentedCardOption) {
 
   triggerSelectionFeedback();
 }
+
+const { inputFocus, inputAction } = useInputOptions(props);
+
+const { setTarget } = useInputTargets<string>(inputAction, (value, event) => {
+  if (event.phase !== 'release') return;
+
+  const option = props.options.find((item) => item.value === value);
+  if (option) handleSelect(option);
+});
 </script>
 
 <template>
@@ -172,17 +186,21 @@ function handleSelect(option: iAppSegmentedCardOption) {
     <button
       v-for="option in options"
       :key="option.value"
-      class="app-segmented-card__item app-interactive"
+      :ref="(element) => setTarget(option.value, element)"
+      v-bind="{
+        [Input.Attributes.Focus]: inputFocus ? '' : null,
+        [Input.Attributes.FocusDisabled]: inputFocus && (disabled || option.disabled || isOptionSelected(option)) ? '' : null,
+      }"
+      class="app-segmented-card__item"
       :class="{
-        'app-interactive--selected': isOptionSelected(option),
-        'app-segmented-card__item--with-image': option.image,
+        'app-segmented-card__item--selected': isOptionSelected(option),
         'app-segmented-card__item--disabled': option.disabled,
       }"
       type="button"
       role="radio"
       :aria-checked="isOptionSelected(option)"
       :disabled="disabled || option.disabled"
-      @click="handleSelect(option)"
+      @keydown.space.prevent
     >
       <AppImage
         v-if="option.image"
@@ -252,10 +270,28 @@ function handleSelect(option: iAppSegmentedCardOption) {
   border-radius: v-bind(itemBorderRadius);
   background: var(--app-color-surface-primary);
   color: var(--app-color-text-primary);
+  cursor: var(--app-cursor-pointer);
   appearance: none;
+  transition:
+    background-color var(--app-motion-duration-base) var(--app-motion-ease-default),
+    border-color var(--app-motion-duration-base) var(--app-motion-ease-default),
+    color var(--app-motion-duration-base) var(--app-motion-ease-default);
 
-  &.app-interactive--selected {
+  &.app-segmented-card__item--selected:not(:disabled) {
     border-color: var(--app-color-primary);
+    background: var(--app-color-primary);
+    color: var(--app-color-on-primary);
+    cursor: var(--app-cursor-default);
+  }
+
+  &:not(:disabled):not(.app-segmented-card__item--selected):focus {
+    border-color: var(--app-color-error);
+    background: color-mix(in srgb, var(--app-color-surface-primary) 90%, var(--app-color-border-contrast));
+  }
+
+  &:disabled {
+    color: var(--app-color-text-disabled);
+    cursor: var(--app-cursor-disabled);
   }
 }
 
@@ -279,14 +315,6 @@ function handleSelect(option: iAppSegmentedCardOption) {
 
 .app-segmented-card:not(.app-segmented-card--disabled) .app-segmented-card__item--disabled {
   filter: contrast(0.6);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .app-segmented-card__item--with-image.app-interactive:not(.app-interactive--selected):not(:disabled):not(
-      .app-interactive--disabled
-    ):hover {
-    color: var(--app-color-text-primary);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

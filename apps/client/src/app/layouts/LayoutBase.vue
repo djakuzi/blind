@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { RouterView } from 'vue-router';
+import { useInputLayer } from '@/app/shared/composables/input/useInputLayer';
 import AppLayoutBackground from '@/app/layouts/components/background/AppLayoutBackground.vue';
 import AppTransitionHeader from '@/app/layouts/components/transition/AppTransitionHeader.vue';
 import AppTransitionScreen from '@/app/layouts/components/transition/AppTransitionScreen.vue';
@@ -14,6 +15,9 @@ import AppVersion from '@/app/shared/components/ui/version/AppVersion.vue';
 
 provideHeaderActions();
 
+const layoutElement = ref<HTMLElement | null>(null);
+useInputLayer(layoutElement);
+
 const { hasLayoutHeader } = useLayoutHeader();
 const { hasLayoutVersion } = useLayoutVersion();
 const { layoutPadding, layoutPaddingHorizontal, layoutPaddingVertical } = useLayoutPadding();
@@ -26,7 +30,7 @@ const layoutStyle = computed(() => ({
 </script>
 
 <template>
-  <main class="layout" :style="layoutStyle">
+  <main ref="layoutElement" class="layout" :style="layoutStyle">
     <AppLayoutBackground />
 
     <AppTransitionHeader :show="hasLayoutHeader">

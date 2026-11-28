@@ -4,7 +4,9 @@ import type { PropsPadding } from '@/app/shared/types/props/spacing.props';
 import type { PropsAccessibility } from '@/app/shared/types/props/accessibility.props';
 import type { PropsAppCard } from '@/app/shared/components/elements/card/AppCard.vue';
 import { computed, nextTick, onBeforeUnmount, ref, useSlots, watch } from 'vue';
-import { useEventListener } from '@/app/shared/composables/dom/useEventListener';
+import { useInputLayer } from '@/app/shared/composables/input/useInputLayer';
+import { useInputTarget } from '@/app/shared/composables/input/useInputTarget';
+import { UI_INPUT_ACTION } from '@/app/shared/constants/input/uiInput.const';
 import { LibStyle } from '@/core/lib/style';
 import AppCard from '@/app/shared/components/elements/card/AppCard.vue';
 
@@ -22,7 +24,7 @@ export interface PropsAppModal extends PropsWidth, Pick<PropsHeight, 'maxHeight'
   layer?: tLayerValue;
   backdropColor?: tColorValue;
   closeOnBackdrop?: boolean;
-  closeOnEscape?: boolean;
+  closeOnAction?: boolean;
   lockScroll?: boolean;
   optionsCard?: tAppModalCardOptions;
   optionsHeader?: PropsPadding;
@@ -37,7 +39,7 @@ const props = withDefaults(defineProps<PropsAppModal>(), {
   maxHeight: '100%',
   backdropColor: 'surface-overlay',
   closeOnBackdrop: true,
-  closeOnEscape: true,
+  closeOnAction: true,
   lockScroll: true,
   ariaLabel: undefined,
   ariaLabelledby: undefined,
@@ -53,7 +55,21 @@ const emit = defineEmits<{
 }>();
 
 const slots = useSlots();
+const backdropRef = ref<HTMLElement | null>(null);
 const modalPanelRef = ref<HTMLElement | null>(null);
+const { layer: inputLayer } = useInputLayer(backdropRef, { active: () => props.modelValue });
+useInputTarget(
+  backdropRef,
+  UI_INPUT_ACTION.activate,
+  (event) => {
+    if (event.phase === 'release' && props.modelValue && props.closeOnBackdrop) closeModal();
+  },
+  {
+    pointerOnly: true,
+    requireFocus: false,
+    directTarget: true,
+  },
+);
 const elementToRestoreFocus = ref<HTMLElement | null>(null);
 const previousBodyOverflow = ref<string | null>(null);
 const isScrollLocked = ref(false);
@@ -90,24 +106,6 @@ function closeModal() {
   emit('update:modelValue', false);
 }
 
-function handleBackdropClick(event: MouseEvent) {
-  if (!props.closeOnBackdrop || event.target !== event.currentTarget) {
-    return;
-  }
-
-  closeModal();
-}
-
-function handleKeydown(event: KeyboardEvent) {
-  if (!props.modelValue || !props.closeOnEscape || event.key !== 'Escape') {
-    return;
-  }
-
-  event.preventDefault();
-  event.stopPropagation();
-  closeModal();
-}
-
 function lockBodyScroll() {
   if (!props.lockScroll || isScrollLocked.value) {
     return;
@@ -128,8 +126,12 @@ function unlockBodyScroll() {
   isScrollLocked.value = false;
 }
 
-const documentKeydownListener = useEventListener(document, 'keydown', handleKeydown, {
-  autoStart: false,
+watch(inputLayer, (layer, _previous, onCleanup) => {
+  if (!layer) return;
+  const subscription = layer.subscribe(UI_INPUT_ACTION.close, (event) => {
+    if (event.phase === 'press' && props.modelValue && props.closeOnAction) closeModal();
+  });
+  onCleanup(() => subscription.unsubscribe());
 });
 
 async function handleOpen() {
@@ -145,7 +147,6 @@ async function handleOpen() {
   }
 
   lockBodyScroll();
-  documentKeydownListener.start();
 
   await nextTick();
   modalPanelRef.value?.focus({ preventScroll: true });
@@ -168,7 +169,6 @@ function handleAfterLeave() {
 }
 
 function handleClose() {
-  documentKeydownListener.stop();
   unlockBodyScroll();
 }
 
@@ -193,7 +193,7 @@ onBeforeUnmount(() => {
 <template>
   <Teleport to="body">
     <Transition name="app-modal" @after-leave="handleAfterLeave">
-      <div v-if="modelValue" class="app-modal" :style="modalStyle" @click="handleBackdropClick">
+      <div v-if="modelValue" ref="backdropRef" class="app-modal" :style="modalStyle">
         <div
           ref="modalPanelRef"
           class="app-modal__panel"

@@ -8,6 +8,7 @@ import * as ToolVibration from './tool/vibration';
 import * as ToolView from './tool/view';
 
 export { PlatformRuntime } from './runtime';
+export { ToolInputV2 } from './tool/input-v2';
 export { ToolAudio, ToolFilesystem, ToolInput, ToolPower, ToolStorage, ToolSystem, ToolVibration, ToolView };
 export type { tAppPlatform, tAppRuntime, tDesktopAppPlatform, tMobileAppPlatform } from './runtime';
 export type { iPlatformActionResult, iPlatformSubscription, iPlatformValue } from './type';
