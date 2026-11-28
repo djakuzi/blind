@@ -6,9 +6,12 @@ import type { PropsSizeVariant } from '@/app/shared/types/props/size.props';
 import type { PropsFont } from '@/app/shared/types/props/typography.props';
 import type { PropsDisabled } from '@/app/shared/types/props/interaction.props';
 import type { PropsAccessibility } from '@/app/shared/types/props/accessibility.props';
+import type { PropsInput } from '@/app/shared/types/props/input.props';
 import { computed, ref } from 'vue';
 import { LibStyle } from '@/core/lib/style';
 import { useControlSize } from '@/app/shared/composables/style/useControlSize';
+import { useInputOptions } from '@/app/shared/composables/input/useInputOptions';
+import { Input } from '@/core/input';
 
 import { resolveColorValue, type tColorValue } from '@/app/shared/styles/contracts/color.contract';
 import { resolveFontSizeValue } from '@/app/shared/styles/contracts/fontSize.contract';
@@ -16,7 +19,7 @@ import { resolveFontWeightValue } from '@/app/shared/styles/contracts/fontWeight
 import { resolveSurface } from '@/app/shared/styles/helpers/resolveSurface.helper';
 
 export interface PropsAppInputSearch
-  extends PropsWidth, PropsPadding, PropsSurface, PropsSizeVariant, PropsFont, PropsDisabled, PropsAccessibility {
+  extends PropsWidth, PropsPadding, PropsSurface, PropsSizeVariant, PropsFont, PropsDisabled, PropsAccessibility, PropsInput {
   modelValue: string;
   placeholder?: string;
   readonly?: boolean;
@@ -49,6 +52,7 @@ const props = withDefaults(defineProps<PropsAppInputSearch>(), {
   ariaLabel: undefined,
   ariaLabelledby: undefined,
   ariaDescribedby: undefined,
+  input: undefined,
 });
 
 const emit = defineEmits<{
@@ -58,6 +62,7 @@ const emit = defineEmits<{
 }>();
 
 const inputRef = ref<HTMLInputElement | null>(null);
+const { inputFocus } = useInputOptions(props);
 
 const { paddingX, paddingY, fontSize } = useControlSize(props);
 const inputSurface = computed(() => resolveSurface(props));
@@ -118,6 +123,7 @@ defineExpose({
 <template>
   <input
     ref="inputRef"
+    v-bind="inputFocus ? { [Input.Attributes.Focus]: '' } : {}"
     class="app-input-search"
     :style="inputStyle"
     type="search"
@@ -161,7 +167,6 @@ defineExpose({
   outline: none;
   transition:
     border-color var(--app-motion-duration-base) var(--app-motion-ease-default),
-    box-shadow var(--app-motion-duration-base) var(--app-motion-ease-default),
     background-color var(--app-motion-duration-base) var(--app-motion-ease-default),
     color var(--app-motion-duration-base) var(--app-motion-ease-default);
 
@@ -176,20 +181,14 @@ defineExpose({
     -webkit-appearance: none;
   }
 
-  &:focus-visible {
-    box-shadow: inset 0 0 0 var(--app-border-width-medium) var(--app-color-primary);
+  &:not(:disabled):focus {
+    border-color: var(--app-color-primary);
   }
 
   &:disabled {
     background: var(--app-color-surface-secondary);
     color: var(--app-color-text-disabled);
     cursor: var(--app-cursor-disabled);
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .app-input-search:not(:disabled):hover {
-    border-color: var(--app-color-primary);
   }
 }
 

@@ -25,8 +25,16 @@ export function createInputFocus(getScope: () => iInputFocusScope | undefined) {
     const direction = (Object.keys(navigation) as tInputNavigationDirection[]).find((key) => navigation[key]?.includes(event.code));
     if (!direction) return;
     const activeElement = scope.root.ownerDocument.activeElement;
-    if (activeElement instanceof HTMLElement && (activeElement.isContentEditable || activeElement.matches('input, textarea, select')))
-      return;
+    if (activeElement instanceof HTMLElement && (activeElement.isContentEditable || activeElement.matches('input, textarea, select'))) {
+      const canNavigateFromSearch =
+        activeElement.matches('input[type="search"]') &&
+        scope.root.contains(activeElement) &&
+        activeElement.hasAttribute(InputAttributes.Focus) &&
+        direction === 'down' &&
+        event.code === 'ArrowDown' &&
+        !event.shiftKey;
+      if (!canNavigateFromSearch) return;
+    }
     const elements = findFocusableElements(scope.root, scope.excludedRoots);
     if (elements.length === 0) return;
     const current =
@@ -35,8 +43,9 @@ export function createInputFocus(getScope: () => iInputFocusScope | undefined) {
         ? activeElement
         : undefined);
     if (current && ownsFocusDirection(current, scope.root, direction)) return;
-    event.preventDefault();
     const next = current ? findFocusNeighbor(current, elements, direction) : elements[0];
+    if (!next && activeElement instanceof HTMLElement && activeElement.matches('input[type="search"]')) return;
+    event.preventDefault();
     next?.focus();
   }
 

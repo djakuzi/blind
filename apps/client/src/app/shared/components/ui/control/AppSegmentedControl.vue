@@ -4,11 +4,15 @@ import type { PropsPadding } from '@/app/shared/types/props/spacing.props';
 import type { PropsBorderRadius } from '@/app/shared/types/props/surface.props';
 import type { PropsSizeVariant } from '@/app/shared/types/props/size.props';
 import type { PropsDisabled, PropsSelectionFeedback } from '@/app/shared/types/props/interaction.props';
+import type { PropsInput } from '@/app/shared/types/props/input.props';
 import { computed, ref } from 'vue';
 import AppMarqueeText from '@/app/shared/components/ui/text/AppMarqueeText.vue';
 import { useSelectionFeedback } from '@/app/shared/composables/interaction/useSelectionFeedback';
 import { useControlSize } from '@/app/shared/composables/style/useControlSize';
+import { useInputOptions } from '@/app/shared/composables/input/useInputOptions';
+import { useInputTargets } from '@/app/shared/composables/input/useInputTargets';
 import { LibStyle } from '@/core/lib/style';
+import { Input } from '@/core/input';
 
 import { resolveRadiusValue } from '@/app/shared/styles/contracts/radius.contract';
 
@@ -19,7 +23,7 @@ export interface iAppSegmentedControlOption {
 }
 
 export interface PropsAppSegmentedControl
-  extends PropsWidth, PropsPadding, PropsBorderRadius, PropsSizeVariant, PropsDisabled, PropsSelectionFeedback {
+  extends PropsWidth, PropsPadding, PropsBorderRadius, PropsSizeVariant, PropsDisabled, PropsSelectionFeedback, PropsInput {
   modelValue: string;
   options: readonly iAppSegmentedControlOption[];
 }
@@ -34,6 +38,7 @@ const props = withDefaults(defineProps<PropsAppSegmentedControl>(), {
   paddingX: undefined,
   paddingY: undefined,
   borderRadius: 'md',
+  input: undefined,
 });
 
 const { triggerSelectionFeedback } = useSelectionFeedback(props);
@@ -42,7 +47,6 @@ const emit = defineEmits<{
   'update:modelValue': [value: string];
 }>();
 
-const hoveredOptionValue = ref<string | null>(null);
 const focusedOptionValue = ref<string | null>(null);
 
 const controlWidth = computed(() => LibStyle.toSizeValue(props.width));
@@ -52,17 +56,7 @@ const { paddingX: itemPaddingX, paddingY: itemPaddingY, fontSize: itemFontSize }
 const isContentWidth = computed(() => props.width === 'fit-content' || props.width === 'auto');
 
 function isOptionMarqueePlaying(option: iAppSegmentedControlOption) {
-  return option.value === props.modelValue || option.value === hoveredOptionValue.value || option.value === focusedOptionValue.value;
-}
-
-function handleMouseEnter(option: iAppSegmentedControlOption) {
-  hoveredOptionValue.value = option.value;
-}
-
-function handleMouseLeave(option: iAppSegmentedControlOption) {
-  if (hoveredOptionValue.value === option.value) {
-    hoveredOptionValue.value = null;
-  }
+  return option.value === props.modelValue || option.value === focusedOptionValue.value;
 }
 
 function handleFocus(option: iAppSegmentedControlOption) {
@@ -84,6 +78,14 @@ function handleSelect(option: iAppSegmentedControlOption) {
 
   triggerSelectionFeedback();
 }
+
+const { inputFocus, inputAction } = useInputOptions(props);
+const { setTarget } = useInputTargets<string>(inputAction, (value, event) => {
+  if (event.phase !== 'release') return;
+
+  const option = props.options.find((item) => item.value === value);
+  if (option) handleSelect(option);
+});
 </script>
 
 <template>
@@ -98,6 +100,11 @@ function handleSelect(option: iAppSegmentedControlOption) {
     <button
       v-for="option in options"
       :key="option.value"
+      :ref="(element) => setTarget(option.value, element)"
+      v-bind="{
+        [Input.Attributes.Focus]: inputFocus ? '' : null,
+        [Input.Attributes.FocusDisabled]: inputFocus && (disabled || option.disabled || option.value === modelValue) ? '' : null,
+      }"
       class="app-segmented-control__item app-interactive"
       :class="{
         'app-interactive--selected': option.value === modelValue,
@@ -106,11 +113,9 @@ function handleSelect(option: iAppSegmentedControlOption) {
       role="radio"
       :aria-checked="option.value === modelValue"
       :disabled="disabled || option.disabled"
-      @mouseenter="handleMouseEnter(option)"
-      @mouseleave="handleMouseLeave(option)"
       @focus="handleFocus(option)"
       @blur="handleBlur(option)"
-      @click="handleSelect(option)"
+      @keydown.space.prevent
     >
       <AppMarqueeText
         class="app-segmented-control__text"

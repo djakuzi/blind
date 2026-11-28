@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import type { PropsWidth } from '@/app/shared/types/props/dimensions.props';
 import type { PropsSelectionFeedback } from '@/app/shared/types/props/interaction.props';
+import type { PropsInput } from '@/app/shared/types/props/input.props';
 import { computed, ref, watch } from 'vue';
 import { useSelectionFeedback } from '@/app/shared/composables/interaction/useSelectionFeedback';
+import { useInputOptions } from '@/app/shared/composables/input/useInputOptions';
+import { useInputTarget } from '@/app/shared/composables/input/useInputTarget';
+import { useInputTargets } from '@/app/shared/composables/input/useInputTargets';
 import AppFlex from '@/app/shared/components/atoms/block/AppFlex.vue';
 import AppText from '@/app/shared/components/elements/typography/AppText.vue';
 import AppModal from '@/app/shared/components/interaction/overlay/AppModal.vue';
@@ -12,6 +16,7 @@ import type { iAppInfoRowImage, PropsAppInfoRow } from '@/app/shared/components/
 import AppInputSearch from '@/app/shared/components/ui/input/AppInputSearch.vue';
 import type { PropsAppInputSearch } from '@/app/shared/components/ui/input/AppInputSearch.vue';
 import { LibStyle } from '@/core/lib/style';
+import { Input } from '@/core/input';
 
 export interface iWidgetSearchPickerItem {
   value: string;
@@ -21,7 +26,7 @@ export interface iWidgetSearchPickerItem {
   disabled?: boolean;
 }
 
-export interface PropsWidgetSearchPicker extends PropsWidth, PropsSelectionFeedback {
+export interface PropsWidgetSearchPicker extends PropsWidth, PropsSelectionFeedback, PropsInput {
   modelValue: boolean;
   items: readonly iWidgetSearchPickerItem[];
   selectedValue?: string;
@@ -45,6 +50,7 @@ const props = withDefaults(defineProps<PropsWidgetSearchPicker>(), {
   optionsModal: undefined,
   optionsSearch: undefined,
   optionsRow: undefined,
+  input: undefined,
 });
 
 const { triggerSelectionFeedback } = useSelectionFeedback(props);
@@ -59,6 +65,8 @@ defineSlots<{
 }>();
 
 const searchQuery = ref('');
+const triggerElement = ref<HTMLButtonElement | null>(null);
+const { inputFocus, inputAction } = useInputOptions(props);
 
 const selectedItem = computed(() => props.items.find((item) => item.value === props.selectedValue));
 
@@ -77,6 +85,7 @@ const modalProps = computed<Omit<PropsAppModal, 'modelValue'>>(() => ({
 
 const searchProps = computed<Omit<PropsAppInputSearch, 'modelValue'>>(() => ({
   ...props.optionsSearch,
+  input: props.optionsSearch?.input ?? props.input,
   width: props.optionsSearch?.width ?? '100%',
 }));
 
@@ -120,6 +129,17 @@ function handleSelect(item: iWidgetSearchPickerItem) {
   triggerSelectionFeedback();
 }
 
+useInputTarget(triggerElement, inputAction, (event) => {
+  if (event.phase === 'release') handleTriggerClick();
+});
+
+const { setTarget } = useInputTargets<string>(inputAction, (value, event) => {
+  if (event.phase !== 'release') return;
+
+  const item = filteredItems.value.find((entry) => entry.value === value);
+  if (item) handleSelect(item);
+});
+
 function resolveItemImage(item: iWidgetSearchPickerItem) {
   if (!item.image) {
     return undefined;
@@ -143,11 +163,13 @@ watch(
 
 <template>
   <button
+    ref="triggerElement"
+    v-bind="inputFocus ? { [Input.Attributes.Focus]: '' } : {}"
     class="widget-search-picker__trigger app-interactive"
     type="button"
     :style="triggerStyle"
     :aria-label="triggerAriaLabel"
-    @click="handleTriggerClick"
+    @keydown.space.prevent
   >
     <AppInfoRow
       :text="triggerText"
@@ -183,6 +205,11 @@ watch(
         <button
           v-for="item in filteredItems"
           :key="item.value"
+          :ref="(element) => setTarget(item.value, element)"
+          v-bind="{
+            [Input.Attributes.Focus]: inputFocus ? '' : null,
+            [Input.Attributes.FocusDisabled]: inputFocus && (item.disabled || item.value === selectedValue) ? '' : null,
+          }"
           class="widget-search-picker__item app-interactive"
           :class="{
             'app-interactive--selected': item.value === selectedValue,
@@ -190,7 +217,7 @@ watch(
           type="button"
           :disabled="item.disabled"
           :aria-pressed="item.value === selectedValue"
-          @click="handleSelect(item)"
+          @keydown.space.prevent
         >
           <AppInfoRow v-bind="rowProps" :text="item.label" :image="resolveItemImage(item)" />
         </button>
