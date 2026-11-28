@@ -9,6 +9,8 @@ export const UI_INPUT_LAYER_PRIORITY = {
 export const UI_INPUT_ACTION = {
   activate: 'activate',
   close: 'close',
+  previous: 'previous',
+  next: 'next',
 } as const;
 
 export type tUiInputAction = (typeof UI_INPUT_ACTION)[keyof typeof UI_INPUT_ACTION];
@@ -22,6 +24,14 @@ export const UI_INPUT_OPTIONS: iInputContextOptions = {
       { source: 'touch' },
     ],
     [UI_INPUT_ACTION.close]: [{ source: 'keyboard', control: 'Escape' }],
+    [UI_INPUT_ACTION.previous]: [
+      { source: 'keyboard', control: 'ArrowLeft' },
+      { source: 'keyboard', control: 'KeyA' },
+    ],
+    [UI_INPUT_ACTION.next]: [
+      { source: 'keyboard', control: 'ArrowRight' },
+      { source: 'keyboard', control: 'KeyD' },
+    ],
   },
   focus: {
     navigation: {

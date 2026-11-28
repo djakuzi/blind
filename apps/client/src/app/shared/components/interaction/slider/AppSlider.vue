@@ -2,10 +2,15 @@
 import type { PropsWidth } from '@/app/shared/types/props/dimensions.props';
 import type { PropsSizeVariant } from '@/app/shared/types/props/size.props';
 import type { PropsDisabled, PropsSelectionFeedback } from '@/app/shared/types/props/interaction.props';
+import type { PropsInput } from '@/app/shared/types/props/input.props';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useResizeObserver } from '@/app/shared/composables/dom/useResizeObserver';
 import { useSelectionFeedback } from '@/app/shared/composables/interaction/useSelectionFeedback';
+import { useInputOptions } from '@/app/shared/composables/input/useInputOptions';
+import { useInputTarget } from '@/app/shared/composables/input/useInputTarget';
+import { UI_INPUT_ACTION } from '@/app/shared/constants/input/uiInput.const';
 import { LibStyle } from '@/core/lib/style';
+import { Input } from '@/core/input';
 import type { tStyleSizeValue } from '@/core/lib/style';
 import type { tBaseSizeVariant } from '@/app/shared/styles/contracts/base';
 import { resolveColorValue, type tColorValue } from '@/app/shared/styles/contracts/color.contract';
@@ -28,7 +33,7 @@ export interface iAppSliderDotsOptions {
   activeColor?: tColorValue;
 }
 
-export interface PropsAppSlider extends PropsWidth, PropsSizeVariant, PropsDisabled, PropsSelectionFeedback {
+export interface PropsAppSlider extends PropsWidth, PropsSizeVariant, PropsDisabled, PropsSelectionFeedback, PropsInput {
   modelValue: number;
   count: number;
   optionsItem?: iAppSliderItemOptions;
@@ -54,9 +59,11 @@ const props = withDefaults(defineProps<PropsAppSlider>(), {
   disabled: false,
   sound: 'sfx.selection.shift',
   vibration: true,
+  input: undefined,
 });
 
 const { triggerSelectionFeedback } = useSelectionFeedback(props);
+const { inputFocus } = useInputOptions(props);
 
 const emit = defineEmits<{
   'update:modelValue': [value: number];
@@ -363,22 +370,13 @@ function handleWheel(event: WheelEvent) {
   resetWheelGestureSoon();
 }
 
-function handleKeydown(event: KeyboardEvent) {
-  if (props.disabled) {
-    return;
-  }
+useInputTarget(viewportElement, UI_INPUT_ACTION.previous, (event) => {
+  if (event.phase === 'press') setActiveIndex(activeIndex.value - 1);
+});
 
-  if (event.key === 'ArrowLeft') {
-    event.preventDefault();
-    setActiveIndex(activeIndex.value - 1);
-    return;
-  }
-
-  if (event.key === 'ArrowRight') {
-    event.preventDefault();
-    setActiveIndex(activeIndex.value + 1);
-  }
-}
+useInputTarget(viewportElement, UI_INPUT_ACTION.next, (event) => {
+  if (event.phase === 'press') setActiveIndex(activeIndex.value + 1);
+});
 
 watch(
   [activeIndex, () => props.count, () => itemOptions.value.width, () => itemOptions.value.maxWidth, () => itemOptions.value.gap],
@@ -404,7 +402,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    class="app-slider"
+    class="app-slider app-focus-reveal-scope"
     :class="{
       'app-slider--disabled': disabled,
       'app-slider--dragging': isDragging,
@@ -414,6 +412,11 @@ onBeforeUnmount(() => {
   >
     <div
       ref="viewportElement"
+      v-bind="{
+        [Input.Attributes.Focus]: inputFocus ? '' : null,
+        [Input.Attributes.FocusDisabled]: inputFocus && disabled ? '' : null,
+        [Input.Attributes.NavigationOwn]: inputFocus && !disabled ? Input.Navigation.Horizontal : null,
+      }"
       class="app-slider__viewport"
       :tabindex="disabled ? -1 : 0"
       @pointerdown="handlePointerDown"
@@ -422,7 +425,8 @@ onBeforeUnmount(() => {
       @pointercancel="handlePointerCancel"
       @click.capture="handleClickCapture"
       @wheel="handleWheel"
-      @keydown="handleKeydown"
+      @keydown.left.prevent
+      @keydown.right.prevent
     >
       <div class="app-slider__viewport-clip">
         <div ref="trackElement" class="app-slider__track" :style="{ transform: trackTransform }">
@@ -444,7 +448,7 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="app-slider__footer">
-      <div class="app-slider__dots" aria-hidden="true">
+      <div class="app-slider__dots app-focus-reveal" aria-hidden="true">
         <span v-for="index in indexes" :key="index" class="app-slider__dot" :class="{ 'app-slider__dot--active': isItemActive(index) }" />
       </div>
 

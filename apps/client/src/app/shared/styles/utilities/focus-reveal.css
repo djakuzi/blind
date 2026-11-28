@@ -1,0 +1,15 @@
+.app-focus-reveal {
+  opacity: var(--app-focus-reveal-opacity, 0.5);
+  transition: opacity var(--app-focus-reveal-duration, var(--app-motion-duration-base))
+    var(--app-focus-reveal-ease, var(--app-motion-ease-default));
+}
+
+.app-focus-reveal-scope:focus-within .app-focus-reveal {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-focus-reveal {
+    transition: none;
+  }
+}

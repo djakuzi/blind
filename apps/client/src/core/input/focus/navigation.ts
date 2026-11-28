@@ -30,7 +30,10 @@ export function findFocusNeighbor(
     const dy = candidateY - originY;
     const forward = (horizontal ? dx : dy) * sign;
     if (forward <= 0) continue;
-    const cross = Math.abs(horizontal ? dy : dx);
+    const crossPosition = horizontal ? originY : originX;
+    const crossStart = horizontal ? rect.top : rect.left;
+    const crossEnd = horizontal ? rect.bottom : rect.right;
+    const cross = Math.max(crossStart - crossPosition, 0, crossPosition - crossEnd);
     const score = Math.hypot(forward, cross) + cross;
     if (score < bestScore) {
       best = element;
