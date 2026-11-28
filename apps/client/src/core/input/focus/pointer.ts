@@ -1,10 +1,11 @@
 import { InputAttributes } from './attributes';
+import { isFocusableElement } from './elements';
 
-export function focusPointerTarget(event: PointerEvent, root: HTMLElement, elements: readonly HTMLElement[], isHover: boolean) {
+export function focusPointerTarget(event: PointerEvent, root: HTMLElement, excludedRoots: readonly HTMLElement[], isHover: boolean) {
   if (!(event.target instanceof Element) || !root.contains(event.target)) return;
   const target = event.target.closest(`[${InputAttributes.Focus}]`);
-  const element = elements.find((item) => item === target);
-  if (!element) return;
+  if (!(target instanceof HTMLElement) || !isFocusableElement(target, root, excludedRoots)) return;
+  const element = target;
   if (isHover && (element.isContentEditable || element.matches('input, textarea, select'))) return;
   if (root.ownerDocument.activeElement !== element) element.focus({ preventScroll: true });
 }

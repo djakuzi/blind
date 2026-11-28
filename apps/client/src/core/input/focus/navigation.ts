@@ -17,8 +17,17 @@ export function findFocusNeighbor(
   for (const element of elements) {
     if (element === current) continue;
     const rect = element.getBoundingClientRect();
-    const dx = rect.left + rect.width / 2 - originX;
-    const dy = rect.top + rect.height / 2 - originY;
+    const candidateX = rect.left + rect.width / 2;
+    const candidateY = rect.top + rect.height / 2;
+    if (
+      (direction === 'left' && candidateX >= origin.left) ||
+      (direction === 'right' && candidateX <= origin.right) ||
+      (direction === 'up' && candidateY >= origin.top) ||
+      (direction === 'down' && candidateY <= origin.bottom)
+    )
+      continue;
+    const dx = candidateX - originX;
+    const dy = candidateY - originY;
     const forward = (horizontal ? dx : dy) * sign;
     if (forward <= 0) continue;
     const cross = Math.abs(horizontal ? dy : dx);

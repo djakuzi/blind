@@ -1,5 +1,5 @@
 import type { iInputSubscription, iInputTargetOptions, tInputEvent, tInputTargetListener } from '../type';
-import { InputAttributes } from '../focus/attributes';
+import { isInputElementAvailable } from '../dom/availability';
 
 export interface iInputTargetRegistration {
   element: HTMLElement;
@@ -9,7 +9,7 @@ export interface iInputTargetRegistration {
 }
 
 export function createInputTargets(onRemove: (registration: iInputTargetRegistration) => void) {
-  const registrations = new Set<iInputTargetRegistration>();
+  const registrations = new WeakMap<HTMLElement, Map<string, iInputTargetRegistration>>();
 
   function register(
     element: HTMLElement,
@@ -17,14 +17,18 @@ export function createInputTargets(onRemove: (registration: iInputTargetRegistra
     listener: tInputTargetListener,
     options: iInputTargetOptions = {},
   ): iInputSubscription {
-    if ([...registrations].some((registration) => registration.element === element && registration.action === action)) {
+    const actions = registrations.get(element) ?? new Map<string, iInputTargetRegistration>();
+    if (actions.has(action)) {
       throw new Error(`Input target is already registered for action: ${action}`);
     }
     const registration = { element, action, listener, options: { ...options } };
-    registrations.add(registration);
+    actions.set(action, registration);
+    registrations.set(element, actions);
     return {
       unsubscribe() {
-        if (!registrations.delete(registration)) return;
+        if (actions.get(action) !== registration) return;
+        actions.delete(action);
+        if (actions.size === 0) registrations.delete(element);
         onRemove(registration);
       },
     };
@@ -35,38 +39,29 @@ export function createInputTargets(onRemove: (registration: iInputTargetRegistra
     const target = input.source === 'keyboard' ? focused : input.target;
     if (!(target instanceof Node) || !root.contains(target)) return;
 
-    let closest: iInputTargetRegistration | undefined;
-    for (const registration of registrations) {
-      const element = registration.element;
+    for (let node: Node | null = target; node && root.contains(node); node = node.parentNode) {
+      if (!(node instanceof HTMLElement)) continue;
+      const registration = registrations.get(node)?.get(action);
+      if (!registration || !isInputElementAvailable(node)) continue;
       if (registration.options.pointerOnly && input.source === 'keyboard') continue;
-      if (registration.action !== action || !element.isConnected || !root.contains(element) || !element.contains(target)) continue;
-      if (registration.options.directTarget && element !== target) continue;
-      if (registration.options.requireFocus !== false && element !== focused && !element.contains(focused)) continue;
-      if (
-        element.matches(':disabled') ||
-        element.hasAttribute(InputAttributes.FocusDisabled) ||
-        element.closest('[hidden], [inert], [aria-hidden="true"]')
-      )
-        continue;
-      if (!closest || closest.element.contains(element)) closest = registration;
+      if (registration.options.directTarget && node !== target) continue;
+      if (registration.options.requireFocus !== false && node !== focused && !node.contains(focused)) continue;
+      return registration;
     }
-    return closest;
   }
 
-  return { register, find };
+  function isRegistered(registration: iInputTargetRegistration): boolean {
+    return registrations.get(registration.element)?.get(registration.action) === registration;
+  }
+
+  return { register, find, isRegistered };
 }
 
 export function isInputTargetValid(registration: iInputTargetRegistration, root: HTMLElement, input: tInputEvent): boolean {
   const element = registration.element;
   const focused = root.ownerDocument.activeElement;
-  if (!element.isConnected || !root.contains(element)) return false;
+  if (!root.contains(element) || !isInputElementAvailable(element)) return false;
   if (registration.options.requireFocus !== false && element !== focused && !element.contains(focused)) return false;
-  if (
-    element.matches(':disabled') ||
-    element.hasAttribute(InputAttributes.FocusDisabled) ||
-    element.closest('[hidden], [inert], [aria-hidden="true"]')
-  )
-    return false;
   if (input.name === 'release' && input.source !== 'keyboard') {
     const hit = element.ownerDocument.elementFromPoint(input.position.x, input.position.y);
     if (!hit || (registration.options.directTarget ? hit !== element : !element.contains(hit))) return false;
