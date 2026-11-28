@@ -250,15 +250,6 @@ onBeforeUnmount(() => {
   box-sizing: border-box;
   overflow: visible;
   transform: scale(1);
-
-  &:focus {
-    outline: none;
-  }
-
-  &:focus-visible {
-    outline: var(--app-border-width-medium) var(--app-border-style-solid) var(--app-color-primary);
-    outline-offset: 2px;
-  }
 }
 
 .app-modal__card {

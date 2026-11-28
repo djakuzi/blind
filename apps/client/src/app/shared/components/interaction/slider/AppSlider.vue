@@ -474,11 +474,6 @@ onBeforeUnmount(() => {
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
-
-  &:focus-visible {
-    outline: var(--app-border-width-medium) var(--app-border-style-solid) var(--app-color-primary);
-    outline-offset: 2px;
-  }
 }
 
 .app-slider__viewport-clip {

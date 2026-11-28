@@ -3,15 +3,19 @@ import type { PropsWidth } from '@/app/shared/types/props/dimensions.props';
 import type { PropsBorderRadius } from '@/app/shared/types/props/surface.props';
 import type { PropsSizeVariant } from '@/app/shared/types/props/size.props';
 import type { PropsDisabled, PropsSelectionFeedback } from '@/app/shared/types/props/interaction.props';
-import { computed } from 'vue';
+import type { PropsInput } from '@/app/shared/types/props/input.props';
+import { computed, ref } from 'vue';
 import { useSelectionFeedback } from '@/app/shared/composables/interaction/useSelectionFeedback';
+import { useInputOptions } from '@/app/shared/composables/input/useInputOptions';
+import { useInputTarget } from '@/app/shared/composables/input/useInputTarget';
 import { LibStyle } from '@/core/lib/style';
+import { Input } from '@/core/input';
 
 import type { tBaseSizeVariant } from '@/app/shared/styles/contracts/base';
 import { resolveColorValue, type tColorValue } from '@/app/shared/styles/contracts/color.contract';
 import { resolveRadiusValue, type tRadiusValue } from '@/app/shared/styles/contracts/radius.contract';
 
-export interface PropsAppSwitch extends PropsWidth, PropsBorderRadius, PropsSizeVariant, PropsDisabled, PropsSelectionFeedback {
+export interface PropsAppSwitch extends PropsWidth, PropsBorderRadius, PropsSizeVariant, PropsDisabled, PropsSelectionFeedback, PropsInput {
   modelValue: boolean;
   accessibilityLabel: string;
   thumbBorderRadius?: tRadiusValue;
@@ -34,6 +38,7 @@ const props = withDefaults(defineProps<PropsAppSwitch>(), {
   inactiveColor: 'surface-interactive',
   thumbColor: 'on-primary',
   borderColor: 'border-strong',
+  input: undefined,
 });
 
 const { triggerSelectionFeedback } = useSelectionFeedback(props);
@@ -67,10 +72,19 @@ function handleToggle() {
 
   triggerSelectionFeedback();
 }
+
+const switchElement = ref<HTMLButtonElement | null>(null);
+const { inputFocus, inputAction } = useInputOptions(props);
+
+useInputTarget(switchElement, inputAction, (event) => {
+  if (event.phase === 'release') handleToggle();
+});
 </script>
 
 <template>
   <button
+    ref="switchElement"
+    v-bind="inputFocus ? { [Input.Attributes.Focus]: '' } : {}"
     class="app-switch"
     :class="{
       'app-switch--active': modelValue,
@@ -81,7 +95,7 @@ function handleToggle() {
     :aria-label="accessibilityLabel"
     :aria-checked="modelValue"
     :disabled="disabled"
-    @click="handleToggle"
+    @keydown.space.prevent
   >
     <span class="app-switch__thumb-track" aria-hidden="true">
       <span class="app-switch__thumb" />
@@ -122,9 +136,10 @@ function handleToggle() {
     cursor: var(--app-cursor-disabled);
   }
 
-  &:focus-visible {
-    outline: var(--app-border-width-medium) var(--app-border-style-solid) var(--app-color-primary);
-    outline-offset: 2px;
+  &:not(.app-switch--disabled):focus {
+    outline: none;
+    border-color: var(--app-color-primary);
+    box-shadow: 0 0 0 var(--app-border-width-medium) color-mix(in srgb, var(--app-color-primary) 20%, transparent);
   }
 }
 
@@ -150,13 +165,6 @@ function handleToggle() {
 
 .app-switch--active .app-switch__thumb-track {
   transform: translateX(50%);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .app-switch:not(.app-switch--disabled):hover {
-    border-color: var(--app-color-primary);
-    box-shadow: 0 0 0 var(--app-border-width-medium) color-mix(in srgb, var(--app-color-primary) 20%, transparent);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
