@@ -6,7 +6,7 @@ interface ImportMetaEnv {
   readonly APP_STATE_CHECK_VERSION?: string;
   readonly APP_STATE_CHECK_VERSION_PROMPT?: string;
   readonly API_TARGET?: string;
-  readonly APP_VERSION?: string;
+  readonly APP_VERSION: string;
 }
 
 interface ImportMeta {

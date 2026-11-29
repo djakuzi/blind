@@ -34,3 +34,5 @@ Workflow — `.github/workflows/desktop.yml`.
 | push тега `v*.*.*` | сборка трёх ОС и GitHub Release, версия — из тега |
 
 Для Desktop workflow требуется переменная репозитория GitHub Actions `API_TARGET` (Settings → Secrets and variables → Actions → Variables) с адресом API для production. Workflow задаёт `APP_MODE=prod` и останавливает сборку, если адрес отсутствует.
+
+При запуске по тегу workflow обновляет версию `package.json` перед сборкой. Без тега используется версия из `package.json`. Версия в интерфейсе и версия Desktop-дистрибутива берутся из этого же файла.

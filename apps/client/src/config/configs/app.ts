@@ -4,7 +4,7 @@ import type { AppConfig, AppMode } from '../types';
 export function createAppConfig(mode: AppMode): AppConfig {
   return {
     mode,
-    version: (import.meta.env.APP_VERSION ?? '').trim() || '0.0.0',
+    version: import.meta.env.APP_VERSION,
     state: {
       checkVersion: LibBoolean.toValue(import.meta.env.APP_STATE_CHECK_VERSION),
       checkVersionPrompt: LibBoolean.toValue(import.meta.env.APP_STATE_CHECK_VERSION_PROMPT),
