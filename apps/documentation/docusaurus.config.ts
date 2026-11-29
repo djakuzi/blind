@@ -8,6 +8,17 @@ import { generateSidebarItems } from './src/navigation/generateSidebarItems';
 const repositoryRoot = resolve(__dirname, '../..');
 const repositoryUrl = 'https://github.com/djakuzi/blind';
 const sourceRef = process.env.DOCS_SOURCE_REF || 'development';
+const siteUrl = 'https://djakuzi.github.io';
+const documentationBaseUrl = '/blind/docs/';
+const branchBaseUrls = {
+  main: documentationBaseUrl,
+  development: `${documentationBaseUrl}development/`,
+} as const;
+
+if (sourceRef !== 'main' && sourceRef !== 'development') {
+  throw new Error('DOCS_SOURCE_REF must be main or development');
+}
+
 const rootDocuments = [
   'README.md',
   'CONTRIBUTING.md',
@@ -19,8 +30,9 @@ const rootDocuments = [
 
 const config: Config = {
   title: 'Blind',
-  url: 'https://djakuzi.github.io',
-  baseUrl: '/blind/',
+  url: siteUrl,
+  baseUrl: branchBaseUrls[sourceRef],
+  trailingSlash: true,
   organizationName: 'djakuzi',
   projectName: 'blind',
   onBrokenLinks: 'throw',
@@ -47,6 +59,10 @@ const config: Config = {
           sidebar_label: 'Инструкции документации',
         },
       };
+      // The docs directory is a source folder, not an extra URL segment.
+      if (path.startsWith('docs/') && path.endsWith('.md') && !result.frontMatter.slug) {
+        result.frontMatter.slug = `/${path.slice('docs/'.length).replace(/(?:\/index)?\.md$/, '')}`;
+      }
       Object.assign(result.frontMatter, metadata[path]);
       return result;
     },
@@ -100,6 +116,19 @@ const config: Config = {
         { type: 'doc', docId: 'README', label: 'Документация', position: 'left' },
         { type: 'doc', docId: 'CONTRIBUTING', label: 'Работа над проектом', position: 'left' },
         { type: 'doc', docId: 'CHANGELOG', label: 'История изменений', position: 'left' },
+        {
+          type: 'dropdown',
+          label: sourceRef,
+          position: 'right',
+          items: [
+            { label: 'main', href: `${siteUrl}${branchBaseUrls.main}`, target: '_self' },
+            {
+              label: 'development',
+              href: `${siteUrl}${branchBaseUrls.development}`,
+              target: '_self',
+            },
+          ],
+        },
         { href: repositoryUrl, label: 'GitHub', position: 'right' },
       ],
     },
