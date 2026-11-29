@@ -10,6 +10,18 @@
 
 ## Документация
 
+Веб-версия: [main](https://djakuzi.github.io/blind/docs/) · [development](https://djakuzi.github.io/blind/docs/development/).
+
+Локальный запуск:
+
+```sh
+cd apps/documentation
+npm ci
+npm run dev
+```
+
+[Устройство и публикация сайта документации](./docs/documentation/index.md).
+
 Общая:
 
 - [Работа над проектом](./CONTRIBUTING.md)
