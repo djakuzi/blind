@@ -12,7 +12,7 @@
 
 Файл: `.ai-core/client/skills/visual-asset-design/tools/svg-preview.html` (от корня репозитория). Открывается через dev-сервер клиента по пути `/@fs/<корень репо>/…` — dev-сервер разрешает чтение `.ai-core` в `apps/client/vite.config.ts`.
 
-1. Запусти сервер: конфигурация `web-dev` в `.claude/launch.json` или `npm run dev`. Порт может отличаться от 5173 — смотри вывод.
+1. Запусти сервер: конфигурация `web-dev` в `.claude/launch.json` или `npm run web:dev`. Порт может отличаться от 5173 — смотри вывод.
 2. Открой:
 
 ```

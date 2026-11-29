@@ -49,7 +49,7 @@ Experimental (набросок) → Proposed (предложено) → Approved
 
 Цикл: **нарисовал → отрендерил → посмотрел → исправил → отрендерил снова.** Подробно — `references/render-check.md`. Коротко:
 
-1. Запусти dev-сервер (`web-dev` из `.claude/launch.json` или `npm run dev`).
+1. Запусти dev-сервер (`web-dev` из `.claude/launch.json` или `npm run web:dev`).
 2. Открой стенд `/@fs/<корень репо>/.ai-core/client/skills/visual-asset-design/tools/svg-preview.html?src=<путь к svg>[,<ещё>]` (корень репо — `git rev-parse --show-toplevel`), при наличии макета — `&ref=<путь к эталону>`.
 3. Проверь цифры (смещение центра, поля, выход за viewBox, предупреждения) и картинку на 16–256 px в нужной теме.
 4. Сравни с эталоном/соседними иконками: оптический центр, вес линий, пропорции.

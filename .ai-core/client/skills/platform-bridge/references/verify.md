@@ -7,7 +7,7 @@ npm run lint
 ```
 
 ```bash
-npm run build
+npm run web:build:prod
 ```
 
 `build` включает `vue-tsc -b` — проверка типов, в том числе контрактов Tool и bridge.
@@ -36,7 +36,7 @@ npm run desktop:build
 ## Mobile
 
 ```bash
-npm run build
+npm run web:build:prod
 ```
 
 ```bash
@@ -47,7 +47,7 @@ npx cap sync
 
 ## Web
 
-С согласия пользователя (правило «Визуальная проверка» в `AGENTS.md`) — dev-сервер (`web-dev` в `.claude/launch.json` или `npm run dev`): функция работает или корректно сообщает «не поддерживается»; консоль без ошибок.
+С согласия пользователя (правило «Визуальная проверка» в `AGENTS.md`) — dev-сервер (`web-dev` в `.claude/launch.json` или `npm run web:dev`): функция работает или корректно сообщает «не поддерживается»; консоль без ошибок.
 
 ## Отчёт
 

@@ -71,7 +71,13 @@ jobs:
         run: npm version "${{ github.ref_name }}" --no-git-tag-version
 
       - name: Build package
-        run: ${{ matrix.command }}
+        env:
+          APP_MODE: prod
+          API_TARGET: ${{ vars.API_TARGET }}
+        shell: bash
+        run: |
+          node -e "if (!process.env.API_TARGET) throw new Error('Configure the API_TARGET repository variable before packaging')"
+          ${{ matrix.command }}
 
       - name: Upload package
         uses: actions/upload-artifact@v7

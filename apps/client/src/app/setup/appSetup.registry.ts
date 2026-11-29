@@ -10,7 +10,7 @@ import { createViewSetup } from './platform/view.setup';
 
 export function createAppSetupRegistry(pinia: Pinia) {
   return [
-    ...(import.meta.env.APP_MODE === 'debug' ? [createEnvironmentSetup()] : []),
+    ...(import.meta.env.APP_MODE === 'dev' ? [createEnvironmentSetup()] : []),
     createViewSetup(),
     createInputSetup(),
     createThemeSetup(pinia),

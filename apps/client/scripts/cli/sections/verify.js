@@ -4,7 +4,7 @@ import { printLine } from '../core/terminal.js';
 const CHECKS = [
   { id: 'format', name: 'Prettier', script: 'format:check' },
   { id: 'lint', name: 'ESLint', script: 'lint' },
-  { id: 'web', name: 'Web build and TypeScript', script: 'build' },
+  { id: 'web', name: 'Web build and TypeScript', script: 'web:build:prod' },
   { id: 'desktop', name: 'Desktop build and TypeScript', script: 'desktop:build' },
 ];
 

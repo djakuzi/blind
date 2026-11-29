@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { loadEnv } from 'vite';
 import { printLine } from '../core/terminal.js';
 
-const ENV_FILES = ['.env.debug', '.env.prod'];
+const ENV_FILES = ['.env.dev', '.env.prod'];
 const REQUIRED_PROPERTY_FILES = {
   android: 'android/local.properties',
   ios: 'ios/local.xcconfig',

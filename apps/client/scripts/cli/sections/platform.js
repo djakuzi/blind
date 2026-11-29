@@ -21,7 +21,7 @@ async function ensurePlatform(context, platform) {
 function parseOptions(args, action) {
   const [platform, ...flags] = args;
   if (!MOBILE.includes(platform))
-    throw new Error(`Usage: platform ${action} <android|ios>${action === 'open' ? '' : ' [--build] [--mode debug|prod]'}`);
+    throw new Error(`Usage: platform ${action} <android|ios>${action === 'open' ? '' : ' [--build] [--mode dev|prod]'}`);
   if (action === 'open') {
     if (flags.length) throw new Error('Usage: platform open <android|ios>');
     return { platform, build: false, mode: 'prod' };
@@ -35,10 +35,10 @@ function parseOptions(args, action) {
     seen.add(flag);
     if (flag === '--build') {
       build = true;
-    } else if (flag === '--mode' && ['debug', 'prod'].includes(flags[i + 1])) {
+    } else if (flag === '--mode' && ['dev', 'prod'].includes(flags[i + 1])) {
       mode = flags[++i];
     } else {
-      throw new Error(`Usage: platform ${action} <android|ios> [--build] [--mode debug|prod]`);
+      throw new Error(`Usage: platform ${action} <android|ios> [--build] [--mode dev|prod]`);
     }
   }
   if (!build && seen.has('--mode')) throw new Error('--mode requires --build');
@@ -57,7 +57,7 @@ export function registerPlatformSection(registry) {
       section: 'platform',
       id: action,
       description:
-        action === 'open' ? 'Open native IDE: <android|ios>' : `${action} native project: <android|ios> [--build] [--mode debug|prod]`,
+        action === 'open' ? 'Open native IDE: <android|ios>' : `${action} native project: <android|ios> [--build] [--mode dev|prod]`,
       async run(context, args) {
         let selectedArgs = args;
         if (args.length === 0) {
@@ -77,7 +77,7 @@ export function registerPlatformSection(registry) {
               { label: 'Back', flags: null },
               { label: 'No, use existing assets', flags: [] },
               { label: 'Build production + sync', flags: ['--build'] },
-              { label: 'Build debug + sync', flags: ['--build', '--mode', 'debug'] },
+              { label: 'Build dev + sync', flags: ['--build', '--mode', 'dev'] },
             ];
             options.forEach((item, index) => printLine(`${index}. ${item.label}`));
             const preparation = await choose(options, context.signal);
@@ -89,7 +89,7 @@ export function registerPlatformSection(registry) {
         await ensurePlatform(context, platform);
         if (build) {
           printLine(`Building Web assets (${mode})...`);
-          const result = await runNpm(context, mode === 'debug' ? 'build:debug' : 'build:prod');
+          const result = await runNpm(context, `web:build:${mode}`);
           if (result !== 0) return result;
           const syncResult = await runCapacitor(context, 'sync', platform);
           if (syncResult !== 0 || action === 'sync') return syncResult;

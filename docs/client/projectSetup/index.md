@@ -45,7 +45,7 @@
 
 ## Подготовка
 
-1. Заполнить `.env.debug` и `.env.prod` по `.env.template` в `apps/client` — [переменные окружения](../settingsProject/sections/env.md).
+1. Заполнить `.env.dev` и `.env.prod` по `.env.template` в `apps/client` — [переменные окружения](../settingsProject/sections/env.md).
 2. Для мобильных платформ — [нативные настройки](../settingsProject/sections/property.md).
 
 ## Запуск

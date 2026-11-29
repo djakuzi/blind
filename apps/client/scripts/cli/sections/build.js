@@ -35,17 +35,17 @@ export function registerBuildSection(registry) {
   registry.addCommand({
     section: 'build',
     id: 'web',
-    description: 'Web build: [debug|prod]',
+    description: 'Web build: [dev|prod]',
     async run(context, args) {
       let mode = args[0];
       if (args.length === 0)
         mode = await select(context, 'Select Web build mode:', [
-          { label: 'Debug', value: 'debug' },
+          { label: 'Development', value: 'dev' },
           { label: 'Production', value: 'prod' },
         ]);
       if (mode === null) return 0;
-      if (!['debug', 'prod'].includes(mode) || args.length > 1) usage('build web', '[debug|prod]');
-      return runNpm(context, `build:${mode}`);
+      if (!['dev', 'prod'].includes(mode) || args.length > 1) usage('build web', '[dev|prod]');
+      return runNpm(context, `web:build:${mode}`);
     },
   });
 
@@ -62,7 +62,7 @@ export function registerBuildSection(registry) {
   registry.addCommand({
     section: 'build',
     id: 'mobile',
-    description: 'Build Web and sync: <android|ios> [debug|prod]',
+    description: 'Build Web and sync: <android|ios> [dev|prod]',
     async run(context, args) {
       let platform = args[0];
       let mode = args[1] ?? 'prod';
@@ -74,16 +74,16 @@ export function registerBuildSection(registry) {
         );
         if (platform === null) return 0;
         mode = await select(context, 'Select Web build mode:', [
-          { label: 'Debug', value: 'debug' },
+          { label: 'Development', value: 'dev' },
           { label: 'Production', value: 'prod' },
         ]);
         if (mode === null) return 0;
       }
-      if (!MOBILE.includes(platform) || !['debug', 'prod'].includes(mode) || args.length > 2) {
-        usage('build mobile', '<android|ios> [debug|prod]');
+      if (!MOBILE.includes(platform) || !['dev', 'prod'].includes(mode) || args.length > 2) {
+        usage('build mobile', '<android|ios> [dev|prod]');
       }
       await checkNativeProject(context, platform);
-      const result = await runNpm(context, `build:${mode}`);
+      const result = await runNpm(context, `web:build:${mode}`);
       if (result !== 0) return result;
       return runCapacitor(context, 'sync', platform);
     },

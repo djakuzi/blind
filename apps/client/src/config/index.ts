@@ -7,9 +7,17 @@ export class Config implements AppConfigShape {
   readonly api;
 
   constructor() {
-    const resolvedMode = import.meta.env.APP_MODE === 'prod' ? 'prod' : 'debug';
+    const mode = import.meta.env.APP_MODE;
 
-    this.app = createAppConfig(resolvedMode);
+    if (mode !== 'dev' && mode !== 'prod') {
+      throw new Error('APP_MODE must be dev or prod');
+    }
+
+    if (mode !== import.meta.env.MODE) {
+      throw new Error('APP_MODE must match the Vite mode');
+    }
+
+    this.app = createAppConfig(mode);
     this.api = createApiConfig();
   }
 }

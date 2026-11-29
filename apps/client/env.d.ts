@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  readonly APP_MODE?: 'debug' | 'prod';
+  readonly APP_MODE?: 'dev' | 'prod';
   readonly APP_DEEPLINK_SCHEME?: string;
   readonly APP_STATE_CHECK_VERSION?: string;
   readonly APP_STATE_CHECK_VERSION_PROMPT?: string;

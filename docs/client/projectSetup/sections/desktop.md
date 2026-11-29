@@ -32,3 +32,5 @@ Workflow — `.github/workflows/desktop.yml`.
 |---|---|
 | вручную: Actions → Desktop → Run workflow (из default-ветки) | artifacts для трёх ОС, хранятся 14 дней |
 | push тега `v*.*.*` | сборка трёх ОС и GitHub Release, версия — из тега |
+
+Для Desktop workflow требуется переменная репозитория GitHub Actions `API_TARGET` (Settings → Secrets and variables → Actions → Variables) с адресом API для production. Workflow задаёт `APP_MODE=prod` и останавливает сборку, если адрес отсутствует.

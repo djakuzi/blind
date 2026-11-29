@@ -4,7 +4,7 @@
     {
       "name": "web-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": ["run", "web:dev"],
       "port": 5173
     }
   ]

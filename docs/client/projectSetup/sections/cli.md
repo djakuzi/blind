@@ -12,7 +12,7 @@ cd blind/apps/client
 npm ci
 ```
 
-Заполнить `.env.debug` и `.env.prod` по `.env.template` в `apps/client`. Для мобильных платформ — [нативные настройки](../../settingsProject/sections/property.md).
+Заполнить `.env.dev` и `.env.prod` по `.env.template` в `apps/client`. Для мобильных платформ — [нативные настройки](../../settingsProject/sections/property.md).
 
 ## 2. Проверка окружения
 

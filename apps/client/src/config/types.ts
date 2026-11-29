@@ -1,4 +1,4 @@
-export type AppMode = 'prod' | 'debug';
+export type AppMode = 'dev' | 'prod';
 
 export interface ApiConfig {
   baseUrl: string;

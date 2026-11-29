@@ -9,11 +9,11 @@ export function registerDevelopmentSection(registry) {
   registry.addCommand({
     section: 'dev',
     id: 'web',
-    description: 'Start Web: [--mode debug|prod]',
+    description: 'Start Web: [--mode dev|prod]',
     async run(context, args) {
-      const mode = args.length === 0 ? 'debug' : args.length === 2 && args[0] === '--mode' ? args[1] : null;
-      if (!['debug', 'prod'].includes(mode)) throw new Error('Usage: dev web [--mode debug|prod]');
-      return runNpm(context, mode === 'prod' ? 'dev:prod' : 'dev:debug');
+      const mode = args.length === 0 ? 'dev' : args.length === 2 && args[0] === '--mode' ? args[1] : null;
+      if (!['dev', 'prod'].includes(mode)) throw new Error('Usage: dev web [--mode dev|prod]');
+      return runNpm(context, `web:${mode}`);
     },
   });
   registry.addCommand({

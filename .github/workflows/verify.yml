@@ -35,7 +35,13 @@ jobs:
       - name: Prepare example configuration
         run: |
           cp .env.template .env.prod
-          sed 's/^APP_MODE=prod$/APP_MODE=debug/' .env.template > .env.debug
+          sed 's/^APP_MODE=prod$/APP_MODE=dev/' .env.template > .env.dev
+
+      - name: Verify environment
+        run: npm run cli -- project env
+
+      - name: Build Web with dev configuration
+        run: npm run web:build:dev
 
       - name: Verify client
         run: npm run cli -- verify all

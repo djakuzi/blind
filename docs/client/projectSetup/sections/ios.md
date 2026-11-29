@@ -8,10 +8,10 @@
 npm ci
 ```
 
-2. Собрать web-часть (`npm run build:debug` — debug-сборка):
+2. Собрать web-часть (`npm run web:build:dev` — dev-сборка):
 
 ```bash
-npm run build
+npm run web:build:prod
 ```
 
 3. Синхронизировать Capacitor:
