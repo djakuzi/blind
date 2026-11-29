@@ -14,4 +14,8 @@ export const SystemPreloadPlugin: iElectronSystemPlugin = {
   setThemeSource(themeSource) {
     return ipcRenderer.invoke(SYSTEM_CHANNEL.setThemeSource, themeSource);
   },
+
+  exitApp() {
+    return ipcRenderer.invoke(SYSTEM_CHANNEL.exitApp);
+  },
 };

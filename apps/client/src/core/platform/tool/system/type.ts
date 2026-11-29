@@ -10,4 +10,6 @@ export interface iSystemAdapter {
   getScale(): Promise<number | null>;
   prefersDarkTheme(): boolean;
   setThemeSource(themeSource: tSystemThemeSource): Promise<iPlatformActionResult>;
+  canExitApp(): boolean;
+  exitApp(): Promise<iPlatformActionResult>;
 }

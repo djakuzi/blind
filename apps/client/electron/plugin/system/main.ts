@@ -29,6 +29,7 @@ export function registerSystemPlugin() {
   ipcMain.removeHandler(SYSTEM_CHANNEL.getLanguage);
   ipcMain.removeHandler(SYSTEM_CHANNEL.getScale);
   ipcMain.removeHandler(SYSTEM_CHANNEL.setThemeSource);
+  ipcMain.removeHandler(SYSTEM_CHANNEL.exitApp);
 
   ipcMain.handle(SYSTEM_CHANNEL.getLanguage, () => {
     return {
@@ -43,6 +44,16 @@ export function registerSystemPlugin() {
     return {
       value: display.scaleFactor,
     };
+  });
+
+  ipcMain.handle(SYSTEM_CHANNEL.exitApp, (event) => {
+    getWindow(event.sender);
+
+    if (!event.senderFrame || event.senderFrame.parent) {
+      throw new Error('Invalid system exit sender');
+    }
+
+    app.quit();
   });
 
   ipcMain.handle(SYSTEM_CHANNEL.setThemeSource, (_event, themeSource: unknown) => {

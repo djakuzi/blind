@@ -26,7 +26,23 @@ export function createSystemTool(adapter: iSystemAdapter) {
     return adapter.setThemeSource(themeSource);
   }
 
+  function canExitApp() {
+    return adapter.canExitApp();
+  }
+
+  async function exitApp() {
+    if (!canExitApp()) {
+      return {
+        isHandled: false,
+      };
+    }
+
+    return adapter.exitApp();
+  }
+
   return {
+    canExitApp,
+    exitApp,
     getSystemLanguage,
     getSystemScale,
     getPreferredThemeMode,

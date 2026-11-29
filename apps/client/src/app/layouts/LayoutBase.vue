@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { RouterView } from 'vue-router';
+import { ToolSystem } from '@/core/platform';
 import { useLocale } from '@/app/features/locale/composables/useLocale';
 import { useDialog } from '@/app/overlay/dialog/composables/useDialog';
 import { useInputLayer } from '@/app/shared/composables/input/useInputLayer';
@@ -33,14 +34,20 @@ const layoutStyle = computed(() => ({
 }));
 
 function handleExit() {
+  if (!ToolSystem.canExitApp()) return;
+
   dialog.confirm({
     title: navigationLocale.value.exitConfirmTitle,
     yes: {
-      callback: () => console.log('exit: yes'),
+      callback: async () => {
+        try {
+          await ToolSystem.exitApp();
+        } catch (error) {
+          console.error('Failed to exit application:', error);
+        }
+      },
     },
-    no: {
-      callback: () => console.log('exit: no'),
-    },
+    no: {},
   });
 }
 </script>

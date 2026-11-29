@@ -1,5 +1,6 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
+import { ToolSystem } from '@/core/platform';
 
 export function useLayoutHeader() {
   const route = useRoute();
@@ -11,7 +12,7 @@ export function useLayoutHeader() {
     if (!hasLayoutHeader.value) return undefined;
 
     const back = header.value?.back !== false;
-    const exit = header.value?.exit === true;
+    const exit = header.value?.exit === true && ToolSystem.canExitApp();
 
     if (back && exit) return header.value?.priority ?? 'exit';
     if (exit) return 'exit';

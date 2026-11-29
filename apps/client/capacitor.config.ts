@@ -1,3 +1,4 @@
+/// <reference types="@capacitor/app" />
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
@@ -8,6 +9,9 @@ const config: CapacitorConfig = {
     preferredContentMode: 'mobile',
   },
   plugins: {
+    App: {
+      disableBackButtonHandler: true,
+    },
     StatusBar: {
       overlaysWebView: true,
       style: 'DEFAULT',

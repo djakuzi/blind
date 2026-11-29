@@ -24,4 +24,22 @@ export const DesktopSystemAdapter: iSystemAdapter = {
       isHandled: true,
     };
   },
+
+  canExitApp() {
+    return typeof HelperBridge.getDesktopBridge()?.system?.exitApp === 'function';
+  },
+
+  async exitApp() {
+    if (!DesktopSystemAdapter.canExitApp()) {
+      return {
+        isHandled: false,
+      };
+    }
+
+    await HelperBridge.getCapability('system').exitApp();
+
+    return {
+      isHandled: true,
+    };
+  },
 };

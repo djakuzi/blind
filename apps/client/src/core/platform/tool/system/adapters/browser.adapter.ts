@@ -17,4 +17,14 @@ export const BrowserSystemAdapter: iSystemAdapter = {
       isHandled: false,
     };
   },
+
+  canExitApp() {
+    return false;
+  },
+
+  async exitApp() {
+    return {
+      isHandled: false,
+    };
+  },
 };
