@@ -34,7 +34,7 @@
 
 | Задача | Документ |
 |---|---|
-| git, реквесты, issue, оформление документации | `docs/workflow/rules` |
+| git, реквесты, issue, GitHub Actions, оформление документации | `docs/workflow/rules` |
 | `AGENTS.md` | `docs/agents/rules/agentRule.md` |
 | skills, плагины `.ai-core` | `docs/agents/rules/skillRule.md` |
 

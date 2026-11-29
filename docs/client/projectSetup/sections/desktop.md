@@ -26,13 +26,13 @@
 
 ## GitHub Actions
 
-Workflow — `.github/workflows/desktop.yml`.
+Workflow — `.github/workflows/client-release-desktop.yml`.
 
 | Запуск | Результат |
 |---|---|
-| вручную: Actions → Desktop → Run workflow (из default-ветки) | artifacts для трёх ОС, хранятся 14 дней |
+| вручную: Actions → Client / Release Desktop → Run workflow (из default-ветки) | artifacts для трёх ОС, хранятся 14 дней |
 | push тега `v*.*.*` | сборка трёх ОС и GitHub Release, версия — из тега |
 
-Для Desktop workflow требуется переменная репозитория GitHub Actions `API_TARGET` (Settings → Secrets and variables → Actions → Variables) с адресом API для production. Workflow задаёт `APP_MODE=prod` и останавливает сборку, если адрес отсутствует.
+Для workflow `Client / Release Desktop` требуется переменная репозитория GitHub Actions `API_TARGET` (Settings → Secrets and variables → Actions → Variables) с адресом API для production. Workflow задаёт `APP_MODE=prod` и останавливает сборку, если адрес отсутствует.
 
 При запуске по тегу workflow обновляет версию `package.json` перед сборкой. Без тега используется версия из `package.json`. Версия в интерфейсе и версия Desktop-дистрибутива берутся из этого же файла.

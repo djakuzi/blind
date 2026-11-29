@@ -1,4 +1,4 @@
-name: Desktop
+name: Client / Release Desktop
 
 on:
   workflow_dispatch:
