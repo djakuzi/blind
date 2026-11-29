@@ -1,8 +1,15 @@
 export type tLayoutSafeArea = boolean | 'none' | 'horizontal' | 'vertical';
+export type tLayoutHeaderPriority = 'exit' | 'back';
+
+export interface iLayoutHeaderMeta {
+  visible?: boolean;
+  back?: boolean;
+  exit?: boolean;
+  priority?: tLayoutHeaderPriority;
+}
 
 export interface iLayoutRouteMeta {
-  header?: boolean;
-  back?: boolean;
+  header?: iLayoutHeaderMeta;
   safeArea?: tLayoutSafeArea;
   version?: boolean;
 }

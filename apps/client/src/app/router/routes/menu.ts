@@ -13,7 +13,10 @@ export const routeMenu: RouteRecordRaw = {
       component: ViewMenu,
       meta: {
         layout: {
-          back: false,
+          header: {
+            back: false,
+            exit: true,
+          },
         },
         lazy: {
           preload: [KEY_ROUTE.lobby.index, KEY_ROUTE.settings.index],

@@ -13,7 +13,9 @@ export const routeGame: RouteRecordRaw = {
       component: ViewGame,
       meta: {
         layout: {
-          header: false,
+          header: {
+            visible: false,
+          },
         },
       },
     },

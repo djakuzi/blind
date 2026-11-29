@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { RouterView } from 'vue-router';
+import { useLocale } from '@/app/features/locale/composables/useLocale';
+import { useDialog } from '@/app/overlay/dialog/composables/useDialog';
 import { useInputLayer } from '@/app/shared/composables/input/useInputLayer';
 import AppLayoutBackground from '@/app/layouts/components/background/AppLayoutBackground.vue';
 import AppTransitionHeader from '@/app/layouts/components/transition/AppTransitionHeader.vue';
@@ -19,6 +21,8 @@ const layoutElement = ref<HTMLElement | null>(null);
 useInputLayer(layoutElement);
 
 const { hasLayoutHeader } = useLayoutHeader();
+const dialog = useDialog();
+const navigationLocale = useLocale((locale) => locale.common.navigation);
 const { hasLayoutVersion } = useLayoutVersion();
 const { layoutPadding, layoutPaddingHorizontal, layoutPaddingVertical } = useLayoutPadding();
 
@@ -27,6 +31,18 @@ const layoutStyle = computed(() => ({
   '--cp-layout-padding-horizontal': layoutPaddingHorizontal.value,
   '--cp-layout-padding-vertical': layoutPaddingVertical.value,
 }));
+
+function handleExit() {
+  dialog.confirm({
+    title: navigationLocale.value.exitConfirmTitle,
+    yes: {
+      callback: () => console.log('exit: yes'),
+    },
+    no: {
+      callback: () => console.log('exit: no'),
+    },
+  });
+}
 </script>
 
 <template>
@@ -34,7 +50,7 @@ const layoutStyle = computed(() => ({
     <AppLayoutBackground />
 
     <AppTransitionHeader :show="hasLayoutHeader">
-      <WidgetLayoutHeader />
+      <WidgetLayoutHeader @exit="handleExit" />
     </AppTransitionHeader>
 
     <RouterView v-slot="{ Component, route }">

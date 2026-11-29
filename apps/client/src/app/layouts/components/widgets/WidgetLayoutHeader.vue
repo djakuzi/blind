@@ -13,7 +13,9 @@ const { play } = useAudio();
 
 const commonLocale = useLocale((locale) => locale.common);
 const { actions } = useHeaderActions();
-const { hasLayoutBack } = useLayoutHeader();
+const { hasLayoutBack, hasLayoutExit } = useLayoutHeader();
+
+const emit = defineEmits<{ exit: [] }>();
 
 function handleBack() {
   play('sfx.navigation.back');
@@ -51,7 +53,18 @@ function handleBack() {
         </TransitionGroup>
 
         <AppButton
-          v-if="hasLayoutBack"
+          v-if="hasLayoutExit"
+          key="exit"
+          variant="danger"
+          :options-icon="{ group: 'exit', icon: 'exit' }"
+          size="small"
+          :aria-label="commonLocale.navigation.exit"
+          @click="emit('exit')"
+        />
+
+        <AppButton
+          v-else-if="hasLayoutBack"
+          key="back"
           variant="danger"
           :options-icon="{ group: 'back', icon: 'backArrow' }"
           size="small"

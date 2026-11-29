@@ -1,7 +1,9 @@
 {
   "common": {
     "navigation": {
-      "back": "Back"
+      "back": "Back",
+      "exit": "Exit",
+      "exitConfirmTitle": "Exit the game?"
     },
     "actions": {
       "yes": "Yes",
