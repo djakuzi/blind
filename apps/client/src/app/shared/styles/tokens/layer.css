@@ -6,4 +6,5 @@
   --app-layer-modal: 1000;
   --app-layer-toast: 1100;
   --app-layer-loader: 1200;
+  --app-layer-blocking: 2000;
 }
