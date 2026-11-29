@@ -28,4 +28,4 @@ Mode-файлы Vite и переменные, из которых `src/config` �
 
 `package.json` — источник версии клиентской части. Vite передаёт её как `import.meta.env.APP_VERSION` при запуске и сборке Web и Desktop. В `.env`-файлах версия не задаётся.
 
-Нативные версии Android и iOS и номера сборок пока настраиваются отдельно.
+При подготовке мобильной сборки через CLI версия из `package.json` записывается в `versionName` (Android) и `MARKETING_VERSION` (iOS). Для мобильных сборок используется формат `major.minor.patch` без суффиксов. Номера сборок `versionCode` и `CURRENT_PROJECT_VERSION` задаются отдельно и автоматически не изменяются.

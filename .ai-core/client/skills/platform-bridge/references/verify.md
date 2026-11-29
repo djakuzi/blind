@@ -36,12 +36,11 @@ npm run desktop:build
 ## Mobile
 
 ```bash
-npm run web:build:prod
+npm run cli -- build mobile android prod
+npm run cli -- build mobile ios prod
 ```
 
-```bash
-npx cap sync
-```
+CLI обновляет нативную версию приложения и выполняет `cap sync`. iOS требует macOS.
 
 `cap sync` обязателен после изменения native dependencies или `capacitor.config.ts`. Запуск на симуляторе/устройстве — Xcode / Android Studio (`npx cap open ios|android`) или `npx cap run`. Обычно это делает пользователь — опиши шаги и что проверить.
 

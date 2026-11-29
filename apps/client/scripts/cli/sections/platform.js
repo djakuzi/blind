@@ -1,6 +1,7 @@
 import { access } from 'node:fs/promises';
 import { join } from 'node:path';
-import { runNpm, runCapacitor } from '../core/npm.js';
+import { runCapacitor } from '../core/npm.js';
+import { buildMobile } from '../core/mobile.js';
 import { printLine } from '../core/terminal.js';
 import { choose } from '../core/prompt.js';
 
@@ -88,10 +89,7 @@ export function registerPlatformSection(registry) {
         const { platform, build, mode } = parseOptions(selectedArgs, action);
         await ensurePlatform(context, platform);
         if (build) {
-          printLine(`Building Web assets (${mode})...`);
-          const result = await runNpm(context, `web:build:${mode}`);
-          if (result !== 0) return result;
-          const syncResult = await runCapacitor(context, 'sync', platform);
+          const syncResult = await buildMobile(context, platform, mode);
           if (syncResult !== 0 || action === 'sync') return syncResult;
         } else if (action !== 'open') {
           printLine('Using existing Web build. Pass --build to build and sync first.');

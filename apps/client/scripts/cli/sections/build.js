@@ -1,6 +1,7 @@
 import { access } from 'node:fs/promises';
 import { join } from 'node:path';
-import { runNpm, runCapacitor } from '../core/npm.js';
+import { runNpm } from '../core/npm.js';
+import { buildMobile } from '../core/mobile.js';
 import { printLine } from '../core/terminal.js';
 import { choose } from '../core/prompt.js';
 
@@ -83,9 +84,7 @@ export function registerBuildSection(registry) {
         usage('build mobile', '<android|ios> [dev|prod]');
       }
       await checkNativeProject(context, platform);
-      const result = await runNpm(context, `web:build:${mode}`);
-      if (result !== 0) return result;
-      return runCapacitor(context, 'sync', platform);
+      return buildMobile(context, platform, mode);
     },
   });
 

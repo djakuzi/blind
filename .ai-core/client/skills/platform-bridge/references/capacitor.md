@@ -27,7 +27,7 @@
 
 ## После изменений
 
-- Изменился web-код → `npm run web:build:prod` (или `npm run web:build:dev`) → `npx cap sync <platform>` → запуск из Xcode/Android Studio.
+- Изменился web-код → `npm run cli -- build mobile <platform> prod` (или `dev`) → запуск из Xcode/Android Studio. CLI также синхронизирует нативную версию приложения.
 - Изменились native dependencies или `capacitor.config.ts` → обязательно `npx cap sync`.
 - Live reload на устройстве: `npx cap run <platform> --live-reload` (устройство и компьютер в одной сети). `server.cleartext` / `server.url` — только для разработки, не коммитить в production-конфиг.
 

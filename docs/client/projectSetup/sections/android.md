@@ -8,25 +8,21 @@
 npm ci
 ```
 
-2. Собрать web-часть (`npm run web:build:dev` — dev-сборка):
+2. Собрать web-часть, обновить нативную версию из `package.json` и синхронизировать Capacitor:
 
 ```bash
-npm run web:build:prod
+npm run cli -- build mobile android prod
 ```
 
-3. Синхронизировать Capacitor:
+Для dev-сборки указать `dev` вместо `prod`.
 
-```bash
-npx cap sync android
-```
-
-4. Открыть проект в Android Studio:
+3. Открыть проект в Android Studio:
 
 ```bash
 npx cap open android
 ```
 
-5. Выбрать эмулятор или подключённое устройство и нажать **Run**.
+4. Выбрать эмулятор или подключённое устройство и нажать **Run**.
 
 ## Связанные разделы
 
