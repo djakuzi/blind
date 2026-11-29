@@ -44,10 +44,24 @@ jobs:
             npm install --no-audit --no-fund
           fi
 
+      - name: Upload generated lockfile
+        if: ${{ hashFiles('apps/documentation/package-lock.json') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: documentation-lockfile
+          path: apps/documentation/package-lock.json
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Check types
         run: npm run typecheck
 
-      - name: Build documentation
+      - name: Build development documentation
         run: npm run build
         env:
           DOCS_SOURCE_REF: development
+
+      - name: Build main documentation
+        run: npm run build
+        env:
+          DOCS_SOURCE_REF: main
