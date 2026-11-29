@@ -18,6 +18,7 @@ app, core, game, generators, plugins, setup, styles, stores.
 | слои `src/app`, views, layouts, features, stores, providers, overlays, shared components | `docs/client/architecture/sections/app-flow.md` |
 | запуск приложения, setup, готовность, loader | `docs/client/architecture/sections/app-lifecycle.md` |
 | `src/core`, platform runtime/tool, `media`, SDK-обёртки | `docs/client/architecture/sections/core-flow.md` |
+| Input, действия, контексты, слои, фокус | `docs/client/architecture/sections/input-flow.md` |
 | концепция Blind и текущее состояние игры | `docs/client/game/index.md` |
 | игровая логика, состояние, рендер | `docs/client/architecture/sections/game-flow.md` |
 | именование, общий code style | `docs/client/code/rules/codeStyle.md` |

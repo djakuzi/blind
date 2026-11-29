@@ -50,6 +50,7 @@ description: >
 - `docs/client/code/rules/componentProps.md` — публичный API компонента: верхний уровень, общие фрагменты props, группы `options*`.
 - `docs/client/architecture/sections/app-flow.md` — где живёт UI и правила импорта между слоями `shared` (atoms, effects, elements, interaction, ui, widgets), `features`, `view`, `layouts`, `overlay`, `providers`.
 - `docs/client/interface/sections/localization.md` — любой видимый текст и accessibility label идут через Locale, без hardcoded строк.
+- `docs/client/architecture/sections/input-flow.md` — обработка ввода и правила взаимодействия при работе с интерактивными элементами.
 - `docs/client/audio/sections/ui-audio.md` и `docs/client/interface/index.md` — звук и haptic как часть обратной связи.
 
 Перед созданием нового компонента проверь `src/app/shared/components` (atoms, elements, ui, interaction, effects, widgets) и существующие presets/contracts в `src/app/shared/styles`.

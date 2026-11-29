@@ -8,4 +8,5 @@
 - [Архитектура интерфейса](./sections/app-flow.md) — слои `src/app` и зависимости между ними.
 - [Запуск приложения](./sections/app-lifecycle.md) — setup, готовность, loader, ошибки.
 - [Архитектура core-слоя](./sections/core-flow.md) — `src/core`, платформенный слой.
+- [Input](./sections/input-flow.md) — обработка ввода, действия, контексты и фокус.
 - [Архитектура игры](./sections/game-flow.md) — пока не спроектирована.
