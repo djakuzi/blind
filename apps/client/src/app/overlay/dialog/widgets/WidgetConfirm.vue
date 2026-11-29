@@ -39,7 +39,7 @@ function handleOpenChange(value: boolean) {
     :aria-label="title"
     :aria-describedby="description ? descriptionId : undefined"
     :close-on-backdrop="false"
-    max-width="60rem"
+    max-width="100rem"
     @update:model-value="handleOpenChange"
   >
     <template #header>
