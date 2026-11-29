@@ -60,6 +60,10 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            source-main/apps/documentation/package-lock.json
+            source-development/apps/documentation/package-lock.json
 
       - name: Build main and development
         if: steps.sources.outputs.ready == 'true'
@@ -67,11 +71,7 @@ jobs:
           for branch in main development; do
             (
               cd "source-$branch/apps/documentation"
-              if [ -f package-lock.json ]; then
-                npm ci
-              else
-                npm install --no-audit --no-fund
-              fi
+              npm ci
               npm run typecheck
               DOCS_SOURCE_REF="$branch" npm run build
             )

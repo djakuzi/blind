@@ -21,26 +21,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  transfer-lockfile:
-    name: Transfer generated lockfile
-    if: github.event_name == 'pull_request' && github.event.pull_request.number == 38 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/documentation-site'
-    runs-on: ubuntu-latest
-    permissions:
-      actions: read
-    steps:
-      - name: Download verified lockfile
-        uses: actions/download-artifact@v8
-        with:
-          name: documentation-lockfile
-          run-id: 46317109532
-          github-token: ${{ github.token }}
-          path: lockfile
-
-      - name: Emit lockfile bytes for commit
-        run: |
-          echo '98c223c747a00979937489958cb8ee0f6c9910f186f95544097ff8979ed6c8d7  lockfile/package-lock.json' | sha256sum --check
-          base64 -w 1000 lockfile/package-lock.json | sed 's/^/BLIND_LOCKFILE:/'
-
   verify:
     name: Documentation checks
     runs-on: ubuntu-latest
@@ -55,23 +35,11 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: apps/documentation/package-lock.json
 
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install --no-audit --no-fund
-          fi
-
-      - name: Upload generated lockfile
-        if: ${{ hashFiles('apps/documentation/package-lock.json') != '' }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: documentation-lockfile
-          path: apps/documentation/package-lock.json
-          if-no-files-found: error
-          retention-days: 7
+        run: npm ci
 
       - name: Check types
         run: npm run typecheck
@@ -81,7 +49,26 @@ jobs:
         env:
           DOCS_SOURCE_REF: development
 
+      - name: Save development preview
+        run: |
+          mkdir -p "$RUNNER_TEMP/documentation-preview/docs/development"
+          cp -a build/. "$RUNNER_TEMP/documentation-preview/docs/development/"
+
       - name: Build main documentation
         run: npm run build
         env:
           DOCS_SOURCE_REF: main
+
+      - name: Save main preview
+        run: |
+          cp -a build/. "$RUNNER_TEMP/documentation-preview/docs/"
+          test -f "$RUNNER_TEMP/documentation-preview/docs/index.html"
+          test -f "$RUNNER_TEMP/documentation-preview/docs/development/index.html"
+
+      - name: Upload documentation preview
+        uses: actions/upload-artifact@v7
+        with:
+          name: documentation-preview
+          path: ${{ runner.temp }}/documentation-preview
+          if-no-files-found: error
+          retention-days: 7
