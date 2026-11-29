@@ -11,6 +11,7 @@ export const UI_INPUT_ACTION = {
   close: 'close',
   previous: 'previous',
   next: 'next',
+  wheel: 'wheel',
 } as const;
 
 export type tUiInputAction = (typeof UI_INPUT_ACTION)[keyof typeof UI_INPUT_ACTION];
@@ -24,6 +25,7 @@ export const UI_INPUT_OPTIONS: iInputContextOptions = {
       { source: 'touch' },
     ],
     [UI_INPUT_ACTION.close]: [{ source: 'keyboard', control: 'Escape' }],
+    [UI_INPUT_ACTION.wheel]: [{ source: 'wheel' }],
     [UI_INPUT_ACTION.previous]: [
       { source: 'keyboard', control: 'ArrowLeft' },
       { source: 'keyboard', control: 'KeyA' },
@@ -34,6 +36,7 @@ export const UI_INPUT_OPTIONS: iInputContextOptions = {
     ],
   },
   focus: {
+    nativeTabNavigation: false,
     navigation: {
       up: ['ArrowUp', 'KeyW'],
       down: ['ArrowDown', 'KeyS'],

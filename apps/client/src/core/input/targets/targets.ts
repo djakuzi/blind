@@ -34,10 +34,11 @@ export function createInputTargets(onRemove: (registration: iInputTargetRegistra
     };
   }
 
-  function find(root: HTMLElement, action: string, input: tInputEvent): iInputTargetRegistration | undefined {
+  function find(root: HTMLElement, action: string, input: tInputEvent): iInputTargetRegistration[] {
+    const matches: iInputTargetRegistration[] = [];
     const focused = root.ownerDocument.activeElement;
     const target = input.source === 'keyboard' ? focused : input.target;
-    if (!(target instanceof Node) || !root.contains(target)) return;
+    if (!(target instanceof Node) || !root.contains(target)) return matches;
 
     for (let node: Node | null = target; node && root.contains(node); node = node.parentNode) {
       if (!(node instanceof HTMLElement)) continue;
@@ -46,8 +47,9 @@ export function createInputTargets(onRemove: (registration: iInputTargetRegistra
       if (registration.options.pointerOnly && input.source === 'keyboard') continue;
       if (registration.options.directTarget && node !== target) continue;
       if (registration.options.requireFocus !== false && node !== focused && !node.contains(focused)) continue;
-      return registration;
+      if (matches.length === 0 || registration.options.receiveFromChildren) matches.push(registration);
     }
+    return matches;
   }
 
   function isRegistered(registration: iInputTargetRegistration): boolean {
@@ -62,7 +64,7 @@ export function isInputTargetValid(registration: iInputTargetRegistration, root:
   const focused = root.ownerDocument.activeElement;
   if (!root.contains(element) || !isInputElementAvailable(element)) return false;
   if (registration.options.requireFocus !== false && element !== focused && !element.contains(focused)) return false;
-  if (input.name === 'release' && input.source !== 'keyboard') {
+  if (input.name === 'release' && input.source !== 'keyboard' && !registration.options.releaseOutside) {
     const hit = element.ownerDocument.elementFromPoint(input.position.x, input.position.y);
     if (!hit || (registration.options.directTarget ? hit !== element : !element.contains(hit))) return false;
   }

@@ -11,6 +11,7 @@ import { useInputTarget } from '@/app/shared/composables/input/useInputTarget';
 import { UI_INPUT_ACTION } from '@/app/shared/constants/input/uiInput.const';
 import { LibStyle } from '@/core/lib/style';
 import { Input } from '@/core/input';
+import type { iPointerInputEvent, iWheelInputEvent } from '@/core/input';
 import type { tStyleSizeValue } from '@/core/lib/style';
 import type { tBaseSizeVariant } from '@/app/shared/styles/contracts/base';
 import { resolveColorValue, type tColorValue } from '@/app/shared/styles/contracts/color.contract';
@@ -254,8 +255,8 @@ function resetPointerState() {
   dragOffset.value = 0;
 }
 
-function handlePointerDown(event: PointerEvent) {
-  if (props.disabled || props.count <= 1) {
+function handlePointerDown(event: iPointerInputEvent) {
+  if (props.disabled || props.count <= 1 || !event.isPrimary || activePointerId !== null) {
     return;
   }
 
@@ -264,16 +265,16 @@ function handlePointerDown(event: PointerEvent) {
   }
 
   activePointerId = event.pointerId;
-  pointerStartX = event.clientX;
+  pointerStartX = event.position.x;
   pointerMoved = false;
 }
 
-function handlePointerMove(event: PointerEvent) {
+function handlePointerMove(event: iPointerInputEvent) {
   if (event.pointerId !== activePointerId) {
     return;
   }
 
-  const offset = event.clientX - pointerStartX;
+  const offset = event.position.x - pointerStartX;
 
   if (!isDragging.value) {
     if (Math.abs(offset) < DRAG_START_THRESHOLD) {
@@ -288,7 +289,7 @@ function handlePointerMove(event: PointerEvent) {
   updateDragOffset(offset);
 }
 
-function handlePointerUp(event: PointerEvent) {
+function handlePointerUp(event: iPointerInputEvent) {
   if (event.pointerId !== activePointerId) {
     return;
   }
@@ -298,7 +299,7 @@ function handlePointerUp(event: PointerEvent) {
     return;
   }
 
-  const offset = event.clientX - pointerStartX;
+  const offset = event.position.x - pointerStartX;
   const threshold = LibNumber.clamp(activeItemWidth.value * 0.18, 40, 96);
 
   let nextIndex = activeIndex.value;
@@ -314,7 +315,7 @@ function handlePointerUp(event: PointerEvent) {
   setActiveIndex(nextIndex);
 }
 
-function handlePointerCancel(event: PointerEvent) {
+function handlePointerCancel(event: iPointerInputEvent) {
   if (event.pointerId !== activePointerId) {
     return;
   }
@@ -339,7 +340,7 @@ function resetWheelGestureSoon() {
   }, 180);
 }
 
-function handleWheel(event: WheelEvent) {
+function handleWheel(event: iWheelInputEvent) {
   if (props.disabled || !props.wheel || props.count <= 1) {
     return;
   }
@@ -377,6 +378,29 @@ useInputTarget(viewportElement, UI_INPUT_ACTION.previous, (event) => {
 useInputTarget(viewportElement, UI_INPUT_ACTION.next, (event) => {
   if (event.phase === 'press') setActiveIndex(activeIndex.value + 1);
 });
+
+useInputTarget(
+  viewportElement,
+  UI_INPUT_ACTION.activate,
+  (event) => {
+    const input = event.input;
+    if (input.source === 'keyboard' || input.source === 'wheel') return;
+    if (event.phase === 'press') handlePointerDown(input);
+    else if (event.phase === 'move') handlePointerMove(input);
+    else if (event.phase === 'release') handlePointerUp(input);
+    else if (event.phase === 'cancel') handlePointerCancel(input);
+  },
+  { pointerOnly: true, requireFocus: false, receiveFromChildren: true, releaseOutside: true },
+);
+
+useInputTarget(
+  viewportElement,
+  UI_INPUT_ACTION.wheel,
+  (event) => {
+    if (event.input.source === 'wheel') handleWheel(event.input);
+  },
+  { requireFocus: false },
+);
 
 watch(activeIndex, async () => {
   const viewport = viewportElement.value;
@@ -427,12 +451,7 @@ onBeforeUnmount(() => {
         [Input.Attributes.NavigationOwn]: inputFocus && !disabled ? Input.Navigation.Horizontal : null,
       }"
       class="app-slider__viewport"
-      @pointerdown="handlePointerDown"
-      @pointermove="handlePointerMove"
-      @pointerup="handlePointerUp"
-      @pointercancel="handlePointerCancel"
       @click.capture="handleClickCapture"
-      @wheel="handleWheel"
       @keydown.left.prevent
       @keydown.right.prevent
     >

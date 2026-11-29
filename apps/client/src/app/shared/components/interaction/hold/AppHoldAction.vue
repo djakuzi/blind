@@ -434,6 +434,7 @@ function resetHoldState(isImmediate = false) {
 
 function handleInput(event: iInputTargetEvent) {
   const input = event.input;
+  if (input.source === 'wheel') return;
   const key = input.source === 'keyboard' ? `keyboard:${input.control}` : `pointer:${input.pointerId}`;
 
   if (event.phase === 'press') {

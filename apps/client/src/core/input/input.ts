@@ -2,6 +2,7 @@ import { createInputEventBus } from './events/eventBus';
 import { createInputContexts } from './contexts/contexts';
 import { createKeyboardSource } from './sources/keyboard/keyboard';
 import { createPointerSource } from './sources/pointer/pointer';
+import { createWheelSource } from './sources/wheel/wheel';
 import type { iInputState, tInputEvent } from './type';
 
 export function createInput() {
@@ -16,6 +17,7 @@ export function createInput() {
 
   const keyboard = createKeyboardSource(emit);
   const pointer = createPointerSource(emit);
+  const wheel = createWheelSource(emit);
 
   function reset() {
     keyboard.reset();
@@ -35,6 +37,7 @@ export function createInput() {
     document.addEventListener('focusin', contexts.handleFocusChange, true);
     keyboard.start();
     pointer.start();
+    wheel.start();
     window.addEventListener('blur', reset);
     document.addEventListener('visibilitychange', handleVisibilityChange);
   }
@@ -46,6 +49,7 @@ export function createInput() {
     window.removeEventListener('pointerover', contexts.handlePointerFocus, true);
     window.removeEventListener('pointerdown', contexts.handlePointerFocus, true);
     document.removeEventListener('focusin', contexts.handleFocusChange, true);
+    wheel.stop();
     window.removeEventListener('blur', reset);
     document.removeEventListener('visibilitychange', handleVisibilityChange);
     keyboard.stop();

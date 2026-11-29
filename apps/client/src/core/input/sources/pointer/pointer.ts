@@ -3,7 +3,7 @@ import type { iPointerInputEvent, tInputEventName } from '../../type';
 export function createPointerSource(emit: (event: iPointerInputEvent) => void) {
   const active = new Map<number, iPointerInputEvent>();
 
-  function handleEvent(event: PointerEvent, name: tInputEventName) {
+  function handleEvent(event: PointerEvent, name: Exclude<tInputEventName, 'wheel'>) {
     const source =
       event.pointerType === 'mouse' || event.pointerType === 'touch' || event.pointerType === 'pen' ? event.pointerType : 'unknown';
     const controls = ['left', 'middle', 'right', 'back', 'forward'] as const;

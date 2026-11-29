@@ -23,6 +23,8 @@ function handleDocumentKeydown(event: KeyboardEvent) {
     return;
   }
 
+  if (event.key === 'Tab' && event.defaultPrevented) return;
+
   if (!loader.isVisible.value) {
     if (!event.metaKey && !event.ctrlKey && !event.altKey) {
       event.preventDefault();

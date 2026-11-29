@@ -11,7 +11,7 @@ export interface iInputFocusScope {
   options: iInputFocusOptions;
 }
 
-export function createInputFocus(getScope: () => iInputFocusScope | undefined) {
+export function createInputFocus(getScope: () => iInputFocusScope | undefined, getOptions: () => iInputFocusOptions | undefined) {
   function getFocusableElements(): HTMLElement[] {
     const scope = getScope();
     return scope ? findFocusableElements(scope.root, scope.excludedRoots) : [];
@@ -19,6 +19,10 @@ export function createInputFocus(getScope: () => iInputFocusScope | undefined) {
 
   function handleFocusNavigation(event: KeyboardEvent) {
     if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'Tab' && getOptions()?.nativeTabNavigation === false) {
+      event.preventDefault();
+      return;
+    }
     const scope = getScope();
     const navigation = scope?.options.navigation;
     if (!scope || !navigation) return;

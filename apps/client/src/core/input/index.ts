@@ -9,6 +9,7 @@ export type {
   iInputSubscription,
   iKeyboardInputEvent,
   iPointerInputEvent,
+  iWheelInputEvent,
   tInputEvent,
   tInputListener,
   tInputEventName,

@@ -1,6 +1,6 @@
 import type { tInputNavigationDirection } from './navigation/navigation';
 
-export type tInputEventName = 'press' | 'release' | 'move' | 'cancel';
+export type tInputEventName = 'press' | 'release' | 'move' | 'cancel' | 'wheel';
 
 export interface iKeyboardInputEvent {
   source: 'keyboard';
@@ -12,7 +12,7 @@ export interface iKeyboardInputEvent {
 
 export interface iPointerInputEvent {
   source: 'mouse' | 'touch' | 'pen' | 'unknown';
-  name: tInputEventName;
+  name: Exclude<tInputEventName, 'wheel'>;
   pointerId: number;
   pointerType: string;
   isPrimary: boolean;
@@ -23,7 +23,17 @@ export interface iPointerInputEvent {
   target: EventTarget | null;
 }
 
-export type tInputEvent = iKeyboardInputEvent | iPointerInputEvent;
+export interface iWheelInputEvent {
+  source: 'wheel';
+  name: 'wheel';
+  deltaX: number;
+  deltaY: number;
+  deltaMode: number;
+  target: EventTarget | null;
+  preventDefault(): void;
+}
+
+export type tInputEvent = iKeyboardInputEvent | iPointerInputEvent | iWheelInputEvent;
 export type tInputListener<T extends tInputEventName = tInputEventName> = (event: tInputEvent & { name: T }) => void;
 
 export interface iInputState {
@@ -38,7 +48,8 @@ export interface iInputSubscription {
 export type tInputBinding =
   | { source: 'keyboard'; control: string }
   | { source: 'mouse'; control: 'left' | 'middle' | 'right' | 'back' | 'forward' }
-  | { source: 'touch' };
+  | { source: 'touch' }
+  | { source: 'wheel' };
 
 export interface iInputContextOptions {
   bindings: Record<string, readonly tInputBinding[]>;
@@ -47,6 +58,7 @@ export interface iInputContextOptions {
 
 export interface iInputFocusOptions {
   navigation?: Partial<Record<tInputNavigationDirection, readonly string[]>>;
+  nativeTabNavigation?: boolean;
   focusOnHover?: boolean;
   focusOnPress?: boolean;
 }
@@ -76,6 +88,8 @@ export interface iInputTargetOptions {
   pointerOnly?: boolean;
   requireFocus?: boolean;
   directTarget?: boolean;
+  receiveFromChildren?: boolean;
+  releaseOutside?: boolean;
 }
 
 export interface iInputLayer {

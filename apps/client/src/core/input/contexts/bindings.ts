@@ -2,7 +2,8 @@ import type { iInputContextOptions, tInputBinding, tInputEvent } from '../type';
 
 function matches(binding: tInputBinding, event: tInputEvent) {
   if (binding.source !== event.source) return false;
-  if (binding.source === 'touch') return true;
+  if (binding.source === 'touch' || binding.source === 'wheel') return true;
+  if (event.source === 'touch' || event.source === 'wheel') return false;
   return binding.control === event.control;
 }
 

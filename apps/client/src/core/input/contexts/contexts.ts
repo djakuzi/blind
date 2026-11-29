@@ -10,7 +10,7 @@ export function createInputContexts() {
   const contexts = new Map<string, iInputContextOptions>();
   const actionBus = createInputActionBus();
   const targets = createInputTargets((registration) => sessions.cancelTarget(registration));
-  const focus = createInputFocus(getFocusScope);
+  const focus = createInputFocus(getFocusScope, () => (activeContext === undefined ? undefined : contexts.get(activeContext)?.focus));
   let activeContext: string | undefined;
   const layers = createInputLayers({
     hasContext: (context) => contexts.has(context),
