@@ -1,9 +1,0 @@
-:root {
-  --app-layer-base: 0;
-  --app-layer-raised: 10;
-  --app-layer-sticky: 100;
-  --app-layer-overlay: 900;
-  --app-layer-modal: 1000;
-  --app-layer-toast: 1100;
-  --app-layer-loader: 1200;
-}

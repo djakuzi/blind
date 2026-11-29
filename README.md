@@ -1,38 +1,31 @@
-# Game Blind
+# Blind
 
-blind - the game
+Кроссплатформенная PvP-аркада для Web, Desktop, Android и iOS.
 
-## Разделы
+## Быстрый старт
 
-- [Разворачивание проекта](./docs/projectSetup/index.md)
-- [Настройка проекта](./docs/settingsProject/index.md)
-- [Работа в проекте(CONTRIBUTING)](CONTRIBUTING.md)
-- [Архитектура](./docs/architecture/index.md)
-- [Плагины](./docs/plugins/index.md)
-- [Генераторы](./docs/generators/index.md)
-- [Интерфейс](./docs/interface/index.md)
-- [Аудио](./docs/audio/index.md)
+- [Подготовка и требования](./docs/client/projectSetup/index.md)
+- [Запуск через CLI](./docs/client/projectSetup/sections/cli.md)
+- Запуск вручную: [Web](./docs/client/projectSetup/sections/web.md), [Desktop](./docs/client/projectSetup/sections/desktop.md), [Android](./docs/client/projectSetup/sections/android.md), [iOS](./docs/client/projectSetup/sections/ios.md).
 
-## История изменений
+## Документация
 
-Подробности в файле [CHANGELOG.md](CHANGELOG.md)
+Общая:
 
-## Настройка конфигурации
+- [Работа над проектом](./CONTRIBUTING.md)
+- [Процесс работы](./docs/workflow/index.md)
+- [Агенты](./docs/agents/index.md)
 
-См. [Документацию по конфигурации Vite](https://vite.dev/config/).
+Клиент:
 
-## Рекомендации
+- [Контекст Blind](./docs/client/game/index.md) — концепция игры и текущее состояние.
+- [Настройка проекта](./docs/client/settingsProject/index.md)
+- [Код](./docs/client/code/index.md)
+- [Архитектура](./docs/client/architecture/index.md)
+- [Интерфейс](./docs/client/interface/index.md)
+- [Аудио](./docs/client/audio/index.md)
+- [Генераторы](./docs/client/generators/index.md)
+- [Плагины](./docs/client/plugins/index.md)
+- [CLI](./docs/client/cli/index.md)
 
-### IDE
-
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (отключите Vetur).
-
-### Браузер
-
-- Браузеры на основе Chromium (Chrome, Edge, Brave и др.):
-- [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-- [Включить Custom Object Formatter в Chrome DevTools](http://bit.ly/object-formatters)
-
-### Поддержка типов для импортов `.vue` в TS
-
-TypeScript по умолчанию не может обрабатывать информацию о типах для импортов `.vue`, поэтому мы заменяем CLI `tsc` на `vue-tsc` для проверки типов. В редакторах необходимо установить [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar), чтобы языковой сервис TypeScript распознавал типы `.vue`.
+[История изменений](./CHANGELOG.md)

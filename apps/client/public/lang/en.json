@@ -1,0 +1,157 @@
+{
+  "common": {
+    "navigation": {
+      "back": "Back",
+      "exit": "Exit",
+      "exitConfirmTitle": "Exit the game?"
+    },
+    "actions": {
+      "yes": "Yes",
+      "no": "No"
+    }
+  },
+  "views": {
+    "menu": {
+      "index": {
+        "ui": {
+          "join": "Join",
+          "header": {
+            "connection": "Connection",
+            "settings": "Settings"
+          },
+          "matchSetup": {
+            "accessibilityLabel": "Game mode selection",
+            "itemAccessibilityLabel": "{current} of {total}",
+            "players": "Players",
+            "connection": "Connection"
+          }
+        },
+        "modals": {
+          "joinSession": {
+            "steps": {
+              "connection": {
+                "title": "Connection type"
+              },
+              "lobby": {
+                "title": "Lobby",
+                "placeholder": "Available lobbies will appear here"
+              }
+            },
+            "next": "Next",
+            "back": "Back",
+            "code": "Room code",
+            "demoDevice": "Demo device",
+            "demo": "Demo mode: no real connection will be made."
+          },
+          "onlineEntry": {
+            "title": "Online game",
+            "create": "Create lobby",
+            "quickMatch": "Quick match",
+            "unavailable": "Coming soon",
+            "demo": "Demo mode: no real lobby will be created."
+          }
+        }
+      }
+    },
+    "lobby": {
+      "index": {
+        "ui": {
+          "title": "Lobby",
+          "demo": "Demo lobby: no connection to other players has been established."
+        }
+      }
+    },
+    "settings": {
+      "index": {
+        "ui": {
+          "theme": "Theme",
+          "scale": "Interface size",
+          "sound": "Sound",
+          "soundSaveError": "Your sound setting may not be saved after restarting the app.",
+          "language": "Language",
+          "accessibilityLabel": "Settings",
+          "changeLanguage": "Change language"
+        },
+        "modals": {
+          "changeLanguage": {
+            "title": "Change language",
+            "searchPlaceholder": "Search language",
+            "emptyText": "No languages found",
+            "loading": "Loading language",
+            "loadError": "Failed to load language",
+            "retry": "Retry",
+            "cancel": "Cancel"
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "theme": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "scale": {
+      "small": "Small",
+      "default": "Default",
+      "large": "Large"
+    },
+    "sound": {
+      "on": "On",
+      "off": "Off"
+    }
+  },
+  "game": {
+    "modes": {
+      "single-hit": {
+        "title": "DUEL",
+        "description": "One hit — one life"
+      },
+      "health": {
+        "title": "COMBAT",
+        "description": "Fight until your health runs out"
+      },
+      "survival": {
+        "title": "SURVIVAL",
+        "description": "Survive as long as you can",
+        "locked": {
+          "title": "Mode unavailable",
+          "description": "This mode is still in development"
+        }
+      }
+    },
+    "format": {
+      "playerCount": {
+        "one": "{count} player",
+        "few": "{count} players",
+        "many": "{count} players",
+        "other": "{count} players"
+      },
+      "players": {
+        "1v1": "1 VS 1",
+        "2v2": "2 VS 2"
+      },
+      "rounds": {
+        "one": "{count} round",
+        "few": "{count} rounds",
+        "many": "{count} rounds",
+        "other": "{count} rounds"
+      }
+    }
+  },
+  "connectionTypes": {
+    "BLUETOOTH": {
+      "title": "Bluetooth",
+      "description": "Nearby player"
+    },
+    "LAN": {
+      "title": "Local network",
+      "description": "Same Wi-Fi network"
+    },
+    "ONLINE": {
+      "title": "Online",
+      "description": "Play online"
+    }
+  }
+}

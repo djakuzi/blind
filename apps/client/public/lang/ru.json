@@ -1,0 +1,157 @@
+{
+  "common": {
+    "navigation": {
+      "back": "Назад",
+      "exit": "Выход",
+      "exitConfirmTitle": "Выйти из игры?"
+    },
+    "actions": {
+      "yes": "Да",
+      "no": "Нет"
+    }
+  },
+  "views": {
+    "menu": {
+      "index": {
+        "ui": {
+          "join": "Подключиться",
+          "header": {
+            "connection": "Подключение",
+            "settings": "Настройки"
+          },
+          "matchSetup": {
+            "accessibilityLabel": "Выбор режима игры",
+            "itemAccessibilityLabel": "{current} из {total}",
+            "players": "Игроки",
+            "connection": "Подключение"
+          }
+        },
+        "modals": {
+          "joinSession": {
+            "steps": {
+              "connection": {
+                "title": "Способ подключения"
+              },
+              "lobby": {
+                "title": "Лобби",
+                "placeholder": "Здесь появятся доступные лобби"
+              }
+            },
+            "next": "Далее",
+            "back": "Назад",
+            "code": "Код комнаты",
+            "demoDevice": "Демонстрационное устройство",
+            "demo": "Демонстрационный режим: реальное подключение не выполняется."
+          },
+          "onlineEntry": {
+            "title": "Сетевая игра",
+            "create": "Создать лобби",
+            "quickMatch": "Быстрая игра",
+            "unavailable": "Скоро",
+            "demo": "Демонстрационный режим: реальное лобби не создаётся."
+          }
+        }
+      }
+    },
+    "lobby": {
+      "index": {
+        "ui": {
+          "title": "Лобби",
+          "demo": "Демонстрационное лобби: соединение с игроками не установлено."
+        }
+      }
+    },
+    "settings": {
+      "index": {
+        "ui": {
+          "theme": "Тема",
+          "scale": "Размер интерфейса",
+          "sound": "Звук",
+          "soundSaveError": "Настройка звука могла не сохраниться после перезапуска приложения.",
+          "language": "Язык",
+          "accessibilityLabel": "Настройки",
+          "changeLanguage": "Сменить язык"
+        },
+        "modals": {
+          "changeLanguage": {
+            "title": "Сменить язык",
+            "searchPlaceholder": "Поиск языка",
+            "emptyText": "Языки не найдены",
+            "loading": "Загружаем язык",
+            "loadError": "Не удалось загрузить язык",
+            "retry": "Повторить",
+            "cancel": "Отмена"
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "theme": {
+      "system": "Система",
+      "light": "Светлая",
+      "dark": "Тёмная"
+    },
+    "scale": {
+      "small": "Мелкий",
+      "default": "Обычный",
+      "large": "Большой"
+    },
+    "sound": {
+      "on": "Вкл",
+      "off": "Выкл"
+    }
+  },
+  "game": {
+    "modes": {
+      "single-hit": {
+        "title": "DUEL",
+        "description": "Одно попадание — одна жизнь"
+      },
+      "health": {
+        "title": "COMBAT",
+        "description": "Сражайся, пока здоровье не закончится"
+      },
+      "survival": {
+        "title": "SURVIVAL",
+        "description": "Продержись как можно дольше",
+        "locked": {
+          "title": "Режим недоступен",
+          "description": "Этот режим ещё в разработке"
+        }
+      }
+    },
+    "format": {
+      "playerCount": {
+        "one": "{count} игрок",
+        "few": "{count} игрока",
+        "many": "{count} игроков",
+        "other": "{count} игроков"
+      },
+      "players": {
+        "1v1": "1 VS 1",
+        "2v2": "2 VS 2"
+      },
+      "rounds": {
+        "one": "{count} раунд",
+        "few": "{count} раунда",
+        "many": "{count} раундов",
+        "other": "{count} раундов"
+      }
+    }
+  },
+  "connectionTypes": {
+    "BLUETOOTH": {
+      "title": "Bluetooth",
+      "description": "Игрок поблизости"
+    },
+    "LAN": {
+      "title": "Локальная сеть",
+      "description": "Одна сеть Wi-Fi"
+    },
+    "ONLINE": {
+      "title": "Онлайн",
+      "description": "Играй по сети"
+    }
+  }
+}

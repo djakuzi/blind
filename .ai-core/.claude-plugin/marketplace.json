@@ -1,0 +1,14 @@
+{
+  "name": "blind-local",
+  "description": "Локальный marketplace проекта Blind: по плагину skills на каждое приложение.",
+  "owner": {
+    "name": "djakuzi"
+  },
+  "plugins": [
+    {
+      "name": "blind-client",
+      "source": "./client",
+      "description": "Skills клиента Blind."
+    }
+  ]
+}

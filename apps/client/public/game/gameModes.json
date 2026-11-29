@@ -1,0 +1,67 @@
+{
+  "modes": [
+    {
+      "key": "single-hit",
+      "name": "DUEL",
+      "rounds": 3,
+      "keyOptions": ["1v1", "2v2"],
+      "locked": false
+    },
+    {
+      "key": "health",
+      "name": "COMBAT",
+      "rounds": 3,
+      "keyOptions": ["1v1", "2v2"],
+      "locked": false
+    },
+    {
+      "key": "survival",
+      "name": "SURVIVAL",
+      "rounds": 3,
+      "keyOptions": ["1v1", "2v2"],
+      "locked": true
+    }
+  ],
+  "data": {
+    "modes": {
+      "single-hit": {
+        "image": {
+          "dark": "/game/images/gameMode/duel-dark.png",
+          "light": "/game/images/gameMode/duel-light.png"
+        }
+      },
+      "health": {
+        "image": {
+          "dark": "/game/images/gameMode/combat-dark.png",
+          "light": "/game/images/gameMode/combat-light.png"
+        }
+      },
+      "survival": {
+        "image": {
+          "dark": "/game/images/gameMode/clash-dark.webp",
+          "light": "/game/images/gameMode/clash-light.webp"
+        }
+      }
+    },
+    "options": {
+      "1v1": {
+        "players": 2,
+        "teamSize": 1,
+        "connections": ["BLUETOOTH", "LAN", "ONLINE"],
+        "icon": {
+          "dark": "/game/icons/playerOption/1v1-dark.svg",
+          "light": "/game/icons/playerOption/1v1-light.svg"
+        }
+      },
+      "2v2": {
+        "players": 4,
+        "teamSize": 2,
+        "connections": ["LAN", "ONLINE"],
+        "icon": {
+          "dark": "/game/icons/playerOption/2v2-dark.svg",
+          "light": "/game/icons/playerOption/2v2-light.svg"
+        }
+      }
+    }
+  }
+}

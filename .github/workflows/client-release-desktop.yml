@@ -1,0 +1,117 @@
+name: Client / Release Desktop
+
+on:
+  workflow_dispatch:
+
+  push:
+    tags:
+      - 'v*.*.*'
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+
+    permissions:
+      contents: read
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS
+            os: macos-latest
+            command: npm run desktop:package:mac
+            artifact_name: blind-macos
+            artifact_path: |
+              apps/client/release/desktop/*.dmg
+
+          - name: Windows
+            os: windows-latest
+            command: npm run desktop:package:win
+            artifact_name: blind-windows
+            artifact_path: |
+              apps/client/release/desktop/*.exe
+
+          - name: Linux
+            os: ubuntu-latest
+            command: npm run desktop:package:linux
+            artifact_name: blind-linux
+            artifact_path: |
+              apps/client/release/desktop/*.AppImage
+              apps/client/release/desktop/*.deb
+
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+    defaults:
+      run:
+        working-directory: apps/client
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/client/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Use tag as application version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: npm version "$GITHUB_REF_NAME" --no-git-tag-version --allow-same-version
+
+      - name: Build package
+        env:
+          APP_MODE: prod
+          API_TARGET: ${{ vars.API_TARGET }}
+        shell: bash
+        run: |
+          node -e "if (!process.env.API_TARGET) throw new Error('Configure the API_TARGET repository variable before packaging')"
+          ${{ matrix.command }}
+
+      - name: Upload package
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: ${{ matrix.artifact_path }}
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Create GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download packages
+        uses: actions/download-artifact@v8
+        with:
+          pattern: blind-*
+          path: release
+          merge-multiple: true
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          mapfile -t files < <(find release -type f -print)
+
+          gh release create "${GITHUB_REF_NAME}" "${files[@]}" \
+            --title "Blind ${GITHUB_REF_NAME}" \
+            --generate-notes
