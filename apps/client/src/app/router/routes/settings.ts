@@ -14,6 +14,9 @@ export const routeSettings: RouteRecordRaw = {
       meta: {
         layout: {
           version: true,
+          header: {
+            logo: false,
+          },
         },
       },
     },
