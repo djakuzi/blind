@@ -5,7 +5,7 @@ import { ToolSystem } from '@/core/platform';
 const THEME_MEDIA_QUERY = '(prefers-color-scheme: dark)';
 
 export function useAppThemeMode() {
-  const resolvedThemeMode = ref<ToolSystem.tSystemThemeMode>(ToolSystem.getPreferredThemeMode());
+  const resolvedThemeMode = ref<ToolSystem.tSystemThemeMode>(getResolvedThemeMode());
   let themeMediaQueryList: MediaQueryList | undefined;
   let themeObserver: MutationObserver | undefined;
 
@@ -14,7 +14,7 @@ export function useAppThemeMode() {
       return ToolSystem.getPreferredThemeMode();
     }
 
-    const colorScheme = getComputedStyle(document.documentElement).colorScheme;
+    const colorScheme = document.documentElement.getAttribute(APP_THEME_ATTRIBUTE_NAME);
 
     if (colorScheme === 'dark') {
       return 'dark';

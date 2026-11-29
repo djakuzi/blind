@@ -80,7 +80,7 @@ watch(
         :active="active"
         :disabled="!active"
         :options-image="{
-          loading: active ? 'eager' : 'lazy',
+          loading: 'eager',
           fetchPriority: active ? 'high' : 'low',
           shouldLoad: Math.abs(index - activeIndex) <= 1,
         }"

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router';
+import { startRoutePreload } from '@/app/router';
 import ProviderOnlineEntry from '@/app/providers/ProviderOnlineEntry.vue';
 import ProviderSessionJoin from '@/app/providers/ProviderSessionJoin.vue';
 import ProviderDialog from '@/app/providers/ProviderDialog.vue';
@@ -18,6 +19,6 @@ const isMobileDevice = PlatformRuntime.isMobileDevice();
   <ProviderSessionJoin v-if="setup.isReady.value" />
   <ProviderOnlineEntry v-if="setup.isReady.value" />
   <ProviderDialog v-if="setup.isReady.value" />
-  <ProviderLoaderApp />
+  <ProviderLoaderApp @hidden="startRoutePreload" />
   <ProviderOrientation v-if="isMobileDevice" />
 </template>

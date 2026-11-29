@@ -1,4 +1,4 @@
-import type { RouteRecordName, Router } from 'vue-router';
+import type { RouteLocationNormalized, RouteRecordName, Router } from 'vue-router';
 import { LibScheduler } from '@/core/lib/scheduler';
 import { preloadRoute } from './routeLazy';
 import type { iRouteLazyMeta } from './routeLazy.type';
@@ -14,12 +14,8 @@ function preloadNextRoute(name: RouteRecordName) {
 export function setupRouteLazyRunner(router: Router) {
   let preloadSession = 0;
 
-  router.afterEach((to, _from, failure) => {
-    if (failure) {
-      return;
-    }
-
-    const lazyMeta = to.meta.lazy as iRouteLazyMeta | undefined;
+  function schedulePreload(route: RouteLocationNormalized) {
+    const lazyMeta = route.meta.lazy as iRouteLazyMeta | undefined;
     const preloadRoutes = lazyMeta?.preload ?? [];
     const currentSession = ++preloadSession;
 
@@ -50,5 +46,15 @@ export function setupRouteLazyRunner(router: Router) {
     runPreloadQueue().catch((error) => {
       console.error('Failed to run route preload queue:', error);
     });
+  }
+
+  router.afterEach((to, from, failure) => {
+    if (failure || to.path === from.path) {
+      return;
+    }
+
+    schedulePreload(to);
   });
+
+  schedulePreload(router.currentRoute.value);
 }

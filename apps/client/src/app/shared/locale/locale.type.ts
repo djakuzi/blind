@@ -10,6 +10,7 @@ export interface iStaticLocale {
     audioError: string;
     gameModes: string;
     gameModesError: string;
+    startupView: string;
     retry: string;
   };
 }

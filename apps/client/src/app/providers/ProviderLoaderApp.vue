@@ -6,11 +6,20 @@ import WidgetLoaderApp from '@/app/overlay/loader/widgets/WidgetLoaderApp.vue';
 import { useInputLayer } from '@/app/shared/composables/input/useInputLayer';
 import { UI_INPUT_LAYER_PRIORITY } from '@/app/shared/constants/input/uiInput.const';
 
+const emit = defineEmits<{
+  hidden: [];
+}>();
+
 const loader = useLoaderProvider();
 const loaderElement = ref<HTMLElement | null>(null);
 useInputLayer(loaderElement, { active: loader.isInputBlocked, priority: UI_INPUT_LAYER_PRIORITY.loader, trapFocus: true });
 
 const LOADER_ROOT_SELECTOR = '[data-app-loader-root]';
+
+function handleHidden() {
+  loader.handleHidden();
+  emit('hidden');
+}
 
 function getLoaderRoot() {
   return document.querySelector<HTMLElement>(LOADER_ROOT_SELECTOR);
@@ -76,6 +85,6 @@ useEventListener(document, 'keydown', handleDocumentKeydown, {
     :progress-mode="loader.progressMode.value"
     :text="loader.text.value"
     :error="loader.error.value"
-    @hidden="loader.handleHidden"
+    @hidden="handleHidden"
   />
 </template>

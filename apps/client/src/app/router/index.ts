@@ -29,6 +29,15 @@ const router = createRouter({
   routes: [rootRoute],
 });
 
-setupRouteLazyRunner(router);
+let isRoutePreloadStarted = false;
+
+export function startRoutePreload() {
+  if (isRoutePreloadStarted) {
+    return;
+  }
+
+  isRoutePreloadStarted = true;
+  setupRouteLazyRunner(router);
+}
 
 export default router;
