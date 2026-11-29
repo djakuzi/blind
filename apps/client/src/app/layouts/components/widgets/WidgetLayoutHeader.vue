@@ -8,7 +8,7 @@ import AppLogo from '@/app/shared/components/ui/logo/AppLogo.vue';
 
 const commonLocale = useLocale((locale) => locale.common);
 const { actions } = useHeaderActions();
-const { hasLayoutBack, hasLayoutExit } = useLayoutHeader();
+const { hasLayoutBack, hasLayoutExit, hasLayoutLogo } = useLayoutHeader();
 
 const emit = defineEmits<{
   exit: [];
@@ -20,7 +20,9 @@ const emit = defineEmits<{
   <header class="layout-header">
     <AppFlex align="center" justify="between" :gap="4" width="100%">
       <AppFlex align="center" :gap="4">
-        <AppLogo size="small" />
+        <Transition name="layout-header-logo">
+          <AppLogo v-if="hasLayoutLogo" size="small" />
+        </Transition>
       </AppFlex>
 
       <AppFlex align="center" :gap="3">
@@ -88,17 +90,23 @@ const emit = defineEmits<{
   gap: var(--app-space-3);
 }
 
+.layout-header :deep(.layout-header-logo-enter-active),
+.layout-header :deep(.layout-header-logo-leave-active),
 .layout-header__actions :deep(.layout-header-action-enter-active),
 .layout-header__actions :deep(.layout-header-action-leave-active) {
   transition: opacity var(--app-motion-duration-fast) var(--app-motion-ease-default);
 }
 
+.layout-header :deep(.layout-header-logo-enter-from),
+.layout-header :deep(.layout-header-logo-leave-to),
 .layout-header__actions :deep(.layout-header-action-enter-from),
 .layout-header__actions :deep(.layout-header-action-leave-to) {
   opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .layout-header :deep(.layout-header-logo-enter-active),
+  .layout-header :deep(.layout-header-logo-leave-active),
   .layout-header__actions :deep(.layout-header-action-enter-active),
   .layout-header__actions :deep(.layout-header-action-leave-active) {
     transition: none;

@@ -3,6 +3,7 @@ export type tLayoutHeaderPriority = 'exit' | 'back';
 
 export interface iLayoutHeaderMeta {
   visible?: boolean;
+  logo?: boolean;
   back?: boolean;
   exit?: boolean;
   priority?: tLayoutHeaderPriority;

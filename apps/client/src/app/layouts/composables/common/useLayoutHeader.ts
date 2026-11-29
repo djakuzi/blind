@@ -7,6 +7,7 @@ export function useLayoutHeader() {
 
   const header = computed(() => route.meta.layout?.header);
   const hasLayoutHeader = computed(() => header.value?.visible !== false);
+  const hasLayoutLogo = computed(() => header.value?.logo !== false);
 
   const navigationAction = computed(() => {
     if (!hasLayoutHeader.value) return undefined;
@@ -26,6 +27,7 @@ export function useLayoutHeader() {
 
   return {
     hasLayoutHeader,
+    hasLayoutLogo,
     hasLayoutBack,
     hasLayoutExit,
   };
