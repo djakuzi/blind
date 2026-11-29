@@ -30,6 +30,7 @@ const rootDocuments = [
 
 const config: Config = {
   title: 'Blind',
+  favicon: 'img/favicon.svg',
   url: siteUrl,
   baseUrl: branchBaseUrls[sourceRef],
   trailingSlash: true,
@@ -107,11 +108,19 @@ const config: Config = {
     ],
   ],
   themeConfig: {
+    colorMode: {
+      defaultMode: 'light',
+      respectPrefersColorScheme: true,
+    },
     docs: {
       sidebar: { hideable: true },
     },
     navbar: {
-      title: 'Blind',
+      logo: {
+        alt: 'Blind',
+        src: 'img/blind-light.svg',
+        srcDark: 'img/blind-dark.svg',
+      },
       items: [
         { type: 'doc', docId: 'README', label: 'Документация', position: 'left' },
         { type: 'doc', docId: 'CONTRIBUTING', label: 'Работа над проектом', position: 'left' },
