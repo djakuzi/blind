@@ -3,6 +3,7 @@ import type { Config } from '@docusaurus/types';
 import type { Options, ThemeConfig } from '@docusaurus/preset-classic';
 import { themes as prismThemes } from 'prism-react-renderer';
 import repositoryLinks from './src/remark/repositoryLinks';
+import { generateSidebarItems } from './src/navigation/generateSidebarItems';
 
 const repositoryRoot = resolve(__dirname, '../..');
 const repositoryUrl = 'https://github.com/djakuzi/blind';
@@ -59,6 +60,9 @@ const config: Config = {
           include: ['docs/**/*.md', ...rootDocuments],
           routeBasePath: '/',
           sidebarPath: './sidebars.ts',
+          sidebarItemsGenerator: generateSidebarItems,
+          sidebarCollapsible: true,
+          sidebarCollapsed: true,
           beforeDefaultRemarkPlugins: [
             [repositoryLinks, { repositoryRoot, repositoryUrl, sourceRef, rootDocuments }],
           ],
@@ -72,13 +76,30 @@ const config: Config = {
       } satisfies Options,
     ],
   ],
+  themes: [
+    [
+      '@easyops-cn/docusaurus-search-local',
+      {
+        hashed: true,
+        indexDocs: true,
+        indexBlog: false,
+        indexPages: false,
+        docsRouteBasePath: '/',
+        language: ['en', 'ru'],
+        highlightSearchTermsOnTargetPage: true,
+      },
+    ],
+  ],
   themeConfig: {
+    docs: {
+      sidebar: { hideable: true },
+    },
     navbar: {
       title: 'Blind',
       items: [
         { type: 'doc', docId: 'README', label: 'Документация', position: 'left' },
-        { type: 'doc', docId: 'CONTRIBUTING', label: 'Contributing', position: 'left' },
-        { type: 'doc', docId: 'CHANGELOG', label: 'Changelog', position: 'left' },
+        { type: 'doc', docId: 'CONTRIBUTING', label: 'Работа над проектом', position: 'left' },
+        { type: 'doc', docId: 'CHANGELOG', label: 'История изменений', position: 'left' },
         { href: repositoryUrl, label: 'GitHub', position: 'right' },
       ],
     },
