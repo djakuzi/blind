@@ -60,6 +60,7 @@ export interface iInputFocusOptions {
   navigation?: Partial<Record<tInputNavigationDirection, readonly string[]>>;
   nativeTabNavigation?: boolean;
   focusOnHover?: boolean;
+  blurOnHoverLeave?: boolean;
   focusOnPress?: boolean;
 }
 

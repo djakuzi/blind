@@ -1,10 +1,11 @@
 import { createInputActionBus } from '../events/actionBus';
 import { createInputFocus } from '../focus/controller';
 import type { iInputFocusScope } from '../focus/controller';
-import type { iInputContextOptions } from '../type';
+import type { iInputContextOptions, tInputEvent } from '../type';
 import { createInputTargets } from '../targets/targets';
 import { createInputLayers } from '../layers/layers';
 import { createInputSessions } from './sessions';
+import { getInputActions } from './bindings';
 
 export function createInputContexts() {
   const contexts = new Map<string, iInputContextOptions>();
@@ -15,7 +16,10 @@ export function createInputContexts() {
   const layers = createInputLayers({
     hasContext: (context) => contexts.has(context),
     onActiveLayerChange(context, previous) {
-      if (activeContext === context) sessions.cancelLayer(context, previous);
+      if (activeContext === context) {
+        focus.clearHoverFocus();
+        sessions.cancelLayer(context, previous);
+      }
     },
     actionBus,
   });
@@ -58,6 +62,7 @@ export function createInputContexts() {
     if (activeContext === name) return;
 
     activeContext = name;
+    focus.clearHoverFocus();
     sessions.cancelAll();
   }
 
@@ -76,6 +81,19 @@ export function createInputContexts() {
     return { root: active.element, excludedRoots, options, trapFocus: active.trapFocus };
   }
 
+  function handleFocusChange() {
+    focus.clearHoverFocus();
+    sessions.handleFocusChange();
+  }
+
+  function handleInput(input: tInputEvent) {
+    const options = activeContext === undefined ? undefined : contexts.get(activeContext);
+    if (input.source === 'keyboard' && input.name === 'press' && options && getInputActions(options, input).length > 0) {
+      focus.clearHoverFocus();
+    }
+    sessions.handleInput(input);
+  }
+
   return {
     createContext,
     setActiveContext,
@@ -85,9 +103,11 @@ export function createInputContexts() {
     getFocusableElements: focus.getFocusableElements,
     handleFocusNavigation: focus.handleFocusNavigation,
     handlePointerFocus: focus.handlePointerFocus,
-    handleFocusChange: sessions.handleFocusChange,
+    handlePointerFocusLeave: focus.handlePointerFocusLeave,
+    clearHoverFocus: focus.clearHoverFocus,
+    handleFocusChange,
     subscribeAction: actionBus.subscribe,
     registerTarget: targets.register,
-    handleInput: sessions.handleInput,
+    handleInput,
   };
 }

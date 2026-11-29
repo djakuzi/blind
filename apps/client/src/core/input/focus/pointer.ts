@@ -16,4 +16,5 @@ export function focusPointerTarget(event: PointerEvent, root: HTMLElement, exclu
   const element = target;
   if (isHover && (element.isContentEditable || element.matches('input, textarea, select'))) return;
   if (root.ownerDocument.activeElement !== element) element.focus({ preventScroll: true });
+  return root.ownerDocument.activeElement === element ? element : undefined;
 }

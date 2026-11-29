@@ -44,6 +44,7 @@ export const UI_INPUT_OPTIONS: iInputContextOptions = {
       right: ['ArrowRight', 'KeyD'],
     },
     focusOnHover: true,
+    blurOnHoverLeave: true,
     focusOnPress: true,
   },
 };

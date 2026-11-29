@@ -33,6 +33,7 @@ export function createInput() {
     isStarted = true;
     window.addEventListener('keydown', contexts.handleFocusNavigation, true);
     window.addEventListener('pointerover', contexts.handlePointerFocus, true);
+    window.addEventListener('pointerout', contexts.handlePointerFocusLeave, true);
     window.addEventListener('pointerdown', contexts.handlePointerFocus, true);
     document.addEventListener('focusin', contexts.handleFocusChange, true);
     keyboard.start();
@@ -47,6 +48,7 @@ export function createInput() {
     isStarted = false;
     window.removeEventListener('keydown', contexts.handleFocusNavigation, true);
     window.removeEventListener('pointerover', contexts.handlePointerFocus, true);
+    window.removeEventListener('pointerout', contexts.handlePointerFocusLeave, true);
     window.removeEventListener('pointerdown', contexts.handlePointerFocus, true);
     document.removeEventListener('focusin', contexts.handleFocusChange, true);
     wheel.stop();
@@ -54,6 +56,7 @@ export function createInput() {
     document.removeEventListener('visibilitychange', handleVisibilityChange);
     keyboard.stop();
     pointer.stop();
+    contexts.clearHoverFocus();
   }
 
   function getState(): iInputState {

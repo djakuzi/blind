@@ -13,6 +13,12 @@ export interface iInputFocusScope {
 }
 
 export function createInputFocus(getScope: () => iInputFocusScope | undefined, getOptions: () => iInputFocusOptions | undefined) {
+  let hoverFocusedElement: HTMLElement | undefined;
+
+  function clearHoverFocus() {
+    hoverFocusedElement = undefined;
+  }
+
   function getFocusableElements(): HTMLElement[] {
     const scope = getScope();
     return scope ? findFocusableElements(scope.root, scope.excludedRoots) : [];
@@ -27,6 +33,7 @@ export function createInputFocus(getScope: () => iInputFocusScope | undefined, g
         return;
       }
       if (scope?.trapFocus) {
+        clearHoverFocus();
         event.preventDefault();
         const candidates = getTabbableElements(scope.root, scope.excludedRoots);
         const activeElement = scope.root.ownerDocument.activeElement;
@@ -67,6 +74,7 @@ export function createInputFocus(getScope: () => iInputFocusScope | undefined, g
       (activeElement instanceof HTMLElement && activeElement.hasAttribute(InputAttributes.Focus) && scope.root.contains(activeElement)
         ? activeElement
         : undefined);
+    clearHoverFocus();
     if (current && ownsFocusDirection(current, scope.root, direction)) return;
     const next = current ? findFocusNeighbor(current, elements, direction) : elements[0];
     if (!next && activeElement instanceof HTMLElement && activeElement.matches('input[type="search"]')) return;
@@ -80,9 +88,31 @@ export function createInputFocus(getScope: () => iInputFocusScope | undefined, g
     if (!scope) return;
     const isHover = event.type === 'pointerover';
     if (isHover && (!scope.options.focusOnHover || event.pointerType !== 'mouse' || event.buttons !== 0)) return;
-    if (!isHover && (!scope.options.focusOnPress || (event.pointerType === 'mouse' && event.button !== 0))) return;
-    focusPointerTarget(event, scope.root, scope.excludedRoots, isHover);
+    if (!isHover) {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      if (event.target instanceof Node && hoverFocusedElement?.contains(event.target)) clearHoverFocus();
+      if (!scope.options.focusOnPress) return;
+    }
+
+    const previous = scope.root.ownerDocument.activeElement;
+    const target = focusPointerTarget(event, scope.root, scope.excludedRoots, isHover);
+    if (isHover && scope.options.blurOnHoverLeave && target && target !== previous && getScope()?.root === scope.root) {
+      hoverFocusedElement = target;
+    }
   }
 
-  return { getFocusableElements, handleFocusNavigation, handlePointerFocus };
+  function handlePointerFocusLeave(event: PointerEvent) {
+    if (!event.isPrimary || event.pointerType !== 'mouse') return;
+    const element = hoverFocusedElement;
+    if (!element || !(event.target instanceof Node) || !element.contains(event.target)) return;
+    if (event.relatedTarget instanceof Node && element.contains(event.relatedTarget)) return;
+
+    clearHoverFocus();
+    const scope = getScope();
+    if (scope?.options.blurOnHoverLeave && scope.root.contains(element) && element.ownerDocument.activeElement === element) {
+      element.blur();
+    }
+  }
+
+  return { getFocusableElements, handleFocusNavigation, handlePointerFocus, handlePointerFocusLeave, clearHoverFocus };
 }
