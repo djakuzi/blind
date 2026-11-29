@@ -27,7 +27,7 @@ const emit = defineEmits<{
 
       <AppFlex align="center" :gap="3">
         <TransitionGroup name="layout-header-action" tag="div" class="layout-header__actions">
-          <template v-for="action in actions" :key="action.key">
+          <template v-for="action in actions" :key="`action:${action.key}`">
             <AppButton
               v-if="!action.icon"
               variant="secondary"
@@ -45,27 +45,26 @@ const emit = defineEmits<{
               @click="action.onClick"
             />
           </template>
+          <AppButton
+            v-if="hasLayoutExit"
+            key="navigation:exit"
+            variant="danger"
+            :options-icon="{ group: 'exit', icon: 'exit' }"
+            size="small"
+            :aria-label="commonLocale.navigation.exit"
+            @click="emit('exit')"
+          />
+
+          <AppButton
+            v-else-if="hasLayoutBack"
+            key="navigation:back"
+            variant="danger"
+            :options-icon="{ group: 'back', icon: 'backArrow' }"
+            size="small"
+            :aria-label="commonLocale.navigation.back"
+            @click="emit('back')"
+          />
         </TransitionGroup>
-
-        <AppButton
-          v-if="hasLayoutExit"
-          key="exit"
-          variant="danger"
-          :options-icon="{ group: 'exit', icon: 'exit' }"
-          size="small"
-          :aria-label="commonLocale.navigation.exit"
-          @click="emit('exit')"
-        />
-
-        <AppButton
-          v-else-if="hasLayoutBack"
-          key="back"
-          variant="danger"
-          :options-icon="{ group: 'back', icon: 'backArrow' }"
-          size="small"
-          :aria-label="commonLocale.navigation.back"
-          @click="emit('back')"
-        />
       </AppFlex>
     </AppFlex>
   </header>
