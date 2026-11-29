@@ -39,11 +39,11 @@ function handleOpenChange(value: boolean) {
     :aria-label="title"
     :aria-describedby="description ? descriptionId : undefined"
     :close-on-backdrop="false"
-    max-width="100rem"
+    width="auto"
     @update:model-value="handleOpenChange"
   >
     <template #header>
-      <AppTitle :text="title" tag="h2" />
+      <AppTitle :text="title" tag="h2" font-size="3xl"/>
     </template>
 
     <AppFlex direction="column" align="center" :gap="5">
