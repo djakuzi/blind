@@ -14,6 +14,8 @@ import BlindDark from '@/assets/icons/logo/blind-dark.svg?raw';
 import BlindLight from '@/assets/icons/logo/blind-light.svg?raw';
 import BlindTextRightDark from '@/assets/icons/logo/blind-text-right-dark.svg?raw';
 import BlindTextRightLight from '@/assets/icons/logo/blind-text-right-light.svg?raw';
+import RotateDeviceDark from '@/assets/icons/orientation/rotate-device-dark.svg?raw';
+import RotateDeviceLight from '@/assets/icons/orientation/rotate-device-light.svg?raw';
 import SettingsDark from '@/assets/icons/settings/settings-dark.svg?raw';
 import SettingsLight from '@/assets/icons/settings/settings-light.svg?raw';
 
@@ -43,6 +45,10 @@ export const ICONS_ASSETS = {
     blindLight: BlindLight,
     blindTextRightDark: BlindTextRightDark,
     blindTextRightLight: BlindTextRightLight,
+  },
+  orientation: {
+    rotateDeviceDark: RotateDeviceDark,
+    rotateDeviceLight: RotateDeviceLight,
   },
   settings: {
     settingsDark: SettingsDark,

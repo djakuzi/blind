@@ -4,6 +4,7 @@ export const UI_INPUT_CONTEXT = 'ui';
 
 export const UI_INPUT_LAYER_PRIORITY = {
   loader: 100,
+  orientation: 200,
 } as const;
 
 export const UI_INPUT_ACTION = {

@@ -1,4 +1,8 @@
 export interface iStaticLocale {
+  orientation: {
+    title: string;
+    description: string;
+  };
   loading: {
     language: string;
     languageError: string;
