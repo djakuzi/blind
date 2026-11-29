@@ -21,3 +21,17 @@ export function getFocusableElements(root: HTMLElement, excludedRoots: readonly 
 
   return elements.filter((element) => isFocusableElement(element, root, excludedRoots));
 }
+
+export function getTabbableElements(root: HTMLElement, excludedRoots: readonly HTMLElement[]): HTMLElement[] {
+  return [...root.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)]
+    .filter(
+      (element) =>
+        isFocusableElement(element, root, excludedRoots) &&
+        (element.tabIndex >= 0 || (element.isContentEditable && !element.hasAttribute('tabindex'))),
+    )
+    .sort((first, second) => {
+      const firstIndex = first.tabIndex > 0 ? first.tabIndex : Infinity;
+      const secondIndex = second.tabIndex > 0 ? second.tabIndex : Infinity;
+      return firstIndex === secondIndex ? 0 : firstIndex - secondIndex;
+    });
+}

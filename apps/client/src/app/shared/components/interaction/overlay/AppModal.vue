@@ -6,8 +6,7 @@ import type { PropsAppCard } from '@/app/shared/components/elements/card/AppCard
 import { computed, nextTick, onBeforeUnmount, ref, useSlots, watch } from 'vue';
 import { useInputLayer } from '@/app/shared/composables/input/useInputLayer';
 import { useInputTarget } from '@/app/shared/composables/input/useInputTarget';
-import { UI_INPUT_ACTION, UI_INPUT_CONTEXT } from '@/app/shared/constants/input/uiInput.const';
-import { Input } from '@/core/input';
+import { UI_INPUT_ACTION } from '@/app/shared/constants/input/uiInput.const';
 import { LibStyle } from '@/core/lib/style';
 import AppCard from '@/app/shared/components/elements/card/AppCard.vue';
 
@@ -58,7 +57,7 @@ const emit = defineEmits<{
 const slots = useSlots();
 const backdropRef = ref<HTMLElement | null>(null);
 const modalPanelRef = ref<HTMLElement | null>(null);
-const { layer: inputLayer } = useInputLayer(backdropRef, { active: () => props.modelValue });
+const { layer: inputLayer } = useInputLayer(backdropRef, { active: () => props.modelValue, trapFocus: true });
 useInputTarget(
   backdropRef,
   UI_INPUT_ACTION.activate,
@@ -105,44 +104,6 @@ const modalStyle = computed(() => ({
 
 function closeModal() {
   emit('update:modelValue', false);
-}
-
-function handleTab(event: KeyboardEvent) {
-  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
-  if (Input.getActiveContext() !== UI_INPUT_CONTEXT || !inputLayer.value || Input.getActiveLayer(UI_INPUT_CONTEXT) !== inputLayer.value.id)
-    return;
-  const panel = modalPanelRef.value;
-  if (!panel) return;
-
-  const candidates = Array.from(
-    panel.querySelectorAll<HTMLElement>(
-      'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex], [contenteditable]:not([contenteditable="false"])',
-    ),
-  ).filter((element) => {
-    if (
-      (element.tabIndex < 0 && !(element.isContentEditable && !element.hasAttribute('tabindex'))) ||
-      element.hasAttribute(Input.Attributes.FocusDisabled) ||
-      element.closest('[hidden], [inert], [aria-hidden="true"]')
-    )
-      return false;
-    if (element.getClientRects().length === 0) return false;
-    const visibility = getComputedStyle(element).visibility;
-    return visibility !== 'hidden' && visibility !== 'collapse';
-  });
-
-  event.preventDefault();
-  if (!candidates.length) {
-    panel.focus({ preventScroll: true });
-    return;
-  }
-  const current = candidates.indexOf(panel.ownerDocument.activeElement as HTMLElement);
-  const next =
-    current === -1
-      ? event.shiftKey
-        ? candidates.length - 1
-        : 0
-      : (current + (event.shiftKey ? -1 : 1) + candidates.length) % candidates.length;
-  candidates[next]?.focus({ preventScroll: true });
 }
 
 function lockBodyScroll() {
@@ -232,7 +193,7 @@ onBeforeUnmount(() => {
 <template>
   <Teleport to="body">
     <Transition name="app-modal" @after-leave="handleAfterLeave">
-      <div v-if="modelValue" ref="backdropRef" class="app-modal" :style="modalStyle">
+      <div v-if="modelValue" ref="backdropRef" class="app-modal" :style="modalStyle" tabindex="-1">
         <div
           ref="modalPanelRef"
           class="app-modal__panel"
@@ -242,7 +203,6 @@ onBeforeUnmount(() => {
           :aria-labelledby="ariaLabelledby"
           :aria-describedby="ariaDescribedby"
           tabindex="-1"
-          @keydown.tab="handleTab"
         >
           <AppCard v-bind="cardProps" class="app-modal__card" padding-x="0" padding-y="0" overflow="hidden">
             <header v-if="hasHeaderSlot" class="app-modal__header">

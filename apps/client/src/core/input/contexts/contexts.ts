@@ -73,7 +73,7 @@ export function createInputContexts() {
         ? [layer.element]
         : [],
     );
-    return { root: active.element, excludedRoots, options };
+    return { root: active.element, excludedRoots, options, trapFocus: active.trapFocus };
   }
 
   return {

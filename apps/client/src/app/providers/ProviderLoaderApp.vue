@@ -8,11 +8,9 @@ import { UI_INPUT_LAYER_PRIORITY } from '@/app/shared/constants/input/uiInput.co
 
 const loader = useLoaderProvider();
 const loaderElement = ref<HTMLElement | null>(null);
-useInputLayer(loaderElement, { active: loader.isInputBlocked, priority: UI_INPUT_LAYER_PRIORITY.loader });
+useInputLayer(loaderElement, { active: loader.isInputBlocked, priority: UI_INPUT_LAYER_PRIORITY.loader, trapFocus: true });
 
 const LOADER_ROOT_SELECTOR = '[data-app-loader-root]';
-const FOCUSABLE_SELECTOR =
-  'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
 
 function getLoaderRoot() {
   return document.querySelector<HTMLElement>(LOADER_ROOT_SELECTOR);
@@ -22,8 +20,6 @@ function handleDocumentKeydown(event: KeyboardEvent) {
   if (!loader.isInputBlocked.value) {
     return;
   }
-
-  if (event.key === 'Tab' && event.defaultPrevented) return;
 
   if (!loader.isVisible.value) {
     if (!event.metaKey && !event.ctrlKey && !event.altKey) {
@@ -50,45 +46,6 @@ function handleDocumentKeydown(event: KeyboardEvent) {
     event.preventDefault();
     event.stopImmediatePropagation();
     return;
-  }
-
-  if (event.key !== 'Tab') {
-    return;
-  }
-
-  const focusableElements = Array.from(loaderRoot.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
-
-  if (focusableElements.length === 0) {
-    event.preventDefault();
-    loaderRoot.focus({ preventScroll: true });
-    return;
-  }
-
-  const firstElement = focusableElements[0];
-  const lastElement = focusableElements[focusableElements.length - 1];
-
-  if (!firstElement || !lastElement) {
-    return;
-  }
-
-  if (document.activeElement === loaderRoot) {
-    event.preventDefault();
-
-    if (event.shiftKey) {
-      lastElement.focus({ preventScroll: true });
-    } else {
-      firstElement.focus({ preventScroll: true });
-    }
-
-    return;
-  }
-
-  if (event.shiftKey && document.activeElement === firstElement) {
-    event.preventDefault();
-    lastElement.focus({ preventScroll: true });
-  } else if (!event.shiftKey && document.activeElement === lastElement) {
-    event.preventDefault();
-    firstElement.focus({ preventScroll: true });
   }
 }
 

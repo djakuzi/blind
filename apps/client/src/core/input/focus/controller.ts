@@ -1,7 +1,7 @@
 import type { tInputNavigationDirection } from '../navigation/navigation';
 import type { iInputFocusOptions } from '../type';
 import { InputAttributes } from './attributes';
-import { getFocusableElements as findFocusableElements } from './elements';
+import { getFocusableElements as findFocusableElements, getTabbableElements } from './elements';
 import { findFocusNeighbor, ownsFocusDirection } from './navigation';
 import { focusPointerTarget } from './pointer';
 
@@ -9,6 +9,7 @@ export interface iInputFocusScope {
   root: HTMLElement;
   excludedRoots: HTMLElement[];
   options: iInputFocusOptions;
+  trapFocus: boolean;
 }
 
 export function createInputFocus(getScope: () => iInputFocusScope | undefined, getOptions: () => iInputFocusOptions | undefined) {
@@ -19,11 +20,31 @@ export function createInputFocus(getScope: () => iInputFocusScope | undefined, g
 
   function handleFocusNavigation(event: KeyboardEvent) {
     if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key === 'Tab' && getOptions()?.nativeTabNavigation === false) {
-      event.preventDefault();
-      return;
-    }
     const scope = getScope();
+    if (event.key === 'Tab') {
+      if (getOptions()?.nativeTabNavigation === false) {
+        event.preventDefault();
+        return;
+      }
+      if (scope?.trapFocus) {
+        event.preventDefault();
+        const candidates = getTabbableElements(scope.root, scope.excludedRoots);
+        const activeElement = scope.root.ownerDocument.activeElement;
+        if (candidates.length === 0) {
+          if (!scope.root.contains(activeElement)) scope.root.focus({ preventScroll: true });
+          return;
+        }
+        const current = candidates.findIndex((element) => element === activeElement);
+        const next =
+          current === -1
+            ? event.shiftKey
+              ? candidates.length - 1
+              : 0
+            : (current + (event.shiftKey ? -1 : 1) + candidates.length) % candidates.length;
+        candidates[next]?.focus();
+        return;
+      }
+    }
     const navigation = scope?.options.navigation;
     if (!scope || !navigation) return;
     const direction = (Object.keys(navigation) as tInputNavigationDirection[]).find((key) => navigation[key]?.includes(event.code));

@@ -8,6 +8,7 @@ export interface iInputLayerComposableOptions {
   context?: string;
   active?: MaybeRefOrGetter<boolean>;
   priority?: number;
+  trapFocus?: boolean;
 }
 
 export function useInputLayer(element: Ref<HTMLElement | null>, options: iInputLayerComposableOptions = {}) {
@@ -20,7 +21,11 @@ export function useInputLayer(element: Ref<HTMLElement | null>, options: iInputL
       ([root, active], _previous, onCleanup) => {
         if (!root || !active) return;
 
-        const current = Input.openLayer(options.context ?? UI_INPUT_CONTEXT, { element: root, priority: options.priority });
+        const current = Input.openLayer(options.context ?? UI_INPUT_CONTEXT, {
+          element: root,
+          priority: options.priority,
+          trapFocus: options.trapFocus,
+        });
         layer.value = current;
         onCleanup(() => {
           current.close();

@@ -5,6 +5,7 @@ export interface iInputLayerRecord {
   id: symbol;
   element?: HTMLElement;
   priority: number;
+  trapFocus: boolean;
 }
 
 interface iInputLayersDependencies {
@@ -37,7 +38,7 @@ export function createInputLayers(dependencies: iInputLayersDependencies) {
     const priority = options.priority ?? 0;
     if (!Number.isFinite(priority)) throw new Error('Input layer priority must be a finite number');
     const id = Symbol('input-layer');
-    const layer: iInputLayerRecord = { id, element: options.element, priority };
+    const layer: iInputLayerRecord = { id, element: options.element, priority, trapFocus: options.trapFocus ?? false };
     const stack = layers.get(context) ?? [];
     stack.push(layer);
     layers.set(context, stack);

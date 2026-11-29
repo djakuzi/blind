@@ -66,6 +66,7 @@ export interface iInputFocusOptions {
 export interface iInputLayerOptions {
   element?: HTMLElement;
   priority?: number;
+  trapFocus?: boolean;
 }
 
 export interface iInputActionEvent {
