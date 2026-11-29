@@ -7,8 +7,10 @@ import ProviderOrientation from '@/app/providers/ProviderOrientation.vue';
 import ProviderLoaderApp from '@/app/providers/ProviderLoaderApp.vue';
 import '@/app/shared/styles/index.css';
 import { useSetupLifecycle } from '@/core/app/setup/lifecycle/useSetupLifecycle';
+import { PlatformRuntime } from '@/core/platform';
 
 const setup = useSetupLifecycle();
+const isMobileDevice = PlatformRuntime.isMobileDevice();
 </script>
 
 <template>
@@ -17,5 +19,5 @@ const setup = useSetupLifecycle();
   <ProviderOnlineEntry v-if="setup.isReady.value" />
   <ProviderDialog v-if="setup.isReady.value" />
   <ProviderLoaderApp />
-  <ProviderOrientation />
+  <ProviderOrientation v-if="isMobileDevice" />
 </template>
