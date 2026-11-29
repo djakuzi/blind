@@ -2,6 +2,10 @@
   "common": {
     "navigation": {
       "back": "Back"
+    },
+    "actions": {
+      "yes": "Yes",
+      "no": "No"
     }
   },
   "views": {

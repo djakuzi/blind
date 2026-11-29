@@ -2,6 +2,10 @@
   "common": {
     "navigation": {
       "back": "Назад"
+    },
+    "actions": {
+      "yes": "Да",
+      "no": "Нет"
     }
   },
   "views": {
