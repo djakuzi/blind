@@ -5,10 +5,12 @@ import { createInputSetup } from './interface/input.setup';
 import { createLanguageSetup } from './interface/language.setup';
 import { createScaleSetup } from './interface/scale.setup';
 import { createThemeSetup } from './interface/theme.setup';
+import { createEnvironmentSetup } from './platform/environment.setup';
 import { createViewSetup } from './platform/view.setup';
 
 export function createAppSetupRegistry(pinia: Pinia) {
   return [
+    ...(import.meta.env.APP_MODE === 'debug' ? [createEnvironmentSetup()] : []),
     createViewSetup(),
     createInputSetup(),
     createThemeSetup(pinia),

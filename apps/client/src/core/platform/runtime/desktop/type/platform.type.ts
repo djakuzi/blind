@@ -1,4 +1,4 @@
 import type { tElectronPlatform } from '../../../../../../electron/type';
-import type { tAppPlatform } from '../../type';
+import type { tAppOS } from '../../type';
 
-export type tDesktopAppPlatform = Extract<tAppPlatform, tElectronPlatform>;
+export type tDesktopAppPlatform = Extract<tAppOS, tElectronPlatform>;

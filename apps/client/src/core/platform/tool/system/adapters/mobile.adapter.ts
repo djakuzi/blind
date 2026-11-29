@@ -32,7 +32,7 @@ export const MobileSystemAdapter: iSystemAdapter = {
   },
 
   canExitApp() {
-    return PlatformRuntime.getPlatform() === 'android' && Capacitor.isPluginAvailable('App');
+    return PlatformRuntime.isAndroid() && Capacitor.isPluginAvailable('App');
   },
 
   async exitApp() {
