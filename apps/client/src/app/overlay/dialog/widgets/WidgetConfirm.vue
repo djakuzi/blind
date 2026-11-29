@@ -43,7 +43,7 @@ function handleOpenChange(value: boolean) {
     @update:model-value="handleOpenChange"
   >
     <template #header>
-      <AppTitle :text="title" tag="h2" font-size="xl" />
+      <AppTitle :text="title" tag="h2" />
     </template>
 
     <AppFlex direction="column" align="center" :gap="5">
