@@ -1,20 +1,20 @@
-import { HelperMediaQuery } from '../../../runtime/shared/helpers/media-query.helper';
 import type { iInputAdapter } from '../type';
 
 export const BrowserInputAdapter: iInputAdapter = {
-  supportsPointerEvents() {
-    return {
-      value: typeof globalThis.PointerEvent !== 'undefined',
-    };
-  },
+  getCapabilities() {
+    const canMatchMedia = typeof globalThis.matchMedia === 'function';
 
-  matchesMediaQuery(query) {
     return {
-      value: HelperMediaQuery.matches(query),
+      value: {
+        pointerEvents: typeof globalThis.PointerEvent !== 'undefined',
+        touch: {
+          maxPoints: typeof globalThis.navigator?.maxTouchPoints === 'number' ? globalThis.navigator.maxTouchPoints : null,
+        },
+        pointer: {
+          fine: canMatchMedia ? globalThis.matchMedia('(any-pointer: fine)').matches : null,
+          hover: canMatchMedia ? globalThis.matchMedia('(any-hover: hover)').matches : null,
+        },
+      },
     };
-  },
-
-  subscribeMediaQuery(query, callback) {
-    return HelperMediaQuery.subscribe(query, callback);
   },
 };

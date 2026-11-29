@@ -1,9 +1,16 @@
-import type { iPlatformSubscription, iPlatformValue } from '../../type';
+import type { iPlatformValue } from '../../type';
 
-export type tInputMediaQueryChangeCallback = (matches: boolean) => void;
+export interface iInputCapabilities {
+  pointerEvents: boolean;
+  touch: {
+    maxPoints: number | null;
+  };
+  pointer: {
+    fine: boolean | null;
+    hover: boolean | null;
+  };
+}
 
 export interface iInputAdapter {
-  supportsPointerEvents(): iPlatformValue<boolean>;
-  matchesMediaQuery(query: string): iPlatformValue<boolean>;
-  subscribeMediaQuery(query: string, callback: tInputMediaQueryChangeCallback): iPlatformSubscription;
+  getCapabilities(): iPlatformValue<iInputCapabilities>;
 }
