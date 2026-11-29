@@ -6,6 +6,8 @@ import LanDark from '@/assets/icons/connectionType/lan-dark.svg?raw';
 import LanLight from '@/assets/icons/connectionType/lan-light.svg?raw';
 import OnlineDark from '@/assets/icons/connectionType/online-dark.svg?raw';
 import OnlineLight from '@/assets/icons/connectionType/online-light.svg?raw';
+import ExitDark from '@/assets/icons/exit/exit-dark.svg?raw';
+import ExitLight from '@/assets/icons/exit/exit-light.svg?raw';
 import LockDark from '@/assets/icons/locked/lock-dark.svg?raw';
 import LockLight from '@/assets/icons/locked/lock-light.svg?raw';
 import BlindDark from '@/assets/icons/logo/blind-dark.svg?raw';
@@ -27,6 +29,10 @@ export const ICONS_ASSETS = {
     lanLight: LanLight,
     onlineDark: OnlineDark,
     onlineLight: OnlineLight,
+  },
+  exit: {
+    exitDark: ExitDark,
+    exitLight: ExitLight,
   },
   locked: {
     lockDark: LockDark,
