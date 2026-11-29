@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { RouterView, useRouter } from 'vue-router';
+import { RouterView, useRoute, useRouter } from 'vue-router';
 import { ToolSystem } from '@/core/platform';
 import { useLocale } from '@/app/features/locale/composables/useLocale';
 import { useDialog } from '@/app/overlay/dialog/composables/useDialog';
@@ -24,6 +24,10 @@ const layoutElement = ref<HTMLElement | null>(null);
 const { layer: inputLayer } = useInputLayer(layoutElement);
 
 const router = useRouter();
+const route = useRoute();
+const screenKey = computed(() => route.name ?? route.path);
+const headerActionsKey = ref<string | symbol | undefined>(screenKey.value);
+
 const { play } = useAudio();
 const { hasLayoutHeader, hasLayoutBack, hasLayoutExit } = useLayoutHeader();
 const dialog = useDialog();
@@ -36,6 +40,18 @@ const layoutStyle = computed(() => ({
   '--cp-layout-padding-horizontal': layoutPaddingHorizontal.value,
   '--cp-layout-padding-vertical': layoutPaddingVertical.value,
 }));
+
+watch(
+  screenKey,
+  () => {
+    headerActionsKey.value = undefined;
+  },
+  { flush: 'pre' },
+);
+
+function handleScreenBeforeEnter() {
+  headerActionsKey.value = screenKey.value;
+}
 
 function handleBack() {
   if (!hasLayoutBack.value) return;
@@ -86,11 +102,11 @@ watch(inputLayer, (layer, _previous, onCleanup) => {
     <AppLayoutBackground />
 
     <AppTransitionHeader :show="hasLayoutHeader">
-      <WidgetLayoutHeader @exit="handleExit" @back="handleBack" />
+      <WidgetLayoutHeader :actions-key="headerActionsKey" @exit="handleExit" @back="handleBack" />
     </AppTransitionHeader>
 
     <RouterView v-slot="{ Component, route }">
-      <AppTransitionScreen>
+      <AppTransitionScreen @before-enter="handleScreenBeforeEnter">
         <component :is="Component" :key="route.name ?? route.path" />
       </AppTransitionScreen>
     </RouterView>

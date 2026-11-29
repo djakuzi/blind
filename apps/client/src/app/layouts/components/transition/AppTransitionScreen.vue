@@ -1,6 +1,12 @@
+<script setup lang="ts">
+const emit = defineEmits<{
+  beforeEnter: [];
+}>();
+</script>
+
 <template>
   <div class="app-transition-screen">
-    <Transition name="app-transition-screen-view" mode="out-in">
+    <Transition name="app-transition-screen-view" mode="out-in" @before-enter="emit('beforeEnter')">
       <slot />
     </Transition>
   </div>
