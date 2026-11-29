@@ -378,6 +378,17 @@ useInputTarget(viewportElement, UI_INPUT_ACTION.next, (event) => {
   if (event.phase === 'press') setActiveIndex(activeIndex.value + 1);
 });
 
+watch(activeIndex, async () => {
+  const viewport = viewportElement.value;
+  const focused = viewport?.ownerDocument.activeElement;
+  if (!viewport || !focused || !viewport.contains(focused)) return;
+
+  await nextTick();
+  const currentFocus = viewport.ownerDocument.activeElement;
+  if (currentFocus !== focused && currentFocus !== viewport.ownerDocument.body) return;
+  getActiveItemElement()?.querySelector<HTMLElement>(`[${Input.Attributes.Focus}]`)?.focus({ preventScroll: true });
+});
+
 watch(
   [activeIndex, () => props.count, () => itemOptions.value.width, () => itemOptions.value.maxWidth, () => itemOptions.value.gap],
   () => {
@@ -413,12 +424,9 @@ onBeforeUnmount(() => {
     <div
       ref="viewportElement"
       v-bind="{
-        [Input.Attributes.Focus]: inputFocus ? '' : null,
-        [Input.Attributes.FocusDisabled]: inputFocus && disabled ? '' : null,
         [Input.Attributes.NavigationOwn]: inputFocus && !disabled ? Input.Navigation.Horizontal : null,
       }"
       class="app-slider__viewport"
-      :tabindex="disabled ? -1 : 0"
       @pointerdown="handlePointerDown"
       @pointermove="handlePointerMove"
       @pointerup="handlePointerUp"
@@ -438,6 +446,7 @@ onBeforeUnmount(() => {
             role="group"
             :aria-label="itemAccessibilityLabel(index, count)"
             :aria-hidden="!isItemActive(index)"
+            :inert="!isItemActive(index)"
           >
             <div class="app-slider__item-content">
               <slot name="item" :index="index" :active="isItemActive(index)" />

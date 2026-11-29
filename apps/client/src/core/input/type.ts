@@ -15,6 +15,7 @@ export interface iPointerInputEvent {
   name: tInputEventName;
   pointerId: number;
   pointerType: string;
+  isPrimary: boolean;
   position: { x: number; y: number };
   control: 'left' | 'middle' | 'right' | 'back' | 'forward' | null;
   button: number;

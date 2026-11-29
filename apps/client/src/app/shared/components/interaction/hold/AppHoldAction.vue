@@ -1,21 +1,26 @@
 <script setup lang="ts">
 import type { PropsWidth } from '@/app/shared/types/props/dimensions.props';
 import type { PropsDisabled } from '@/app/shared/types/props/interaction.props';
+import type { PropsInput } from '@/app/shared/types/props/input.props';
 import { computed, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue';
 import { FILL_CONTEXT } from '@/app/shared/context/fill/fill.context';
 import { LibStyle } from '@/core/lib/style';
+import { Input } from '@/core/input';
+import { useInputOptions } from '@/app/shared/composables/input/useInputOptions';
+import { useInputTarget } from '@/app/shared/composables/input/useInputTarget';
+import type { iInputTargetEvent } from '@/core/input';
 
 import { useAudio } from '@/app/shared/composables/audio/useAudio';
 import { LibNumber } from '@/core/lib/number';
 import { LibScheduler } from '@/core/lib/scheduler';
 import type { tAudioId } from '@/core/media/audio';
-import { ToolInput, ToolVibration } from '@/core/platform';
+import { ToolVibration } from '@/core/platform';
 
 interface iAppHoldActionActions {
   complete?: () => void;
 }
 
-export interface PropsAppHoldAction extends PropsWidth, PropsDisabled {
+export interface PropsAppHoldAction extends PropsWidth, PropsDisabled, PropsInput {
   actions?: iAppHoldActionActions;
   duration?: number;
   fillDuration?: number;
@@ -46,6 +51,7 @@ const props = withDefaults(defineProps<PropsAppHoldAction>(), {
   startSound: 'sfx.interaction.hold-start',
   vibrationDuration: 45,
   width: '100%',
+  input: undefined,
 });
 
 const emit = defineEmits<{
@@ -64,6 +70,7 @@ const isProgressActive = ref(false);
 const hasCompleted = ref(false);
 const progress = ref(0);
 const rootElement = ref<HTMLElement | null>(null);
+const { inputFocus, inputAction } = useInputOptions(props);
 
 let holdStartedAt = 0;
 let holdDuration = 0;
@@ -81,7 +88,7 @@ let activeProgressSoundId: tAudioId | undefined;
 
 let activePointerId: number | undefined;
 let activePointerTarget: HTMLElement | undefined;
-let activeTouchId: number | undefined;
+let activeInputKey: string | undefined;
 
 function getCurrentTime(): number {
   return performance.now();
@@ -405,7 +412,7 @@ function resetHoldState(isImmediate = false) {
   stopProgressSound(isImmediate);
 
   isHolding.value = false;
-  activeTouchId = undefined;
+  activeInputKey = undefined;
 
   releasePointerCapture();
 
@@ -425,149 +432,47 @@ function resetHoldState(isImmediate = false) {
   isProgressActive.value = false;
 }
 
-function isHoldPointer(event: PointerEvent): boolean {
-  if (!event.isPrimary) {
-    return false;
-  }
+function handleInput(event: iInputTargetEvent) {
+  const input = event.input;
+  const key = input.source === 'keyboard' ? `keyboard:${input.control}` : `pointer:${input.pointerId}`;
 
-  if (event.pointerType === 'mouse') {
-    return event.button === 0;
-  }
+  if (event.phase === 'press') {
+    if (props.disabled || activeInputKey !== undefined || (input.source !== 'keyboard' && !input.isPrimary)) return;
 
-  return true;
-}
-
-function capturePointer(event: PointerEvent) {
-  const target = event.currentTarget;
-
-  if (!(target instanceof HTMLElement)) {
+    activeInputKey = key;
+    if (input.source !== 'keyboard') {
+      setHoldStartPosition(input.position.x, input.position.y);
+      const target = rootElement.value;
+      if (target && typeof target.setPointerCapture === 'function') {
+        target.setPointerCapture(input.pointerId);
+        activePointerId = input.pointerId;
+        activePointerTarget = target;
+      }
+    }
+    scheduleHold();
     return;
   }
 
-  if (typeof target.setPointerCapture === 'function') {
-    target.setPointerCapture(event.pointerId);
-  }
-
-  activePointerId = event.pointerId;
-  activePointerTarget = target;
-}
-
-function startPointerHold(event: PointerEvent) {
-  if (props.disabled || !isHoldPointer(event)) {
-    return;
-  }
-
-  event.preventDefault();
-
-  setHoldStartPosition(event.clientX, event.clientY);
-  capturePointer(event);
-  scheduleHold();
-}
-
-function movePointerHold(event: PointerEvent) {
-  if (activePointerId === undefined || event.pointerId !== activePointerId) {
-    return;
-  }
-
-  if (hasExceededMoveThreshold(event.clientX, event.clientY)) {
+  if (activeInputKey !== key) return;
+  if (event.phase === 'move' && input.source !== 'keyboard') {
+    if (hasExceededMoveThreshold(input.position.x, input.position.y)) resetHoldState();
+  } else if (event.phase === 'release' || event.phase === 'cancel') {
     resetHoldState();
   }
 }
 
-function resetPointerHold(event?: PointerEvent) {
-  if (event !== undefined && activePointerId !== undefined && event.pointerId !== activePointerId) {
-    return;
-  }
+useInputTarget(rootElement, inputAction, handleInput);
 
-  resetHoldState();
-}
+watch(
+  () => props.disabled,
+  (disabled) => {
+    if (disabled && activeInputKey !== undefined) resetHoldState();
+  },
+  { flush: 'sync' },
+);
 
-function getActiveChangedTouch(event: TouchEvent): Touch | undefined {
-  if (activeTouchId === undefined) {
-    return undefined;
-  }
-
-  return Array.from(event.changedTouches).find((touch) => touch.identifier === activeTouchId);
-}
-
-function getActiveTouch(event: TouchEvent): Touch | undefined {
-  if (activeTouchId === undefined) {
-    return undefined;
-  }
-
-  return Array.from(event.touches).find((touch) => touch.identifier === activeTouchId);
-}
-
-function startTouchHold(event: TouchEvent) {
-  if (ToolInput.supportsPointerEvents().value || props.disabled) {
-    return;
-  }
-
-  const touch = event.changedTouches.item(0);
-
-  if (touch === null) {
-    return;
-  }
-
-  event.preventDefault();
-
-  activeTouchId = touch.identifier;
-  setHoldStartPosition(touch.clientX, touch.clientY);
-  scheduleHold();
-}
-
-function moveTouchHold(event: TouchEvent) {
-  if (ToolInput.supportsPointerEvents().value) {
-    return;
-  }
-
-  const touch = getActiveTouch(event);
-
-  if (touch !== undefined && hasExceededMoveThreshold(touch.clientX, touch.clientY)) {
-    resetHoldState();
-  }
-}
-
-function resetTouchHold(event: TouchEvent) {
-  if (ToolInput.supportsPointerEvents().value) {
-    return;
-  }
-
-  if (activeTouchId === undefined || getActiveChangedTouch(event) === undefined) {
-    return;
-  }
-
-  event.preventDefault();
-  resetHoldState();
-}
-
-function startMouseHold(event: MouseEvent) {
-  if (ToolInput.supportsPointerEvents().value || props.disabled || event.button !== 0) {
-    return;
-  }
-
-  event.preventDefault();
-
-  setHoldStartPosition(event.clientX, event.clientY);
-  scheduleHold();
-}
-
-function moveMouseHold(event: MouseEvent) {
-  if (ToolInput.supportsPointerEvents().value || activeTouchId !== undefined) {
-    return;
-  }
-
-  if (hasExceededMoveThreshold(event.clientX, event.clientY)) {
-    resetHoldState();
-  }
-}
-
-function resetMouseHold() {
-  if (ToolInput.supportsPointerEvents().value || activeTouchId !== undefined) {
-    return;
-  }
-
-  resetHoldState();
+function handleLostPointerCapture(event: PointerEvent) {
+  if (activePointerId === event.pointerId) resetHoldState();
 }
 
 onMounted(() => {
@@ -582,21 +487,15 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="rootElement"
+    v-bind="{
+      [Input.Attributes.Focus]: inputFocus ? '' : null,
+      [Input.Attributes.FocusDisabled]: inputFocus && disabled && props.input?.focus !== true ? '' : null,
+    }"
+    :tabindex="inputFocus && !disabled ? 0 : -1"
     class="app-hold-action"
     :style="holdActionStyle"
-    @pointerdown="startPointerHold"
-    @pointermove="movePointerHold"
-    @pointerup="resetPointerHold"
-    @pointercancel="resetPointerHold"
-    @lostpointercapture="resetPointerHold"
-    @touchstart="startTouchHold"
-    @touchmove="moveTouchHold"
-    @touchend="resetTouchHold"
-    @touchcancel="resetTouchHold"
-    @mousedown="startMouseHold"
-    @mousemove="moveMouseHold"
-    @mouseup="resetMouseHold"
-    @mouseleave="resetMouseHold"
+    @lostpointercapture="handleLostPointerCapture"
+    @keydown.space.prevent
     @contextmenu.prevent
   >
     <slot :is-holding="isHolding" :is-progress-active="isProgressActive" :is-complete="hasCompleted" />

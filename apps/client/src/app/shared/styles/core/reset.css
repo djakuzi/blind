@@ -8,6 +8,7 @@
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
+  outline: none;
 }
 
 *,
@@ -34,7 +35,6 @@ button,
 textarea,
 select,
 a {
-  outline: none;
   color: inherit;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;

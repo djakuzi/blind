@@ -85,7 +85,7 @@ function handleComplete() {
       glow: active && !mode.locked,
       overflow: 'hidden',
     }"
-    :options-hold="{ initialProgress: 0 }"
+    :options-hold="{ initialProgress: 0, input: { focus: active } }"
     :options-blood-fill="{ color: mode.locked ? 'text-disabled' : 'primary' }"
     @pointerenter="handlePointerEnter"
     @pointerleave="handlePointerLeave"

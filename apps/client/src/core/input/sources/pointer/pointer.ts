@@ -12,6 +12,7 @@ export function createPointerSource(emit: (event: iPointerInputEvent) => void) {
       name,
       pointerId: event.pointerId,
       pointerType: event.pointerType,
+      isPrimary: event.isPrimary,
       position: { x: event.clientX, y: event.clientY },
       control: source === 'mouse' ? (controls[event.button] ?? null) : null,
       button: event.button,
