@@ -21,6 +21,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  transfer-lockfile:
+    name: Transfer generated lockfile
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 38 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/documentation-site'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    steps:
+      - name: Download verified lockfile
+        uses: actions/download-artifact@v8
+        with:
+          name: documentation-lockfile
+          run-id: 46317109532
+          github-token: ${{ github.token }}
+          path: lockfile
+
+      - name: Emit lockfile bytes for commit
+        run: |
+          echo '98c223c747a00979937489958cb8ee0f6c9910f186f95544097ff8979ed6c8d7  lockfile/package-lock.json' | sha256sum --check
+          base64 -w 1000 lockfile/package-lock.json | sed 's/^/BLIND_LOCKFILE:/'
+
   verify:
     name: Documentation checks
     runs-on: ubuntu-latest
