@@ -13,6 +13,7 @@ export function findFocusNeighbor(
   const sign = direction === 'right' || direction === 'down' ? 1 : -1;
   let best: HTMLElement | undefined;
   let bestScore = Infinity;
+  let bestAligned = false;
 
   for (const element of elements) {
     if (element === current) continue;
@@ -33,11 +34,15 @@ export function findFocusNeighbor(
     const crossPosition = horizontal ? originY : originX;
     const crossStart = horizontal ? rect.top : rect.left;
     const crossEnd = horizontal ? rect.bottom : rect.right;
+    const originCrossStart = horizontal ? origin.top : origin.left;
+    const originCrossEnd = horizontal ? origin.bottom : origin.right;
+    const aligned = crossStart < originCrossEnd && crossEnd > originCrossStart;
     const cross = Math.max(crossStart - crossPosition, 0, crossPosition - crossEnd);
     const score = Math.hypot(forward, cross) + cross;
-    if (score < bestScore) {
+    if ((aligned && !bestAligned) || (aligned === bestAligned && score < bestScore)) {
       best = element;
       bestScore = score;
+      bestAligned = aligned;
     }
   }
   return best;
