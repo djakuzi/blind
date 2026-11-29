@@ -139,14 +139,16 @@ const buttonSurface = computed(() =>
 const buttonTextColor = computed(() => resolveColorValue(props.textColor ?? variantConfig.value.textColor));
 const buttonFontSize = computed(() => resolveFontSizeValue(fontSize.value));
 
+const isIconOnly = computed(() => !props.optionsText?.text && Boolean(props.optionsIcon));
+
 const buttonStyle = computed(() => ({
-  width: LibStyle.toSizeValue(props.width),
-  maxWidth: LibStyle.toSizeValue(props.maxWidth),
+  width: isIconOnly.value ? undefined : LibStyle.toSizeValue(props.width),
+  maxWidth: isIconOnly.value ? undefined : LibStyle.toSizeValue(props.maxWidth),
   '--cp-button-background-color': buttonSurface.value.backgroundColor,
   '--cp-button-border-color': buttonSurface.value.borderColor,
   '--cp-button-focus-border-color': resolveColorValue(variantConfig.value.focusBorderColor),
   '--cp-button-text-color': buttonTextColor.value,
-  '--cp-button-border-width': buttonSurface.value.borderWidth,
+  '--cp-button-border-width': props.borderStyle === 'none' ? '0px' : buttonSurface.value.borderWidth,
   '--cp-button-border-style': buttonSurface.value.borderStyle,
   '--cp-button-border-radius': buttonSurface.value.borderRadius,
   '--cp-button-padding-x': buttonPaddingX.value,
@@ -154,14 +156,15 @@ const buttonStyle = computed(() => ({
   '--cp-button-font-size': buttonFontSize.value,
 }));
 
-const iconStyle = computed<Pick<PropsAppIcon, 'height'>>(() => ({
-  height: props.optionsIcon?.height ?? resolveFontSizeValue(fontSize.value),
+const iconStyle = computed<Pick<PropsAppIcon, 'width' | 'height'>>(() => ({
+  width: props.optionsIcon?.width ?? buttonFontSize.value,
+  height: props.optionsIcon?.height ?? buttonFontSize.value,
 }));
 
 const buttonClass = computed(() => [
   'app-button',
   {
-    'app-button--icon-only': !props.optionsText?.text && Boolean(props.optionsIcon),
+    'app-button--icon-only': isIconOnly.value,
     'app-button--icon-end': props.optionsIcon?.position === 'end',
     'app-button--danger': props.variant === 'danger',
   },
@@ -201,12 +204,17 @@ const buttonClass = computed(() => [
 
 <style scoped>
 .app-button {
+  --cp-button-height: calc(var(--cp-button-font-size) + var(--cp-button-padding-y) * 2 + var(--cp-button-border-width) * 2);
+
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   max-width: 100%;
   min-width: 0;
+  height: var(--cp-button-height);
+  min-height: var(--cp-button-height);
   padding: var(--cp-button-padding-y) var(--cp-button-padding-x);
   border: var(--cp-button-border-width) var(--cp-button-border-style) var(--cp-button-border-color);
   border-radius: var(--cp-button-border-radius);
@@ -273,6 +281,7 @@ const buttonClass = computed(() => [
   justify-content: center;
   min-width: 0;
   max-width: 100%;
+  height: 100%;
   gap: var(--app-space-3);
 }
 
@@ -281,7 +290,10 @@ const buttonClass = computed(() => [
 }
 
 .app-button--icon-only {
-  aspect-ratio: 1;
+  flex: 0 0 auto;
+  width: var(--cp-button-height);
+  min-width: var(--cp-button-height);
+  max-width: var(--cp-button-height);
   padding: var(--cp-button-padding-y);
 }
 
