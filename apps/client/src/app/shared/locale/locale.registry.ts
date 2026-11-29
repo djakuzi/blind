@@ -2,6 +2,10 @@ import type { iStaticLocale } from './locale.type';
 
 export const STATIC_LOCALE_REGISTRY = {
   en: {
+    orientation: {
+      title: 'Landscape orientation required',
+      description: 'Rotate your device or widen the window.',
+    },
     loading: {
       language: 'Finding the right words',
       languageError: 'Failed to load language',
@@ -13,6 +17,10 @@ export const STATIC_LOCALE_REGISTRY = {
     },
   },
   ru: {
+    orientation: {
+      title: 'Горизонтальная ориентация',
+      description: 'Поверните устройство или увеличьте ширину окна.',
+    },
     loading: {
       language: 'Подбираем слова',
       languageError: 'Не удалось загрузить язык',
