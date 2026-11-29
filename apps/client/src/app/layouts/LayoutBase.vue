@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
-import { RouterView } from 'vue-router';
+import { computed, ref, watch } from 'vue';
+import { RouterView, useRouter } from 'vue-router';
 import { ToolSystem } from '@/core/platform';
 import { useLocale } from '@/app/features/locale/composables/useLocale';
 import { useDialog } from '@/app/overlay/dialog/composables/useDialog';
 import { useInputLayer } from '@/app/shared/composables/input/useInputLayer';
+import { useAudio } from '@/app/shared/composables/audio/useAudio';
+import { UI_INPUT_ACTION } from '@/app/shared/constants/input/uiInput.const';
 import AppLayoutBackground from '@/app/layouts/components/background/AppLayoutBackground.vue';
 import AppTransitionHeader from '@/app/layouts/components/transition/AppTransitionHeader.vue';
 import AppTransitionScreen from '@/app/layouts/components/transition/AppTransitionScreen.vue';
@@ -19,9 +21,11 @@ import AppVersion from '@/app/shared/components/ui/version/AppVersion.vue';
 provideHeaderActions();
 
 const layoutElement = ref<HTMLElement | null>(null);
-useInputLayer(layoutElement);
+const { layer: inputLayer } = useInputLayer(layoutElement);
 
-const { hasLayoutHeader } = useLayoutHeader();
+const router = useRouter();
+const { play } = useAudio();
+const { hasLayoutHeader, hasLayoutBack, hasLayoutExit } = useLayoutHeader();
 const dialog = useDialog();
 const navigationLocale = useLocale((locale) => locale.common.navigation);
 const { hasLayoutVersion } = useLayoutVersion();
@@ -33,8 +37,15 @@ const layoutStyle = computed(() => ({
   '--cp-layout-padding-vertical': layoutPaddingVertical.value,
 }));
 
+function handleBack() {
+  if (!hasLayoutBack.value) return;
+
+  play('sfx.navigation.back');
+  router.back();
+}
+
 function handleExit() {
-  if (!ToolSystem.canExitApp()) return;
+  if (!hasLayoutExit.value || !ToolSystem.canExitApp()) return;
 
   dialog.confirm({
     title: navigationLocale.value.exitConfirmTitle,
@@ -50,6 +61,24 @@ function handleExit() {
     no: {},
   });
 }
+
+function handleClose() {
+  if (hasLayoutExit.value) {
+    handleExit();
+    return;
+  }
+
+  if (hasLayoutBack.value) handleBack();
+}
+
+watch(inputLayer, (layer, _previous, onCleanup) => {
+  if (!layer) return;
+
+  const subscription = layer.subscribe(UI_INPUT_ACTION.close, (event) => {
+    if (event.phase === 'press') handleClose();
+  });
+  onCleanup(() => subscription.unsubscribe());
+});
 </script>
 
 <template>
@@ -57,7 +86,7 @@ function handleExit() {
     <AppLayoutBackground />
 
     <AppTransitionHeader :show="hasLayoutHeader">
-      <WidgetLayoutHeader @exit="handleExit" />
+      <WidgetLayoutHeader @exit="handleExit" @back="handleBack" />
     </AppTransitionHeader>
 
     <RouterView v-slot="{ Component, route }">

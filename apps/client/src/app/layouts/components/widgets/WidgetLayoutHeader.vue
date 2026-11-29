@@ -1,26 +1,19 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router';
 import { useLocale } from '@/app/features/locale/composables/useLocale';
-import { useAudio } from '@/app/shared/composables/audio/useAudio';
 import { useHeaderActions } from '@/app/layouts/composables/common/useHeaderActions';
 import { useLayoutHeader } from '@/app/layouts/composables/common/useLayoutHeader';
 import AppFlex from '@/app/shared/components/atoms/block/AppFlex.vue';
 import AppButton from '@/app/shared/components/ui/button/AppButton.vue';
 import AppLogo from '@/app/shared/components/ui/logo/AppLogo.vue';
 
-const router = useRouter();
-const { play } = useAudio();
-
 const commonLocale = useLocale((locale) => locale.common);
 const { actions } = useHeaderActions();
 const { hasLayoutBack, hasLayoutExit } = useLayoutHeader();
 
-const emit = defineEmits<{ exit: [] }>();
-
-function handleBack() {
-  play('sfx.navigation.back');
-  router.back();
-}
+const emit = defineEmits<{
+  exit: [];
+  back: [];
+}>();
 </script>
 
 <template>
@@ -69,7 +62,7 @@ function handleBack() {
           :options-icon="{ group: 'back', icon: 'backArrow' }"
           size="small"
           :aria-label="commonLocale.navigation.back"
-          @click="handleBack"
+          @click="emit('back')"
         />
       </AppFlex>
     </AppFlex>
