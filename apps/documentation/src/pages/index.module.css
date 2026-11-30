@@ -5,7 +5,7 @@
 }
 
 .hero {
-  padding-block: clamp(3rem, 7vw, 5.75rem) 3rem;
+  padding-block: clamp(2rem, 5vw, 4rem) 2.5rem;
   text-align: center;
 }
 
@@ -105,7 +105,7 @@
 .card {
   display: flex;
   min-width: 0;
-  min-height: 13rem;
+  min-height: 0;
   flex-direction: column;
   align-items: stretch;
   padding: 1.5rem;
@@ -114,7 +114,10 @@
 
 .featured {
   grid-column: 1 / -1;
-  min-height: 13.5rem;
+  min-height: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: 1.75rem;
   border-inline-start: 2px solid var(--blind-accent);
   background: var(--blind-surface);
@@ -125,7 +128,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.9rem;
 }
 
 .cardIcon {
@@ -172,6 +175,9 @@
   justify-content: space-between;
   gap: 0.75rem;
   margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--blind-border);
+  color: var(--blind-muted);
   font-size: 0.8125rem;
   font-weight: 600;
 }
@@ -256,9 +262,13 @@
     padding: 1.25rem;
   }
 
-  .otherLink {
-    padding-inline: 1rem;
-  }
+  .hero { padding-block: 1.75rem 1.5rem; }
+  .section + .section { margin-top: 1.5rem; }
+  .card, .featured { padding: 1rem; }
+  .cardTop { margin-bottom: 0.6rem; }
+  .card p { margin-bottom: 0.8rem; }
+  .otherLink { padding: 0.75rem; }
+  .shortcut { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -273,4 +283,42 @@
   .otherLink:hover .arrow {
     transform: none;
   }
+}
+
+.shortcut { margin-inline-start: auto; white-space: nowrap; }
+.iconFrame {
+  display: grid;
+  width: 2.85rem;
+  height: 2.85rem;
+  place-items: center;
+  border: 1px solid var(--blind-border);
+  border-radius: 7px;
+  background: var(--blind-code);
+}
+.iconFrame .cardIcon { width: 1.55rem; height: 1.55rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.1rem; }
+.tags span {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--blind-border);
+  border-radius: 4px;
+  background: var(--ifm-background-surface-color);
+  color: var(--blind-muted);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.72rem;
+}
+.featured::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 42%;
+  opacity: 0.6;
+  background: repeating-linear-gradient(135deg, transparent 0 22px, var(--blind-border) 22px 23px, transparent 23px 46px);
+  mask-image: linear-gradient(to left, black, transparent);
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  .featured::before { opacity: 0.3; }
+  .tags { margin-bottom: 0.85rem; }
 }
