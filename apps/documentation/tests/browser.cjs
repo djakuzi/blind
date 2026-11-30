@@ -40,7 +40,7 @@ async function check(name, run) {
     await page.keyboard.press('Control+k');
     await page.locator('dialog[open] input').waitFor();
     await page.locator('dialog input').fill('архитектура');
-    await page.waitForFunction(() => document.querySelector('dialog[open]')?.innerText.includes('Архитектура'), {timeout: 10000});
+    await page.waitForFunction(() => document.querySelector('dialog[open] [class*="suggestion_"]')?.textContent?.includes('Архитектура'), null, {timeout: 10000});
     console.log('SEARCH '+(await page.locator('dialog').innerText()).slice(0,800));
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
@@ -83,6 +83,7 @@ async function check(name, run) {
   });
   await check('Markdown copy', async () => {
     await go('client/architecture/sections/input-flow/');
+    assert.match(await page.locator('.blind-copy-markdown').getAttribute('href'), /\/blind\/[0-9a-f]{40}\//);
     await page.locator('.blind-copy-markdown').click();
     await page.getByText('Скопировано',{exact:true}).waitFor();
     const clipboard = await page.evaluate(()=>navigator.clipboard.readText());
@@ -106,20 +107,27 @@ async function check(name, run) {
     await page.locator('.blind-platform-tabs a').filter({hasText:'iOS'}).click();
     await page.waitForURL('**/sections/ios/');
     await page.locator('.blind-platform-tabs a[aria-current="page"]').filter({hasText:'iOS'}).waitFor();
+    await page.waitForFunction(() => {
+      const nav = document.querySelector('.blind-platform-tabs');
+      const active = nav?.querySelector('[aria-current="page"]');
+      if (!nav || !active) return false;
+      const a = active.getBoundingClientRect(), n = nav.getBoundingClientRect();
+      return a.left >= n.left - 2 && a.right <= n.right + 2;
+    });
     await page.locator('.blind-search-trigger').click();
     await page.locator('dialog[open] input').waitFor();
+    await page.locator('dialog[open] input').fill('архитектура');
+    await page.waitForFunction(()=>document.querySelector('dialog[open] [class*="suggestion_"]'),null,{timeout:10000});
     await page.keyboard.press('Escape');
   });
   await check('reading progress fits short and long documents', async () => {
     await page.setViewportSize({width:1440,height:900});
     await go('client/projectSetup/sections/web/');
-    const progress = await page.locator('.blind-reading-progress').evaluate(el=>({transform:el.style.transform, height:document.querySelector('.theme-doc-markdown').getBoundingClientRect().height, viewport:innerHeight}));
-    console.log('SHORT PROGRESS '+JSON.stringify(progress));
-    if(progress.height<progress.viewport-100) assert.equal(progress.transform,'scaleX(1)');
+    await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+    await page.waitForFunction(()=>document.querySelector('.blind-reading-progress')?.style.transform==='scaleX(1)');
     await go('client/architecture/sections/input-flow/');
     await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
-    await page.waitForTimeout(300);
-    assert.equal(await page.locator('.blind-reading-progress').evaluate(el=>el.style.transform),'scaleX(1)');
+    await page.waitForFunction(()=>document.querySelector('.blind-reading-progress')?.style.transform==='scaleX(1)');
   });
   await check('copy code button visible and inside code card', async () => {
     await go('client/projectSetup/sections/web/');
