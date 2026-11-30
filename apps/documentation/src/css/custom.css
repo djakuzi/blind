@@ -181,3 +181,15 @@
     padding-inline: 0.25rem;
   }
 }
+
+.markdown .blind-app-version {
+  display: table;
+  margin-block: 0 1.25rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--blind-border);
+  border-radius: var(--ifm-global-radius);
+  color: var(--blind-muted);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}

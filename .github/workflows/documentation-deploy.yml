@@ -9,6 +9,7 @@ on:
       - 'docs/**'
       - 'apps/documentation/**'
       - 'apps/client/AGENTS.md'
+      - 'apps/client/package.json'
       - 'AGENTS.md'
       - 'README.md'
       - 'CONTRIBUTING.md'

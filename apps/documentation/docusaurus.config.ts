@@ -3,6 +3,8 @@ import type { Config } from '@docusaurus/types';
 import type { Options, ThemeConfig } from '@docusaurus/preset-classic';
 import { themes as prismThemes } from 'prism-react-renderer';
 import repositoryLinks from './src/remark/repositoryLinks';
+import applicationVersion from './src/remark/applicationVersion';
+import { applicationVersions } from './src/navigation/applicationVersions';
 import { generateSidebarItems } from './src/navigation/generateSidebarItems';
 
 const repositoryRoot = resolve(__dirname, '../..');
@@ -82,6 +84,7 @@ const config: Config = {
           sidebarCollapsed: true,
           beforeDefaultRemarkPlugins: [
             [repositoryLinks, { repositoryRoot, repositoryUrl, sourceRef, rootDocuments }],
+            [applicationVersion, { repositoryRoot, versions: applicationVersions }],
           ],
           editUrl: `${repositoryUrl}/edit/${sourceRef}/`,
         },
