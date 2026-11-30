@@ -4,6 +4,7 @@ import type { Options, ThemeConfig } from '@docusaurus/preset-classic';
 import { themes as prismThemes } from 'prism-react-renderer';
 import repositoryLinks from './src/remark/repositoryLinks';
 import applicationVersion from './src/remark/applicationVersion';
+import codeBlockTitles from './src/remark/codeBlockTitles';
 import { applicationVersions } from './src/navigation/applicationVersions';
 import { generateSidebarItems } from './src/navigation/generateSidebarItems';
 
@@ -33,6 +34,11 @@ const rootDocuments = [
 const config: Config = {
   title: 'Blind',
   headTags: [
+    {
+      tagName: 'style',
+      attributes: {},
+      innerHTML: `:root { --blind-client-version: ${JSON.stringify(`v${applicationVersions.client}`).replace(/</g, '\\3c ')}; }`,
+    },
     {
       tagName: 'link',
       attributes: {
@@ -105,6 +111,7 @@ const config: Config = {
           beforeDefaultRemarkPlugins: [
             [repositoryLinks, { repositoryRoot, repositoryUrl, sourceRef, rootDocuments }],
             [applicationVersion, { repositoryRoot, versions: applicationVersions }],
+            codeBlockTitles,
           ],
           editUrl: `${repositoryUrl}/edit/${sourceRef}/`,
         },
@@ -127,6 +134,8 @@ const config: Config = {
         docsRouteBasePath: '/',
         language: ['en', 'ru'],
         highlightSearchTermsOnTargetPage: true,
+        searchBarShortcut: false,
+        searchBarShortcutHint: false,
       },
     ],
   ],
@@ -146,8 +155,6 @@ const config: Config = {
       },
       items: [
         { to: '/', label: 'Документация', position: 'left', exact: true },
-        { to: '/contributing/', label: 'Работа над проектом', position: 'left', exact: true },
-        { to: '/changelog/', label: 'История изменений', position: 'left', exact: true },
         {
           type: 'dropdown',
           label: sourceRef,
@@ -162,7 +169,7 @@ const config: Config = {
             },
           ],
         },
-        { href: repositoryUrl, label: 'GitHub', position: 'right' },
+        { href: repositoryUrl, label: 'GitHub', className: 'blind-github-link', position: 'right' },
       ],
     },
     prism: {
