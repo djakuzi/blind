@@ -32,7 +32,26 @@ const rootDocuments = [
 
 const config: Config = {
   title: 'Blind',
-  favicon: 'img/favicon.svg',
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'icon',
+        type: 'image/svg+xml',
+        href: `${branchBaseUrls[sourceRef]}img/favicon/blind-light.svg`,
+        media: '(prefers-color-scheme: light)',
+      },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'icon',
+        type: 'image/svg+xml',
+        href: `${branchBaseUrls[sourceRef]}img/favicon/blind-dark.svg`,
+        media: '(prefers-color-scheme: dark)',
+      },
+    },
+  ],
   url: siteUrl,
   baseUrl: branchBaseUrls[sourceRef],
   trailingSlash: true,
