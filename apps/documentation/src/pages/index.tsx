@@ -34,6 +34,8 @@ interface Section {
   icon: IconName;
   application?: string;
   featured?: boolean;
+  tags?: string[];
+  details?: string;
 }
 
 const sections: Section[] = [
@@ -44,30 +46,34 @@ const sections: Section[] = [
     icon: 'client',
     application: 'client',
     featured: true,
+    tags: ['Vue', 'TypeScript', 'Capacitor', 'Electron'],
+    details: 'Архитектура · Интерфейс · Разработка',
   },
   {
     title: 'Процесс работы',
     description: 'Git, реквесты, задачи, CI и общие правила разработки.',
     to: '/workflow/',
     icon: 'workflow',
+    details: 'Git · CI/CD · Pull Requests',
   },
   {
     title: 'AI-агенты',
     description: 'Инструкции, навыки и правила взаимодействия с агентами.',
     to: '/agents/',
     icon: 'agents',
+    details: 'AGENTS · Skills',
   },
 ];
 
 const otherSections: Section[] = [
   { title: 'О проекте', description: 'Общая информация о Blind', to: '/about/', icon: 'about' },
+  { title: 'Работа над проектом', description: 'Общие правила и правила приложений', to: '/contributing/', icon: 'workflow' },
   { title: 'История изменений', description: 'Changelog проекта', to: '/changelog/', icon: 'history' },
   { title: 'Сайт документации', description: 'Устройство и сопровождение сайта', to: '/documentation/', icon: 'docs' },
 ];
 
 function focusSearch() {
-  // Reuse the search plugin's mounted input instead of creating another index or search instance.
-  document.querySelector<HTMLInputElement>('.navbar__search-input')?.focus();
+  document.querySelector<HTMLButtonElement>('.blind-search-trigger')?.click();
 }
 
 export default function HomePage() {
@@ -84,6 +90,7 @@ export default function HomePage() {
           <button type="button" className={styles.search} onClick={focusSearch}>
             <Icon name="search" className={styles.searchIcon} />
             <span>Поиск по документации</span>
+            <kbd className={styles.shortcut}>Ctrl / ⌘ K</kbd>
           </button>
         </header>
 
@@ -97,13 +104,14 @@ export default function HomePage() {
                 <Link key={item.to} to={item.to}
                   className={[styles.card, item.featured && styles.featured].filter(Boolean).join(' ')}>
                   <div className={styles.cardTop}>
-                    <Icon name={item.icon} className={styles.cardIcon} />
+                    <span className={styles.iconFrame}><Icon name={item.icon} className={styles.cardIcon} /></span>
                     {version && <span className={styles.version}>v{version}</span>}
                   </div>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
+                  {item.tags && <div className={styles.tags}>{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>}
                   <div className={styles.cardBottom}>
-                    <span>Открыть раздел</span>
+                    <span>{item.details}</span>
                     <Icon name="arrow" className={styles.arrow} />
                   </div>
                 </Link>
