@@ -1,0 +1,26 @@
+name: Documentation / Resolve Mermaid peers
+on:
+  push:
+    branches:
+      - feature/documentation-mermaid-lock
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/documentation
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/documentation/package-lock.json
+      - name: Resolve Mermaid peers
+        run: npm install --package-lock-only --ignore-scripts --save-exact @mermaid-js/layout-elk@0.1.9 mermaid@11
+      - name: Export generated lock
+        run: |
+          sha256sum package-lock.json
+          node -e "const fs=require('node:fs'); console.log('PACKAGEJSON '+fs.readFileSync('package.json').toString('base64')); const b=fs.readFileSync('package-lock.json').toString('base64'); for(let i=0;i<b.length;i+=1000) console.log('LOCKCHUNK '+(i/1000)+' '+b.slice(i,i+1000)); console.log('LOCKEND '+b.length)"
