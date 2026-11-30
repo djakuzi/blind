@@ -39,6 +39,7 @@ const config: Config = {
   organizationName: 'djakuzi',
   projectName: 'blind',
   onBrokenLinks: 'throw',
+  customFields: { applicationVersions },
   i18n: {
     defaultLocale: 'ru',
     locales: ['ru'],
@@ -52,7 +53,7 @@ const config: Config = {
       const result = await params.defaultParseFrontMatter(params);
       const path = relative(repositoryRoot, resolve(params.filePath)).split(sep).join('/');
       const metadata: Record<string, Record<string, string>> = {
-        'README.md': { slug: '/', sidebar_label: 'О проекте' },
+        'README.md': { slug: '/about', sidebar_label: 'О проекте' },
         'CONTRIBUTING.md': { slug: '/contributing', sidebar_label: 'Работа над проектом' },
         'CHANGELOG.md': { slug: '/changelog', title: 'История изменений' },
         'AGENTS.md': { slug: '/agents/general', sidebar_label: 'Общие инструкции' },
@@ -89,7 +90,7 @@ const config: Config = {
           editUrl: `${repositoryUrl}/edit/${sourceRef}/`,
         },
         blog: false,
-        pages: false,
+        pages: {},
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -125,7 +126,7 @@ const config: Config = {
         srcDark: 'img/blind-dark.svg',
       },
       items: [
-        { type: 'doc', docId: 'README', label: 'Документация', position: 'left' },
+        { to: '/', label: 'Документация', position: 'left', exact: true },
         { type: 'doc', docId: 'CONTRIBUTING', label: 'Работа над проектом', position: 'left' },
         { type: 'doc', docId: 'CHANGELOG', label: 'История изменений', position: 'left' },
         {
