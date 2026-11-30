@@ -546,3 +546,69 @@ kbd {
   .theme-doc-markdown table th, .theme-doc-markdown table td { padding: 0.5rem 0.65rem; }
   .markdown h2 { margin-top: 1.9rem; }
 }
+
+/* Section overviews and document utilities */
+.markdown .blind-overview-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0.85rem;
+  padding: 0;
+  list-style: none;
+}
+.markdown .blind-overview-cards > li {
+  position: relative;
+  margin: 0;
+  padding: 1.1rem;
+  border: 1px solid var(--blind-border);
+  border-radius: 8px;
+  background: var(--ifm-background-surface-color);
+  color: var(--blind-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.markdown .blind-overview-cards > li:has(a:hover) { border-color: var(--ifm-color-primary); }
+.markdown .blind-overview-cards > li > a:first-child,
+.markdown .blind-overview-cards > li > p:first-child > a:first-child {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--ifm-font-color-base);
+  font-size: 1rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.markdown .blind-overview-cards > li > p:last-child { margin-bottom: 0; }
+.markdown .blind-overview-cards > li a:hover { color: var(--ifm-color-primary); }
+a[class*='cardContainer_'] {
+  border: 1px solid var(--blind-border);
+  border-radius: 8px;
+  background: var(--ifm-background-surface-color);
+  box-shadow: none;
+}
+a[class*='cardContainer_']:hover { border-color: var(--ifm-color-primary); box-shadow: none; }
+.markdown .blind-document-info {
+  margin-top: 2rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--blind-border);
+  border-radius: 6px;
+  color: var(--blind-muted);
+  font-size: 0.78rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.blind-copy-markdown { cursor: pointer; }
+.blind-reading-progress {
+  position: fixed;
+  z-index: 99;
+  inset: var(--ifm-navbar-height) 0 auto;
+  height: 2px;
+  background: var(--blind-accent);
+  transform-origin: left center;
+  pointer-events: none;
+}
+@media print {
+  .navbar, .theme-doc-sidebar-container, .theme-doc-toc-desktop, .theme-doc-toc-mobile,
+  .pagination-nav, .theme-doc-footer, .blind-reading-progress, .blind-document-info { display: none !important; }
+  .theme-doc-markdown, .theme-doc-markdown * { color: #000 !important; background: transparent !important; }
+  .theme-doc-markdown table, .theme-doc-markdown pre { overflow: visible; white-space: pre-wrap; }
+  .theme-doc-markdown h2, .theme-doc-markdown h3 { break-after: avoid; }
+}

@@ -42,7 +42,7 @@ const sections: Section[] = [
   {
     title: 'Клиент',
     description: 'Концепция игры, разворачивание, архитектура, интерфейс и разработка клиентского приложения.',
-    to: '/client/game/',
+    to: '/client/',
     icon: 'client',
     application: 'client',
     featured: true,
