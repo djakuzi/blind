@@ -146,8 +146,8 @@ const config: Config = {
       },
       items: [
         { to: '/', label: 'Документация', position: 'left', exact: true },
-        { type: 'doc', docId: 'CONTRIBUTING', label: 'Работа над проектом', position: 'left' },
-        { type: 'doc', docId: 'CHANGELOG', label: 'История изменений', position: 'left' },
+        { to: '/contributing/', label: 'Работа над проектом', position: 'left', exact: true },
+        { to: '/changelog/', label: 'История изменений', position: 'left', exact: true },
         {
           type: 'dropdown',
           label: sourceRef,
