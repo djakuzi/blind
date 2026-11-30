@@ -602,6 +602,7 @@ a[class*='cardContainer_']:hover { border-color: var(--ifm-color-primary); box-s
   inset: var(--ifm-navbar-height) 0 auto;
   height: 2px;
   background: var(--blind-accent);
+  transform: scaleX(0);
   transform-origin: left center;
   pointer-events: none;
 }
