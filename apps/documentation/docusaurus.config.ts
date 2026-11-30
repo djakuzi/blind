@@ -5,6 +5,8 @@ import { themes as prismThemes } from 'prism-react-renderer';
 import repositoryLinks from './src/remark/repositoryLinks';
 import applicationVersion from './src/remark/applicationVersion';
 import codeBlockTitles from './src/remark/codeBlockTitles';
+import overviewCards from './src/remark/overviewCards';
+import documentInformation from './src/remark/documentInformation';
 import { applicationVersions } from './src/navigation/applicationVersions';
 import { generateSidebarItems } from './src/navigation/generateSidebarItems';
 
@@ -64,7 +66,7 @@ const config: Config = {
   organizationName: 'djakuzi',
   projectName: 'blind',
   onBrokenLinks: 'throw',
-  customFields: { applicationVersions },
+  customFields: { applicationVersions, sourceRef },
   i18n: {
     defaultLocale: 'ru',
     locales: ['ru'],
@@ -112,6 +114,8 @@ const config: Config = {
             [repositoryLinks, { repositoryRoot, repositoryUrl, sourceRef, rootDocuments }],
             [applicationVersion, { repositoryRoot, versions: applicationVersions }],
             codeBlockTitles,
+            [overviewCards, { repositoryRoot }],
+            [documentInformation, { repositoryRoot, repositoryUrl, sourceRef }],
           ],
           editUrl: `${repositoryUrl}/edit/${sourceRef}/`,
         },
@@ -161,9 +165,10 @@ const config: Config = {
           className: 'blind-branch-switch',
           position: 'right',
           items: [
-            { label: 'main', href: `${siteUrl}${branchBaseUrls.main}`, target: '_self' },
+            { label: 'main', className: 'blind-branch-target', href: `${siteUrl}${branchBaseUrls.main}`, target: '_self' },
             {
               label: 'development',
+              className: 'blind-branch-target',
               href: `${siteUrl}${branchBaseUrls.development}`,
               target: '_self',
             },
