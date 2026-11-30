@@ -624,3 +624,91 @@ a[class*='cardContainer_']:hover { border-color: var(--ifm-color-primary); box-s
   background: var(--ifm-background-surface-color);
 }
 .theme-doc-markdown [class*='mermaidContainer'] svg { max-width: 100%; height: auto; }
+
+/* Document controls: ordinary links preserve each platform's standalone URL. */
+.blind-document-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 0.75rem;
+}
+.blind-reading-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--blind-border);
+  border-radius: 6px;
+  background: var(--ifm-background-surface-color);
+  color: var(--blind-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.blind-reading-toggle:hover,
+.blind-reading-toggle[aria-pressed='true'] {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+.blind-platform-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1.35rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--blind-border);
+  scrollbar-width: thin;
+}
+.blind-platform-tabs a {
+  flex: 0 0 auto;
+  padding: 0.55rem 0.85rem;
+  border-bottom: 2px solid transparent;
+  color: var(--blind-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.blind-platform-tabs a:hover,
+.blind-platform-tabs a[aria-current='page'] {
+  color: var(--ifm-color-primary);
+}
+.blind-platform-tabs a[aria-current='page'] {
+  border-bottom-color: var(--blind-accent);
+  font-weight: 600;
+}
+.blind-recent-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.blind-recent-heading h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+html.blind-reading-mode .theme-doc-toc-mobile,
+html.blind-reading-mode .theme-doc-toc-desktop {
+  display: none;
+}
+@media (min-width: 997px) {
+  html.blind-reading-mode .theme-doc-sidebar-container,
+  html.blind-reading-mode .row > .col:has(.theme-doc-toc-desktop):not(:has(.theme-doc-markdown)) {
+    display: none;
+  }
+  html.blind-reading-mode .theme-doc-sidebar-container + main {
+    flex: 1 1 100%;
+    max-width: 100%;
+    padding-inline: 0;
+  }
+  html.blind-reading-mode main:has(.theme-doc-markdown) > .container {
+    max-width: 860px;
+  }
+  html.blind-reading-mode main:has(.theme-doc-markdown) .row > .col:has(.theme-doc-markdown) {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+@media print {
+  .blind-document-toolbar, .blind-platform-tabs { display: none !important; }
+}
