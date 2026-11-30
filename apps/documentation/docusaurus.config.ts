@@ -131,6 +131,7 @@ const config: Config = {
         {
           type: 'dropdown',
           label: sourceRef,
+          className: 'blind-branch-switch',
           position: 'right',
           items: [
             { label: 'main', href: `${siteUrl}${branchBaseUrls.main}`, target: '_self' },
