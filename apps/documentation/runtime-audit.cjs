@@ -105,10 +105,32 @@ async function check(name, run) {
     await go('client/projectSetup/');
     await page.locator('.blind-platform-tabs a').filter({hasText:'iOS'}).click();
     await page.waitForURL('**/sections/ios/');
-    assert.equal(await page.locator('.blind-platform-tabs a[aria-current="page"]').innerText(),'iOS');
+    await page.locator('.blind-platform-tabs a[aria-current="page"]').filter({hasText:'iOS'}).waitFor();
     await page.locator('.blind-search-trigger').click();
     await page.locator('dialog[open] input').waitFor();
     await page.keyboard.press('Escape');
+  });
+  await check('reading progress fits short and long documents', async () => {
+    await page.setViewportSize({width:1440,height:900});
+    await go('client/projectSetup/sections/web/');
+    const progress = await page.locator('.blind-reading-progress').evaluate(el=>({transform:el.style.transform, height:document.querySelector('.theme-doc-markdown').getBoundingClientRect().height, viewport:innerHeight}));
+    console.log('SHORT PROGRESS '+JSON.stringify(progress));
+    if(progress.height<progress.viewport-100) assert.equal(progress.transform,'scaleX(1)');
+    await go('client/architecture/sections/input-flow/');
+    await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+    await page.waitForTimeout(300);
+    assert.equal(await page.locator('.blind-reading-progress').evaluate(el=>el.style.transform),'scaleX(1)');
+  });
+  await check('copy code button visible and inside code card', async () => {
+    await go('client/projectSetup/sections/web/');
+    const card = page.locator('.theme-code-block').first();
+    const button = card.locator('button').first();
+    await button.waitFor({state:'visible'});
+    const box = await card.boundingBox(), btn = await button.boundingBox();
+    console.log('CODE BUTTON '+JSON.stringify({box,btn,opacity:await button.evaluate(el=>getComputedStyle(el).opacity)}));
+    assert.ok(btn.y>=box.y && btn.y+btn.height<=box.y+box.height);
+    await button.click();
+    assert.equal((await page.evaluate(()=>navigator.clipboard.readText())).trim(),'npm ci');
   });
   await browser.close();
   console.log('Failures: '+failures+'; JS errors: '+errors.length);
