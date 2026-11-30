@@ -72,6 +72,7 @@ const config: Config = {
     locales: ['ru'],
   },
   markdown: {
+    mermaid: true,
     format: 'detect',
     hooks: {
       onBrokenMarkdownLinks: 'throw',
@@ -128,6 +129,7 @@ const config: Config = {
     ],
   ],
   themes: [
+    '@docusaurus/theme-mermaid',
     [
       '@easyops-cn/docusaurus-search-local',
       {

@@ -14,7 +14,7 @@ const languageLabels: Record<string, string> = {
 export default function codeBlockTitles() {
   return (tree: MarkdownNode) => {
     const visit = (node: MarkdownNode): void => {
-      if (node.type === 'code' && !/\btitle\s*=/.test(node.meta ?? '')) {
+      if (node.type === 'code' && node.lang !== 'mermaid' && !/\btitle\s*=/.test(node.meta ?? '')) {
         const lang = node.lang ?? 'text';
         const label = languageLabels[lang] ?? lang.replace(/[^\w+-]/g, '').toUpperCase();
         if (label) node.meta = [node.meta, `title="${label}"`].filter(Boolean).join(' ');

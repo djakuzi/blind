@@ -612,3 +612,15 @@ a[class*='cardContainer_']:hover { border-color: var(--ifm-color-primary); box-s
   .theme-doc-markdown table, .theme-doc-markdown pre { overflow: visible; white-space: pre-wrap; }
   .theme-doc-markdown h2, .theme-doc-markdown h3 { break-after: avoid; }
 }
+
+/* Native Mermaid diagrams follow the documentation color mode. */
+.theme-doc-markdown [class*='mermaidContainer'] {
+  max-width: 100%;
+  margin-block: 1.25rem;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--blind-border);
+  border-radius: 8px;
+  background: var(--ifm-background-surface-color);
+}
+.theme-doc-markdown [class*='mermaidContainer'] svg { max-width: 100%; height: auto; }
