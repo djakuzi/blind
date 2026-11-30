@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { clearRecentDocuments, readRecentDocuments, type RecentDocument } from '../navigation/recentDocuments';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
@@ -79,6 +80,11 @@ function focusSearch() {
 export default function HomePage() {
   const { siteConfig } = useDocusaurusContext();
   const versions = siteConfig.customFields?.applicationVersions as Record<string, string> | undefined;
+  const [recent, setRecent] = useState<RecentDocument[]>([]);
+
+  useEffect(() => {
+    setRecent(readRecentDocuments(siteConfig.baseUrl));
+  }, [siteConfig.baseUrl]);
 
   return (
     <Layout title="Документация проекта" description="Документация разработки Blind">
@@ -119,6 +125,27 @@ export default function HomePage() {
             })}
           </div>
         </section>
+
+        {recent.length > 0 && (
+          <section aria-labelledby="recent-documents" className={styles.section}>
+            <div className="blind-recent-heading">
+              <h2 id="recent-documents">Недавно открытые</h2>
+              <button type="button" className="blind-reading-toggle" onClick={() => {
+                clearRecentDocuments(siteConfig.baseUrl);
+                setRecent([]);
+              }}>Очистить</button>
+            </div>
+            <div className={styles.otherList}>
+              {recent.map(item => (
+                <Link key={item.to} to={item.to} className={styles.otherLink}>
+                  <Icon name="history" className={styles.otherIcon} />
+                  <div className={styles.otherText}><h3>{item.title}</h3></div>
+                  <Icon name="arrow" className={styles.arrow} />
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section aria-labelledby="other-sections" className={styles.section}>
           <h2 id="other-sections">Прочее</h2>
