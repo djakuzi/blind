@@ -2,8 +2,6 @@
   <title>Blind hidden B rounded mark</title>
   <desc>Rounded refinement of the Blind hidden B logo.</desc>
 
-  <rect width="1248" height="1248" rx="224" fill="#0B0B0C"/>
-
   <!-- Top curved segment -->
   <path
     d="M 470 214
