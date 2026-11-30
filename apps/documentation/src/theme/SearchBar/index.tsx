@@ -44,6 +44,13 @@ export default function SearchBar() {
         <span>Поиск</span><kbd>Ctrl / ⌘ K</kbd>
       </button>
       <dialog ref={dialog} className={styles.dialog} aria-labelledby="blind-search-title"
+        onKeyDownCapture={(event) => {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            event.stopPropagation();
+            dialog.current?.close();
+          }
+        }}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current?.close();
         }}>

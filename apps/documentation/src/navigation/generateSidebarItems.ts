@@ -101,5 +101,9 @@ export const generateSidebarItems: SidebarItemsGenerator = async ({
   };
   const overview = overviews[args.item.dirName];
 
-  return result.filter((item) => item.type !== 'doc' || item.id !== overview);
+  return result
+    .filter((item) => item.type !== 'doc' || item.id !== overview)
+    .map((item) => item.type === 'doc' && item.id === 'docs/documentation/index'
+      ? { ...item, className: 'blind-sidebar-docs' }
+      : item);
 };

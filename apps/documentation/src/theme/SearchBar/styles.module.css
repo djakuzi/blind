@@ -53,8 +53,9 @@
 .dialog :global([class*='searchBar_']) { display: block !important; width: 100%; }
 .dialog :global([class*='searchIcon_']) { top: 1.375rem; }
 .dialog :global([class*='searchClearButton_']) { top: 1.375rem; }
-.dialog :global(.aa-dropdown-menu) { position: static !important; width: 100%; }
 .dialog :global([class*='dropdownMenu_']) {
+  position: static !important;
+  width: 100% !important;
   --search-local-modal-width: 100%;
   --search-local-modal-width-sm: 100%;
   --search-local-modal-shadow: none;

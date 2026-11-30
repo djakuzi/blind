@@ -532,7 +532,14 @@ kbd {
 }
 @media (max-width: 600px) {
   .theme-doc-markdown table, .theme-code-block { border-radius: 6px; }
-  .theme-doc-markdown table { border: 1px solid var(--blind-border); }
+  .theme-doc-markdown table {
+    border: 1px solid var(--blind-border);
+    background:
+      linear-gradient(to right, var(--ifm-background-color) 35%, transparent) left / 2rem 100% local no-repeat,
+      linear-gradient(to left, var(--ifm-background-color) 35%, transparent) right / 2rem 100% local no-repeat,
+      radial-gradient(farthest-side at 0 50%, var(--blind-border), transparent) left / 0.75rem 100% scroll no-repeat,
+      radial-gradient(farthest-side at 100% 50%, var(--blind-border), transparent) right / 0.75rem 100% scroll no-repeat;
+  }
   .theme-doc-markdown table th, .theme-doc-markdown table td { padding: 0.5rem 0.65rem; }
   .markdown h2 { margin-top: 1.9rem; }
 }
