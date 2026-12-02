@@ -1,0 +1,24 @@
+name: Client / Temporary Format
+on:
+  push:
+    branches: [bugfix/client-format-check]
+    paths: [.github/workflows/client-temporary-format.yml]
+permissions:
+  contents: read
+jobs:
+  format:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/client
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Format affected files
+        run: |
+          npx --no-install prettier --write src/app/layouts/components/widgets/WidgetLayoutHeader.vue src/app/overlay/dialog/widgets/WidgetConfirm.vue src/core/platform/tool/system/index.ts
+          git diff -- src/app/layouts/components/widgets/WidgetLayoutHeader.vue src/app/overlay/dialog/widgets/WidgetConfirm.vue src/core/platform/tool/system/index.ts
+          npm run format:check
