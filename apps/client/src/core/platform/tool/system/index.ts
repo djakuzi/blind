@@ -12,4 +12,5 @@ const SystemAdapter = resolveRuntimeAdapter({
   desktop: DesktopSystemAdapter,
 });
 
-export const { canExitApp, exitApp, getSystemLanguage, getSystemScale, getPreferredThemeMode, setThemeSource } = createSystemTool(SystemAdapter);
+export const { canExitApp, exitApp, getSystemLanguage, getSystemScale, getPreferredThemeMode, setThemeSource } =
+  createSystemTool(SystemAdapter);
