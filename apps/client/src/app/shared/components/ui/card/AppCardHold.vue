@@ -5,15 +5,15 @@ import type { PropsSizeVariant } from '@/app/shared/types/props/size.props';
 import { computed } from 'vue';
 import AppCard from '@/app/shared/components/elements/card/AppCard.vue';
 import type { PropsAppCard } from '@/app/shared/components/elements/card/AppCard.vue';
-import AppBloodFill from '@/app/shared/components/effects/fill/AppBloodFill.vue';
-import type { PropsAppBloodFill } from '@/app/shared/components/effects/fill/AppBloodFill.vue';
+import AppLiquidFill from '@/app/shared/components/effects/fill/AppLiquidFill.vue';
+import type { PropsAppLiquidFill } from '@/app/shared/components/effects/fill/AppLiquidFill.vue';
 import AppHoldAction from '@/app/shared/components/interaction/hold/AppHoldAction.vue';
 import type { PropsAppHoldAction } from '@/app/shared/components/interaction/hold/AppHoldAction.vue';
 
 export interface PropsAppCardHold extends PropsWidth, PropsSizeVariant, PropsDisabled {
   optionsCard?: Omit<PropsAppCard, 'width' | 'maxWidth' | 'size'>;
   optionsHold?: Omit<PropsAppHoldAction, 'width' | 'maxWidth' | 'disabled'>;
-  optionsBloodFill?: Omit<PropsAppBloodFill, 'isActive' | 'progressRatio'>;
+  optionsLiquidFill?: Omit<PropsAppLiquidFill, 'isActive' | 'progressRatio'>;
 }
 
 const props = withDefaults(defineProps<PropsAppCardHold>(), {
@@ -23,7 +23,7 @@ const props = withDefaults(defineProps<PropsAppCardHold>(), {
   disabled: false,
   optionsCard: undefined,
   optionsHold: undefined,
-  optionsBloodFill: undefined,
+  optionsLiquidFill: undefined,
 });
 
 const cardProps = computed<NonNullable<PropsAppCardHold['optionsCard']>>(() => ({
@@ -60,7 +60,7 @@ function handleComplete() {
         width="100%"
         max-width="100%"
       >
-        <AppBloodFill v-bind="optionsBloodFill" :is-active="isProgressActive" />
+        <AppLiquidFill v-bind="optionsLiquidFill" :is-active="isProgressActive" />
 
         <div class="app-card-hold__content">
           <slot :is-holding="isHolding" :is-complete="isComplete" />

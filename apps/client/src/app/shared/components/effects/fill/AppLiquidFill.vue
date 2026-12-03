@@ -6,7 +6,7 @@ import { LibLiquidFill } from '@/app/shared/lib/liquidFill';
 import { resolveColorValue, type tColorValue } from '@/app/shared/styles/contracts/color.contract';
 import { LibNumber } from '@/core/lib/number';
 
-export interface PropsAppBloodFill {
+export interface PropsAppLiquidFill {
   color?: tColorValue;
   dropCount?: number;
   isActive?: boolean;
@@ -18,7 +18,7 @@ const MAX_DROP_COUNT = 12;
 const MAX_MAP_EDGE = 144;
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
-const props = withDefaults(defineProps<PropsAppBloodFill>(), {
+const props = withDefaults(defineProps<PropsAppLiquidFill>(), {
   color: 'primary',
   dropCount: DEFAULT_DROP_COUNT,
   isActive: false,
@@ -170,16 +170,16 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <span ref="root" class="app-blood-fill" :style="{ color: fillColor }" aria-hidden="true">
-    <canvas v-show="isCanvasVisible" ref="canvas" class="app-blood-fill__canvas" />
-    <span class="app-blood-fill__solid" :style="{ opacity: solidOpacity }" />
+  <span ref="root" class="app-liquid-fill" :style="{ color: fillColor }" aria-hidden="true">
+    <canvas v-show="isCanvasVisible" ref="canvas" class="app-liquid-fill__canvas" />
+    <span class="app-liquid-fill__solid" :style="{ opacity: solidOpacity }" />
   </span>
 </template>
 
 <style scoped>
-.app-blood-fill,
-.app-blood-fill__canvas,
-.app-blood-fill__solid {
+.app-liquid-fill,
+.app-liquid-fill__canvas,
+.app-liquid-fill__solid {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -187,7 +187,7 @@ onBeforeUnmount(() => {
   pointer-events: none;
 }
 
-.app-blood-fill__solid {
+.app-liquid-fill__solid {
   background: currentColor;
 }
 </style>
