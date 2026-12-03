@@ -1,0 +1,112 @@
+name: Documentation / Deploy
+
+on:
+  push:
+    branches:
+      - main
+      - development
+    paths:
+      - 'docs/**'
+      - 'apps/documentation/**'
+      - 'apps/client/AGENTS.md'
+      - 'apps/client/package.json'
+      - 'AGENTS.md'
+      - 'README.md'
+      - 'CONTRIBUTING.md'
+      - 'CHANGELOG.md'
+      - '.github/workflows/documentation-deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: documentation-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/development'
+    name: Build both documentation branches
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.sources.outputs.ready }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: source-main
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Checkout development
+        uses: actions/checkout@v7
+        with:
+          ref: development
+          path: source-development
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Check documentation sources
+        id: sources
+        run: |
+          if [ -f source-main/apps/documentation/package.json ] && [ -f source-development/apps/documentation/package.json ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Publication starts when the documentation app exists in both main and development."
+          fi
+
+      - name: Setup Node
+        if: steps.sources.outputs.ready == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            source-main/apps/documentation/package-lock.json
+            source-development/apps/documentation/package-lock.json
+
+      - name: Build main and development
+        if: steps.sources.outputs.ready == 'true'
+        run: |
+          for branch in main development; do
+            (
+              cd "source-$branch/apps/documentation"
+              npm ci
+              npm run typecheck
+              DOCS_SOURCE_REF="$branch" npm run build
+            )
+          done
+
+      - name: Assemble GitHub Pages site
+        if: steps.sources.outputs.ready == 'true'
+        run: |
+          mkdir -p site/docs/development
+          cp -a source-main/apps/documentation/build/. site/docs/
+          cp -a source-development/apps/documentation/build/. site/docs/development/
+          test -f site/docs/index.html
+          test -f site/docs/development/index.html
+
+      - name: Upload Pages artifact
+        if: steps.sources.outputs.ready == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    name: Deploy documentation
+    needs: build
+    if: needs.build.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}docs/
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

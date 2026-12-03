@@ -7,6 +7,7 @@
 | Путь | Что |
 |---|---|
 | `apps/client` | клиент: Vue + Capacitor (iOS, Android) + Electron. Правила — [apps/client/AGENTS.md](apps/client/AGENTS.md) |
+| `apps/documentation` | сайт документации: Docusaurus. Правила — [apps/documentation/AGENTS.md](apps/documentation/AGENTS.md) |
 | `apps/<name>` | будущие серверы и другие приложения — каждое со своим `AGENTS.md` |
 | `docs` | документация: общие разделы и `docs/<приложение>/` |
 | `.ai-core` | skills проекта, по плагину на приложение |
@@ -35,6 +36,7 @@
 | Задача | Документ |
 |---|---|
 | git, реквесты, issue, GitHub Actions, оформление документации | `docs/workflow/rules` |
+| сайт документации, навигация, поиск и публикация | `docs/documentation/index.md` |
 | `AGENTS.md` | `docs/agents/rules/agentRule.md` |
 | skills, плагины `.ai-core` | `docs/agents/rules/skillRule.md` |
 

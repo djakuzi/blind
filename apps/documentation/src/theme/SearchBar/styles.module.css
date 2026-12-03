@@ -1,0 +1,73 @@
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--blind-border);
+  border-radius: 6px;
+  background: var(--blind-surface);
+  color: var(--blind-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.trigger:hover { border-color: var(--ifm-color-primary); color: var(--ifm-font-color-base); }
+.trigger svg { width: 1.05rem; height: 1.05rem; }
+.trigger kbd { font-size: 0.65rem; }
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(620px, calc(100vw - 1.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: 8vh auto auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--blind-border);
+  border-radius: 12px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  box-shadow: 0 16px 64px rgb(0 0 0 / 25%);
+}
+.dialog::backdrop { background: rgb(0 0 0 / 55%); }
+.panel { padding: 1rem; min-width: 0; }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+.header h2 { margin: 0; font-size: 0.95rem; }
+.close { padding: 0.2rem 0.45rem; border: 1px solid var(--blind-border); border-radius: 4px; background: var(--blind-code); color: var(--blind-muted); cursor: pointer; }
+.dialog :global(.navbar__search) {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.dialog :global(.navbar__search-input),
+.dialog :global(.navbar__search-input:not(:focus)) {
+  width: 100%;
+  height: 2.75rem;
+  padding-inline-start: 2.1rem;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+.dialog :global([class*='searchBar_']) { display: block !important; width: 100%; }
+.dialog :global([class*='searchIcon_']) { top: 1.375rem; }
+.dialog :global([class*='searchClearButton_']) { top: 1.375rem; }
+.dialog :global([class*='dropdownMenu_']) {
+  position: static !important;
+  width: 100% !important;
+  --search-local-modal-width: 100%;
+  --search-local-modal-width-sm: 100%;
+  --search-local-modal-shadow: none;
+  --search-local-spacing: 0.45rem;
+  max-width: 100%;
+  border: 1px solid var(--blind-border);
+  max-height: min(50vh, 420px);
+  overflow: auto;
+}
+.hint { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.8rem; padding-top: 0.75rem; border-top: 1px solid var(--blind-border); color: var(--blind-muted); font-size: 0.72rem; }
+@media (max-width: 996px) {
+  .trigger span, .trigger kbd { display: none; }
+  .trigger { padding: 0.5rem; }
+  .dialog { margin-top: 1rem; }
+}

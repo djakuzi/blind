@@ -4,15 +4,17 @@
 
 ## Общий поток
 
-```text
-create app → Pinia → setup registry
-→ preMount (по очереди)
-→ router
-→ mount
-→ postMount
-   ├── blocking   — отслеживается: pending / loaded / error
-   └── background — не влияет на готовность
-→ все blocking = loaded → isReady → route UI
+```mermaid
+flowchart TD
+    create["create app → Pinia → setup registry"] --> pre["preMount (по очереди)"]
+    pre --> router["router"]
+    router --> mount["mount"]
+    mount --> post["postMount"]
+    post --> blocking["blocking: pending / loaded / error"]
+    post --> background["background: не влияет на готовность"]
+    blocking --> ready{"Все blocking = loaded?"}
+    ready -->|Да| ui["isReady → route UI"]
+    ready -->|Нет| loader["loader: ожидание или ошибка"]
 ```
 
 1. `ProviderLoaderApp` монтируется сразу; `RouterView` и `ProviderSessionJoin` — только при `isReady`.
@@ -64,11 +66,13 @@ setup-модуль → API системы → store / domain / core
 
 `retryPostMountSetup(setupKey)` — только для blocking-задачи со статусом `error`.
 
-```text
-error → действие пользователя → retryPostMountSetup
-→ pending → run()
-   ├── успех → loaded (если все loaded — isReady = true)
-   └── ошибка → error
+```mermaid
+flowchart TD
+    error["error"] --> retry["Действие пользователя → retryPostMountSetup"]
+    retry --> run["pending → run()"]
+    run -->|Успех| loaded["loaded"]
+    loaded -->|Все blocking loaded| ready["isReady = true"]
+    run -->|Ошибка| error
 ```
 
 ## Глобальный loader
