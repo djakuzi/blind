@@ -488,6 +488,7 @@ onBeforeUnmount(() => {
     }"
     :tabindex="inputFocus && !disabled ? 0 : -1"
     class="app-hold-action"
+    :class="{ 'app-hold-action--disabled': disabled }"
     :style="holdActionStyle"
     @lostpointercapture="handleLostPointerCapture"
     @keydown.space.prevent
@@ -503,7 +504,12 @@ onBeforeUnmount(() => {
   width: var(--cp-hold-action-width);
   max-width: var(--cp-hold-action-max-width);
   min-width: 0;
+  cursor: var(--app-cursor-pointer);
   touch-action: none;
   -webkit-touch-callout: none;
+}
+
+.app-hold-action--disabled {
+  cursor: var(--app-cursor-disabled);
 }
 </style>
