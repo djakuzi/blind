@@ -9,7 +9,18 @@ const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 type tCreateLiquidFillMap = (width: number, height: number) => ReturnType<typeof LibLiquidFill.createMap> | undefined;
 
-export function useLiquidFillRenderer(progress: Readonly<Ref<number>>, fillColor: Readonly<Ref<string>>, createMap: tCreateLiquidFillMap) {
+export interface iLiquidFillGradient {
+  x: number;
+  y: number;
+  stops: readonly (readonly [offset: number, color: string])[];
+}
+
+export function useLiquidFillRenderer(
+  progress: Readonly<Ref<number>>,
+  fillColor: Readonly<Ref<string>>,
+  createMap: tCreateLiquidFillMap,
+  gradient?: Readonly<Ref<iLiquidFillGradient | undefined>>,
+) {
   const context = inject(FILL_CONTEXT, null);
   const { resolvedThemeMode } = useAppThemeMode();
   const root = ref<HTMLElement | null>(null);
@@ -36,6 +47,24 @@ export function useLiquidFillRenderer(progress: Readonly<Ref<number>>, fillColor
 
     const map = createMap(width, height);
     return map ? LibLiquidFill.upscaleMap(map) : undefined;
+  });
+
+  const canvasPaint = computed(() => {
+    const map = fillMap.value;
+    const settings = gradient?.value;
+    if (!map || !renderer || !settings) {
+      return canvasColor.value;
+    }
+
+    const x = settings.x * map.width;
+    const y = settings.y * map.height;
+    const radius = Math.hypot(Math.max(x, map.width - x), Math.max(y, map.height - y));
+    const paint = renderer.createRadialGradient(x, y, 0, x, y, radius);
+    for (const [offset, color] of settings.stops) {
+      paint.addColorStop(offset, color);
+    }
+
+    return paint;
   });
 
   function updateRasterSize() {
@@ -84,9 +113,9 @@ export function useLiquidFillRenderer(progress: Readonly<Ref<number>>, fillColor
   );
 
   watch(
-    [progress, fillMap, canvasColor],
-    ([ratio, map, color]) => {
-      if (!renderer || !canvas.value || !map || !color || ratio <= 0 || ratio >= 1) {
+    [progress, fillMap, canvasPaint],
+    ([ratio, map, paint]) => {
+      if (!renderer || !canvas.value || !map || !paint || ratio <= 0 || ratio >= 1) {
         return;
       }
 
@@ -105,7 +134,7 @@ export function useLiquidFillRenderer(progress: Readonly<Ref<number>>, fillColor
 
       renderer.putImageData(pixels, 0, 0);
       renderer.globalCompositeOperation = 'source-in';
-      renderer.fillStyle = color;
+      renderer.fillStyle = paint;
       renderer.fillRect(0, 0, width, height);
       renderer.globalCompositeOperation = 'source-over';
     },
