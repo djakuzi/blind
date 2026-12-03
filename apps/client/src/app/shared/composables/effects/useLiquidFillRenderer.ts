@@ -2,10 +2,10 @@ import { computed, inject, onBeforeUnmount, onMounted, ref, shallowRef, watch } 
 import type { Ref } from 'vue';
 import { FILL_CONTEXT } from '@/app/shared/context/fill/fill.context';
 import { useAppThemeMode } from '@/app/shared/composables/system/useAppThemeMode';
+import { usePrefersReducedMotion } from '@/app/shared/composables/system/usePrefersReducedMotion';
 import { LibLiquidFill } from '@/app/shared/lib/liquidFill';
 
 const MAX_MAP_EDGE = 144;
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 type tCreateLiquidFillMap = (width: number, height: number) => ReturnType<typeof LibLiquidFill.createMap> | undefined;
 
@@ -13,6 +13,7 @@ export interface iLiquidFillGradient {
   x: number;
   y: number;
   stops: readonly (readonly [offset: number, color: string])[];
+  edgeColor?: readonly [red: number, green: number, blue: number];
 }
 
 export function useLiquidFillRenderer(
@@ -26,14 +27,14 @@ export function useLiquidFillRenderer(
   const root = ref<HTMLElement | null>(null);
   const canvas = ref<HTMLCanvasElement | null>(null);
   const hasCanvas = ref(false);
-  const reducedMotion = ref(false);
+  const reducedMotion = usePrefersReducedMotion();
   const canvasColor = ref('');
   const rasterSize = shallowRef({ width: 0, height: 0 });
 
-  let motionQuery: MediaQueryList | undefined;
   let resizeObserver: ResizeObserver | undefined;
   let renderer: CanvasRenderingContext2D | null | undefined;
   let pixels: ImageData | undefined;
+  let cachedGradient: { paint: CanvasGradient; pixels: ImageData } | undefined;
 
   const shouldFade = computed(() => reducedMotion.value || !hasCanvas.value);
   const solidOpacity = computed(() => (shouldFade.value ? progress.value : Number(progress.value === 1)));
@@ -67,6 +68,16 @@ export function useLiquidFillRenderer(
     return paint;
   });
 
+  const edgeLighting = computed(() => {
+    const color = gradient?.value?.edgeColor;
+    const map = fillMap.value;
+    if (!color || !map) {
+      return undefined;
+    }
+
+    return { color, samples: LibLiquidFill.createEdgeLighting(map.width, map.height, map.arrival) };
+  });
+
   function updateRasterSize() {
     if (!root.value) {
       return;
@@ -98,10 +109,6 @@ export function useLiquidFillRenderer(
     return LibLiquidFill.getCoverage(map.arrival[row * map.width + column] ?? 1, ratio);
   }
 
-  function updateMotionPreference() {
-    reducedMotion.value = motionQuery?.matches ?? false;
-  }
-
   watch(
     [fillColor, resolvedThemeMode, canvas],
     () => {
@@ -113,8 +120,8 @@ export function useLiquidFillRenderer(
   );
 
   watch(
-    [progress, fillMap, canvasPaint],
-    ([ratio, map, paint]) => {
+    [progress, fillMap, canvasPaint, edgeLighting],
+    ([ratio, map, paint, edge]) => {
       if (!renderer || !canvas.value || !map || !paint || ratio <= 0 || ratio >= 1) {
         return;
       }
@@ -124,19 +131,40 @@ export function useLiquidFillRenderer(
         canvas.value.width = width;
         canvas.value.height = height;
         pixels = renderer.createImageData(width, height);
+        cachedGradient = undefined;
+      }
+
+      const data = pixels.data;
+      if (typeof paint !== 'string') {
+        // Rasterize the gradient once, then apply the mask and its light in the same pixel buffer.
+        if (cachedGradient?.paint !== paint) {
+          renderer.clearRect(0, 0, width, height);
+          renderer.fillStyle = paint;
+          renderer.fillRect(0, 0, width, height);
+          cachedGradient = { paint, pixels: renderer.getImageData(0, 0, width, height) };
+        }
+
+        data.set(cachedGradient.pixels.data);
+        if (edge) {
+          LibLiquidFill.paintEdge(data, arrival, edge.samples, ratio, edge.color);
+        }
+      } else {
+        cachedGradient = undefined;
       }
 
       let alphaIndex = 3;
       for (const time of arrival) {
-        pixels.data[alphaIndex] = LibLiquidFill.getCoverage(time, ratio) * 255;
+        data[alphaIndex] = LibLiquidFill.getCoverage(time, ratio) * (cachedGradient?.pixels.data[alphaIndex] ?? 255);
         alphaIndex += 4;
       }
 
       renderer.putImageData(pixels, 0, 0);
-      renderer.globalCompositeOperation = 'source-in';
-      renderer.fillStyle = paint;
-      renderer.fillRect(0, 0, width, height);
-      renderer.globalCompositeOperation = 'source-over';
+      if (typeof paint === 'string') {
+        renderer.globalCompositeOperation = 'source-in';
+        renderer.fillStyle = paint;
+        renderer.fillRect(0, 0, width, height);
+        renderer.globalCompositeOperation = 'source-over';
+      }
     },
     { flush: 'post' },
   );
@@ -144,10 +172,6 @@ export function useLiquidFillRenderer(
   onMounted(() => {
     renderer = canvas.value?.getContext('2d');
     hasCanvas.value = Boolean(renderer);
-    motionQuery = window.matchMedia(REDUCED_MOTION_QUERY);
-    updateMotionPreference();
-    motionQuery.addEventListener('change', updateMotionPreference);
-
     if (root.value) {
       updateRasterSize();
       resizeObserver = new ResizeObserver(updateRasterSize);
@@ -161,7 +185,6 @@ export function useLiquidFillRenderer(
 
   onBeforeUnmount(() => {
     resizeObserver?.disconnect();
-    motionQuery?.removeEventListener('change', updateMotionPreference);
 
     if (context?.sampleCoverage.value === sampleCoverage) {
       context.sampleCoverage.value = undefined;

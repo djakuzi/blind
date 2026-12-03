@@ -11,6 +11,7 @@ import AppText from '@/app/shared/components/elements/typography/AppText.vue';
 import AppTitle from '@/app/shared/components/elements/typography/AppTitle.vue';
 import AppFillAware from '@/app/shared/components/effects/fill/AppFillAware.vue';
 import AppOriginLiquidFill from '@/app/shared/components/effects/fill/AppOriginLiquidFill.vue';
+import AppHoldMotion from '@/app/shared/components/effects/interaction/AppHoldMotion.vue';
 import AppCardHold from '@/app/shared/components/ui/card/AppCardHold.vue';
 import { useAppThemeMode } from '@/app/shared/composables/system/useAppThemeMode';
 
@@ -39,7 +40,7 @@ const imageSource = computed(() => props.mode.img[resolvedThemeMode.value]);
 const modeDescription = computed(() => props.localeMode?.description ?? '');
 const isDisabled = computed(() => props.disabled || props.mode.locked);
 const isHovered = ref(false);
-const logo = ref<InstanceType<typeof AppImage> | null>(null);
+const logo = ref<InstanceType<typeof AppHoldMotion> | null>(null);
 const logoElement = computed(() => {
   const element = logo.value?.$el;
   return element instanceof HTMLElement ? element : null;
@@ -101,49 +102,41 @@ function handleComplete() {
       <AppOriginLiquidFill :anchor="logoElement" />
     </template>
 
-    <AppFlex
-      class="ui-card-game-mode__main"
-      direction="column"
-      align="center"
-      :gap="10"
-      :justify="mode.locked ? 'between' : 'space-evenly'"
-      width="100%"
-    >
-      <AppFillAware :color="mode.locked ? 'text-disabled' : 'text-primary'" :filled-color="mode.locked ? 'text-disabled' : 'on-primary'">
-        <AppTitle :text="mode.name" tag="h2" color="inherit" font-size="xxl" font-weight="bold" line-height="tight" />
-      </AppFillAware>
-
-      <AppImage
-        v-if="!mode.locked"
-        ref="logo"
-        class="ui-card-game-mode__image"
-        :src="imageSource"
-        :alt="mode.name"
-        width="20rem"
-        max-width="30%"
-        height="auto"
-        object-fit="contain"
-        aspect-ratio="1 / 1"
-        v-bind="imageProps"
-      />
-
-      <AppFillAware
-        class="ui-card-game-mode__description"
-        :color="mode.locked ? 'text-disabled' : 'text-secondary'"
-        :filled-color="mode.locked ? 'text-disabled' : 'on-primary'"
+    <template #default="{ isHolding, isComplete }">
+      <AppFlex
+        class="ui-card-game-mode__main"
+        direction="column"
+        align="center"
+        :gap="10"
+        :justify="mode.locked ? 'between' : 'space-evenly'"
+        width="100%"
       >
-        <AppText
-          :text="modeDescription"
-          color="inherit"
-          font-size="lg"
-          line-height="tight"
-          font-weight="semibold"
-          :uppercase="true"
-          :ellipsis="true"
-          :max-lines="1"
-        />
-      </AppFillAware>
-    </AppFlex>
+        <AppFillAware :color="mode.locked ? 'text-disabled' : 'text-primary'" :filled-color="mode.locked ? 'text-disabled' : 'on-primary'">
+          <AppTitle :text="mode.name" tag="h2" color="inherit" font-size="xxl" font-weight="bold" line-height="tight" />
+        </AppFillAware>
+
+        <AppHoldMotion v-if="!mode.locked" ref="logo" class="ui-card-game-mode__image" :is-active="isHolding && !isComplete">
+          <AppImage :src="imageSource" :alt="mode.name" aspect-ratio="1 / 1" v-bind="imageProps" />
+        </AppHoldMotion>
+
+        <AppFillAware
+          class="ui-card-game-mode__description"
+          :color="mode.locked ? 'text-disabled' : 'text-secondary'"
+          :filled-color="mode.locked ? 'text-disabled' : 'on-primary'"
+        >
+          <AppText
+            :text="modeDescription"
+            color="inherit"
+            font-size="lg"
+            line-height="tight"
+            font-weight="semibold"
+            :uppercase="true"
+            :ellipsis="true"
+            :max-lines="1"
+          />
+        </AppFillAware>
+      </AppFlex>
+    </template>
 
     <template #overlay>
       <div v-if="mode.locked" class="ui-card-game-mode__locked-overlay" aria-hidden="true" />
@@ -177,6 +170,8 @@ function handleComplete() {
 
 .ui-card-game-mode__image {
   flex: 0 1 auto;
+  width: 20rem;
+  max-width: 30%;
   pointer-events: none;
 }
 

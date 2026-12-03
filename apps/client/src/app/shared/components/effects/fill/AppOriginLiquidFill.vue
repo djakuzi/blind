@@ -45,6 +45,7 @@ const coreGradient = computed<iLiquidFillGradient | undefined>(() => {
     x: Math.max(0, point.x - 0.045),
     y: Math.max(0, point.y - 0.065),
     stops: CORE_GRADIENT_STOPS,
+    edgeColor: [255, 122, 98],
   };
 });
 

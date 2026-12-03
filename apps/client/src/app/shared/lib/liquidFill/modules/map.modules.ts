@@ -133,6 +133,16 @@ function upscaleMap(map: iLiquidFillMap): iLiquidFillMap {
   const width = map.width * RASTER_SCALE;
   const height = map.height * RASTER_SCALE;
   const arrival = new Float32Array(width * height);
+  const columns = Array.from({ length: width }, (_, x) => {
+    const sourceX = (x + 0.5) / RASTER_SCALE - 0.5;
+    const left = Math.floor(sourceX);
+    return {
+      left: Math.max(0, left),
+      right: Math.min(map.width - 1, Math.ceil(sourceX)),
+      weight: sourceX - left,
+    };
+  });
+  let index = 0;
 
   // Interpolate arrival times before applying the progress threshold to smooth the moving edge.
   for (let y = 0; y < height; y++) {
@@ -143,14 +153,10 @@ function upscaleMap(map: iLiquidFillMap): iLiquidFillMap {
     const row0 = y0 * map.width;
     const row1 = y1 * map.width;
 
-    for (let x = 0; x < width; x++) {
-      const sourceX = (x + 0.5) / RASTER_SCALE - 0.5;
-      const x0 = Math.max(0, Math.floor(sourceX));
-      const x1 = Math.min(map.width - 1, Math.ceil(sourceX));
-      const dx = sourceX - Math.floor(sourceX);
-      const top = (map.arrival[row0 + x0] ?? 1) * (1 - dx) + (map.arrival[row0 + x1] ?? 1) * dx;
-      const bottom = (map.arrival[row1 + x0] ?? 1) * (1 - dx) + (map.arrival[row1 + x1] ?? 1) * dx;
-      arrival[y * width + x] = top * (1 - dy) + bottom * dy;
+    for (const { left, right, weight } of columns) {
+      const top = (map.arrival[row0 + left] ?? 1) * (1 - weight) + (map.arrival[row0 + right] ?? 1) * weight;
+      const bottom = (map.arrival[row1 + left] ?? 1) * (1 - weight) + (map.arrival[row1 + right] ?? 1) * weight;
+      arrival[index++] = top * (1 - dy) + bottom * dy;
     }
   }
 
