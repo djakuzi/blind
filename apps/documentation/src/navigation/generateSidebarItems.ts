@@ -6,10 +6,10 @@ type SidebarItemsGenerator = NonNullable<Options['sidebarItemsGenerator']>;
 // Unlisted documents still appear automatically after the listed items.
 const readingOrder = [
   // Client: onboarding, architecture, implementation, tooling.
-  'docs/client/game/index',
   'docs/client/projectSetup/index',
   'docs/client/settingsProject/index',
   'docs/client/architecture/index',
+  'docs/client/game/index',
   'docs/client/code/index',
   'docs/client/interface/index',
   'docs/client/audio/index',
