@@ -43,11 +43,6 @@ const holdProps = computed<tAppButtonHoldOptions>(() => ({
   duration: props.optionsHold?.duration ?? 450,
 }));
 
-const bloodFillProps = computed<NonNullable<PropsAppButtonHold['optionsBloodFill']>>(() => ({
-  ...props.optionsBloodFill,
-  flowFrontDuration: props.optionsBloodFill?.flowFrontDuration ?? 1200,
-}));
-
 const holdActionWidth = computed(() => LibStyle.toSizeValue(props.width));
 const holdActionMaxWidth = computed(() => LibStyle.toSizeValue(props.maxWidth));
 
@@ -66,7 +61,7 @@ function handleComplete() {
   >
     <template #default="{ isProgressActive }">
       <button :class="buttonClass" :disabled="disabled" type="button">
-        <AppBloodFill v-bind="bloodFillProps" :is-active="isProgressActive" />
+        <AppBloodFill v-bind="optionsBloodFill" :is-active="isProgressActive" />
 
         <AppFillAware class="app-button-hold__content" tag="span" color="inherit" filled-color="on-primary">
           <slot>{{ text }}</slot>

@@ -36,12 +36,6 @@ const holdProps = computed<NonNullable<PropsAppCardHold['optionsHold']>>(() => (
   holdStartDelay: props.optionsHold?.holdStartDelay ?? 40,
 }));
 
-const bloodFillProps = computed<NonNullable<PropsAppCardHold['optionsBloodFill']>>(() => ({
-  ...props.optionsBloodFill,
-  waveHeight: props.optionsBloodFill?.waveHeight ?? 'clamp(3.5rem, 12%, 6rem)',
-  waveLengthScale: props.optionsBloodFill?.waveLengthScale ?? 1.3,
-}));
-
 const emit = defineEmits<{
   complete: [];
 }>();
@@ -66,7 +60,7 @@ function handleComplete() {
         width="100%"
         max-width="100%"
       >
-        <AppBloodFill v-bind="bloodFillProps" :is-active="isProgressActive" />
+        <AppBloodFill v-bind="optionsBloodFill" :is-active="isProgressActive" />
 
         <div class="app-card-hold__content">
           <slot :is-holding="isHolding" :is-complete="isComplete" />

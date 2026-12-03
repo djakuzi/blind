@@ -1,132 +1,193 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import { LibStyle } from '@/core/lib/style';
-import type { tStyleSizeValue } from '@/core/lib/style';
+import { computed, inject, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
+import { FILL_CONTEXT } from '@/app/shared/context/fill/fill.context';
+import { useAppThemeMode } from '@/app/shared/composables/system/useAppThemeMode';
+import { LibLiquidFill } from '@/app/shared/lib/liquidFill';
 import { resolveColorValue, type tColorValue } from '@/app/shared/styles/contracts/color.contract';
 import { LibNumber } from '@/core/lib/number';
 
 export interface PropsAppBloodFill {
   color?: tColorValue;
-  flowFrontDuration?: number;
+  dropCount?: number;
   isActive?: boolean;
   progressRatio?: number;
-  waveHeight?: tStyleSizeValue;
-  waveLengthScale?: number;
 }
+
+const DEFAULT_DROP_COUNT = 6;
+const MAX_DROP_COUNT = 12;
+const MAX_MAP_EDGE = 144;
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 const props = withDefaults(defineProps<PropsAppBloodFill>(), {
   color: 'primary',
-  flowFrontDuration: 1200,
+  dropCount: DEFAULT_DROP_COUNT,
   isActive: false,
   progressRatio: undefined,
-  waveHeight: 'var(--app-space-8)',
-  waveLengthScale: 1,
 });
 
-function normalizeDuration(value: number) {
-  if (!Number.isFinite(value)) {
-    return 1;
+const context = inject(FILL_CONTEXT, null);
+const { resolvedThemeMode } = useAppThemeMode();
+const root = ref<HTMLElement | null>(null);
+const canvas = ref<HTMLCanvasElement | null>(null);
+const hasCanvas = ref(false);
+const reducedMotion = ref(false);
+const canvasColor = ref('');
+const rasterSize = shallowRef({ width: 0, height: 0 });
+const sources = shallowRef<ReturnType<typeof LibLiquidFill.createSources>>();
+
+let motionQuery: MediaQueryList | undefined;
+let resizeObserver: ResizeObserver | undefined;
+let renderer: CanvasRenderingContext2D | null | undefined;
+let pixels: ImageData | undefined;
+
+const dropCount = computed(() => Math.round(LibNumber.clampFinite(props.dropCount, 1, MAX_DROP_COUNT, DEFAULT_DROP_COUNT)));
+const isStarting = computed(() => context?.isHolding.value ?? props.isActive);
+const progress = computed(() => LibNumber.clampFinite(props.progressRatio ?? context?.progressRatio.value ?? 0, 0, 1, 0));
+const fillColor = computed(() => resolveColorValue(props.color) ?? 'var(--app-color-primary)');
+const shouldFade = computed(() => reducedMotion.value || !hasCanvas.value);
+const solidOpacity = computed(() => (shouldFade.value ? progress.value : Number(progress.value === 1)));
+const isCanvasVisible = computed(() => !shouldFade.value && progress.value > 0 && progress.value < 1);
+
+const fillMap = computed(() => {
+  const { width, height } = rasterSize.value;
+  if (shouldFade.value || !sources.value || width === 0 || height === 0) {
+    return undefined;
   }
 
-  return Math.max(1, value);
-}
-
-function normalizeWaveLengthScale(value: number) {
-  if (!Number.isFinite(value)) {
-    return 1;
-  }
-
-  return Math.max(0.5, value);
-}
-
-const fillStyle = computed(() => {
-  const progressOffset =
-    props.progressRatio === undefined
-      ? 'var(--cp-hold-progress-offset, 100%)'
-      : `${(1 - LibNumber.clampFinite(props.progressRatio, 0, 1, 0)) * 100}%`;
-
-  return {
-    '--cp-blood-fill-color': resolveColorValue(props.color) ?? 'var(--app-color-primary)',
-    '--cp-blood-fill-offset': progressOffset,
-    '--cp-blood-fill-front-duration': `${normalizeDuration(props.flowFrontDuration)}ms`,
-    '--cp-blood-fill-wave-height': LibStyle.toSizeValue(props.waveHeight) ?? 'var(--app-space-8)',
-    '--cp-blood-fill-wave-width': `${normalizeWaveLengthScale(props.waveLengthScale) * 200}%`,
-  };
+  return LibLiquidFill.upscaleMap(LibLiquidFill.createMap(width, height, sources.value));
 });
 
-const fillClass = computed(() => ['app-blood-fill', { 'app-blood-fill--active': props.isActive }]);
+function updateRasterSize() {
+  if (!root.value) {
+    return;
+  }
+
+  const { clientWidth, clientHeight } = root.value;
+  if (!clientWidth || !clientHeight) {
+    return;
+  }
+
+  const scale = Math.min(1, MAX_MAP_EDGE / Math.max(clientWidth, clientHeight));
+  const width = Math.max(1, Math.round(clientWidth * scale));
+  const height = Math.max(1, Math.round(clientHeight * scale));
+  if (width !== rasterSize.value.width || height !== rasterSize.value.height) {
+    rasterSize.value = { width, height };
+  }
+}
+
+function sampleCoverage(x: number, y: number): number {
+  const map = fillMap.value;
+  const ratio = progress.value;
+  if (!map || ratio === 1) {
+    return ratio;
+  }
+
+  const column = Math.min(map.width - 1, Math.max(0, Math.floor(x * map.width)));
+  const row = Math.min(map.height - 1, Math.max(0, Math.floor(y * map.height)));
+
+  return LibLiquidFill.getCoverage(map.arrival[row * map.width + column] ?? 1, ratio);
+}
+
+function updateMotionPreference() {
+  reducedMotion.value = motionQuery?.matches ?? false;
+}
+
+watch(
+  [isStarting, dropCount, progress],
+  ([started, count, ratio], [wasStarted, previousCount]) => {
+    if ((started && !wasStarted) || (sources.value && count !== previousCount) || (!sources.value && ratio > 0 && ratio < 1)) {
+      sources.value = LibLiquidFill.createSources(count);
+    }
+  },
+  { immediate: true },
+);
+
+watch(
+  [fillColor, resolvedThemeMode, canvas],
+  () => {
+    if (canvas.value) {
+      canvasColor.value = getComputedStyle(canvas.value).color;
+    }
+  },
+  { flush: 'post' },
+);
+
+watch(
+  [progress, fillMap, canvasColor],
+  ([ratio, map, color]) => {
+    if (!renderer || !canvas.value || !map || !color || ratio <= 0 || ratio >= 1) {
+      return;
+    }
+
+    const { width, height, arrival } = map;
+    if (!pixels || pixels.width !== width || pixels.height !== height) {
+      canvas.value.width = width;
+      canvas.value.height = height;
+      pixels = renderer.createImageData(width, height);
+    }
+
+    let alphaIndex = 3;
+    for (const time of arrival) {
+      pixels.data[alphaIndex] = LibLiquidFill.getCoverage(time, ratio) * 255;
+      alphaIndex += 4;
+    }
+
+    renderer.putImageData(pixels, 0, 0);
+    renderer.globalCompositeOperation = 'source-in';
+    renderer.fillStyle = color;
+    renderer.fillRect(0, 0, width, height);
+    renderer.globalCompositeOperation = 'source-over';
+  },
+  { flush: 'post' },
+);
+
+onMounted(() => {
+  renderer = canvas.value?.getContext('2d');
+  hasCanvas.value = Boolean(renderer);
+  motionQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+  updateMotionPreference();
+  motionQuery.addEventListener('change', updateMotionPreference);
+
+  if (root.value) {
+    updateRasterSize();
+    resizeObserver = new ResizeObserver(updateRasterSize);
+    resizeObserver.observe(root.value);
+  }
+
+  if (context) {
+    context.sampleCoverage.value = sampleCoverage;
+  }
+});
+
+onBeforeUnmount(() => {
+  resizeObserver?.disconnect();
+  motionQuery?.removeEventListener('change', updateMotionPreference);
+
+  if (context?.sampleCoverage.value === sampleCoverage) {
+    context.sampleCoverage.value = undefined;
+  }
+});
 </script>
 
 <template>
-  <span :class="fillClass" :style="fillStyle" aria-hidden="true">
-    <span class="app-blood-fill__body" />
-    <span class="app-blood-fill__wave app-blood-fill__wave--front" />
+  <span ref="root" class="app-blood-fill" :style="{ color: fillColor }" aria-hidden="true">
+    <canvas v-show="isCanvasVisible" ref="canvas" class="app-blood-fill__canvas" />
+    <span class="app-blood-fill__solid" :style="{ opacity: solidOpacity }" />
   </span>
 </template>
 
 <style scoped>
-.app-blood-fill {
-  --cp-blood-fill-color: var(--app-color-primary);
-  --cp-blood-fill-front-duration: 1200ms;
-  --cp-blood-fill-wave-height: var(--app-space-8);
-  --cp-blood-fill-wave-width: 200%;
-  --cp-blood-fill-front-wave-y: calc(var(--cp-blood-fill-wave-height) * -0.62);
-
+.app-blood-fill,
+.app-blood-fill__canvas,
+.app-blood-fill__solid {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  transform: translate3d(0, var(--cp-blood-fill-offset), 0);
-}
-
-.app-blood-fill__body,
-.app-blood-fill__wave {
-  position: absolute;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 
-.app-blood-fill__body {
-  width: 110%;
-  inset: 0;
-  z-index: 0;
-  background: var(--cp-blood-fill-color);
-}
-
-.app-blood-fill__wave {
-  top: 0;
-  left: 0;
-  width: var(--cp-blood-fill-wave-width);
-  height: var(--cp-blood-fill-wave-height);
-  z-index: 1;
-}
-
-.app-blood-fill__wave--front {
-  animation: app-blood-fill-flow-front var(--cp-blood-fill-front-duration) linear infinite;
-  animation-play-state: paused;
-  background: var(--cp-blood-fill-color);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 720 90' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23000' d='M0 34 C39 20 86 31 132 36 C196 43 240 24 299 30 C360 36 410 50 475 35 C538 20 586 26 638 34 C672 40 697 39 720 34 C732 34 732 34 720 34 L720 90 L0 90 C-12 90 -12 90 0 90 Z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 720 90' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23000' d='M0 34 C39 20 86 31 132 36 C196 43 240 24 299 30 C360 36 410 50 475 35 C538 20 586 26 638 34 C672 40 697 39 720 34 C732 34 732 34 720 34 L720 90 L0 90 C-12 90 -12 90 0 90 Z'/%3E%3C/svg%3E");
-  -webkit-mask-repeat: repeat-x;
-  mask-repeat: repeat-x;
-  -webkit-mask-size: 50% 100%;
-  mask-size: 50% 100%;
-}
-
-.app-blood-fill--active {
-  will-change: transform;
-
-  .app-blood-fill__wave {
-    animation-play-state: running;
-    will-change: transform;
-  }
-}
-
-@keyframes app-blood-fill-flow-front {
-  from {
-    transform: translate3d(0, var(--cp-blood-fill-front-wave-y), 0);
-  }
-
-  to {
-    transform: translate3d(-50%, var(--cp-blood-fill-front-wave-y), 0);
-  }
+.app-blood-fill__solid {
+  background: currentColor;
 }
 </style>

@@ -2,7 +2,7 @@
 import type { PropsWidth } from '@/app/shared/types/props/dimensions.props';
 import type { PropsDisabled } from '@/app/shared/types/props/interaction.props';
 import type { PropsInput } from '@/app/shared/types/props/input.props';
-import { computed, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, provide, ref, watch } from 'vue';
 import { FILL_CONTEXT } from '@/app/shared/context/fill/fill.context';
 import { LibStyle } from '@/core/lib/style';
 import { Input } from '@/core/input';
@@ -116,19 +116,17 @@ provide(FILL_CONTEXT, {
   rootElement,
   progressRatio,
   isActive: isProgressActive,
+  isHolding,
+  sampleCoverage: ref(),
 });
 
 const holdActionStyle = computed(() => ({
   '--cp-hold-action-width': LibStyle.toSizeValue(props.width) ?? 'auto',
   '--cp-hold-action-max-width': LibStyle.toSizeValue(props.maxWidth) ?? 'none',
-  '--cp-hold-initial-progress-offset': `${100 - normalizedInitialProgress.value}%`,
 }));
 
 function setProgress(value: number) {
-  const nextProgress = LibNumber.clampFinite(value, 0, 100, 0);
-
-  progress.value = nextProgress;
-  rootElement.value?.style.setProperty('--cp-hold-progress-offset', `${100 - nextProgress}%`);
+  progress.value = LibNumber.clampFinite(value, 0, 100, 0);
 }
 
 setProgress(normalizedInitialProgress.value);
@@ -476,10 +474,6 @@ function handleLostPointerCapture(event: PointerEvent) {
   if (activePointerId === event.pointerId) resetHoldState();
 }
 
-onMounted(() => {
-  setProgress(progress.value);
-});
-
 onBeforeUnmount(() => {
   resetHoldState(true);
 });
@@ -505,8 +499,6 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .app-hold-action {
-  --cp-hold-progress-offset: var(--cp-hold-initial-progress-offset, 100%);
-
   display: inline-flex;
   width: var(--cp-hold-action-width);
   max-width: var(--cp-hold-action-max-width);
