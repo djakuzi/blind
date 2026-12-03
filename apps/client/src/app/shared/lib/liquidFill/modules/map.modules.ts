@@ -89,13 +89,44 @@ function createMap(width: number, height: number, sources: iLiquidFillSource[]):
     }
   }
 
-  // Leave enough progress for the last dry pixel to pass through the soft edge.
-  const scale = (1 - EDGE_WIDTH) / lastArrival;
-  arrival.forEach((time, index) => {
-    arrival[index] = time * scale;
-  });
+  normalizeArrival(arrival, lastArrival);
 
   return { width, height, arrival };
+}
+
+function createOriginMap(width: number, height: number, originX: number, originY: number): iLiquidFillMap {
+  const arrival = new Float32Array(width * height);
+  const shortSide = Math.min(width, height);
+  let firstArrival = Infinity;
+  let lastArrival = 0;
+
+  for (let y = 0; y < height; y++) {
+    const dy = y + 0.5 - originY * height;
+    // Stretch the drop below its source first. The bias falls away as the pool widens.
+    const down = dy < 0 ? dy * 1.12 : dy * (1 - 0.46 * Math.exp((-3 * dy) / shortSide));
+    const drift = shortSide * 0.045 * Math.sin((dy * 7) / shortSide);
+
+    for (let x = 0; x < width; x++) {
+      const dx = x + 0.5 - originX * width;
+      const distance = Math.hypot(dx - drift, down);
+      const edge = Math.sin((dx * 24 + dy * 17) / shortSide) + 0.55 * Math.sin((dx * 51 - dy * 35) / shortSide);
+      const time = Math.fround(distance + edge * Math.min(distance * 0.16, shortSide * 0.027));
+      arrival[y * width + x] = time;
+      firstArrival = Math.min(firstArrival, time);
+      lastArrival = Math.max(lastArrival, time);
+    }
+  }
+
+  normalizeArrival(arrival, lastArrival, firstArrival);
+  return { width, height, arrival };
+}
+
+function normalizeArrival(arrival: Float32Array, lastArrival: number, firstArrival = 0) {
+  // Leave enough progress for the last dry pixel to pass through the soft edge.
+  const scale = lastArrival > firstArrival ? (1 - EDGE_WIDTH) / (lastArrival - firstArrival) : 0;
+  arrival.forEach((time, index) => {
+    arrival[index] = (time - firstArrival) * scale;
+  });
 }
 
 function upscaleMap(map: iLiquidFillMap): iLiquidFillMap {
@@ -133,6 +164,7 @@ function getCoverage(arrival: number, progress: number): number {
 export const moduleMap = {
   createSources,
   createMap,
+  createOriginMap,
   upscaleMap,
   getCoverage,
 };

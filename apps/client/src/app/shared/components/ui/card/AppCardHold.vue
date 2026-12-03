@@ -60,7 +60,9 @@ function handleComplete() {
         width="100%"
         max-width="100%"
       >
-        <AppLiquidFill v-bind="optionsLiquidFill" :is-active="isProgressActive" />
+        <slot name="fill">
+          <AppLiquidFill v-bind="optionsLiquidFill" :is-active="isProgressActive" />
+        </slot>
 
         <div class="app-card-hold__content">
           <slot :is-holding="isHolding" :is-complete="isComplete" />

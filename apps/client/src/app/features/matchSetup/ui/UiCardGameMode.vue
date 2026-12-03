@@ -10,6 +10,7 @@ import type { PropsAppImage } from '@/app/shared/components/elements/media/AppIm
 import AppText from '@/app/shared/components/elements/typography/AppText.vue';
 import AppTitle from '@/app/shared/components/elements/typography/AppTitle.vue';
 import AppFillAware from '@/app/shared/components/effects/fill/AppFillAware.vue';
+import AppOriginLiquidFill from '@/app/shared/components/effects/fill/AppOriginLiquidFill.vue';
 import AppCardHold from '@/app/shared/components/ui/card/AppCardHold.vue';
 import { useAppThemeMode } from '@/app/shared/composables/system/useAppThemeMode';
 
@@ -38,6 +39,11 @@ const imageSource = computed(() => props.mode.img[resolvedThemeMode.value]);
 const modeDescription = computed(() => props.localeMode?.description ?? '');
 const isDisabled = computed(() => props.disabled || props.mode.locked);
 const isHovered = ref(false);
+const logo = ref<InstanceType<typeof AppImage> | null>(null);
+const logoElement = computed(() => {
+  const element = logo.value?.$el;
+  return element instanceof HTMLElement ? element : null;
+});
 const borderColor = computed(() =>
   (props.active && !props.mode.locked) || (!isDisabled.value && isHovered.value) ? 'primary' : 'border-contrast',
 );
@@ -91,6 +97,10 @@ function handleComplete() {
     @pointerleave="handlePointerLeave"
     @complete="handleComplete"
   >
+    <template v-if="!mode.locked" #fill>
+      <AppOriginLiquidFill :anchor="logoElement" />
+    </template>
+
     <AppFlex
       class="ui-card-game-mode__main"
       direction="column"
@@ -105,6 +115,7 @@ function handleComplete() {
 
       <AppImage
         v-if="!mode.locked"
+        ref="logo"
         class="ui-card-game-mode__image"
         :src="imageSource"
         :alt="mode.name"
