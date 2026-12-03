@@ -3,6 +3,11 @@ import type { Config } from '@docusaurus/types';
 import type { Options, ThemeConfig } from '@docusaurus/preset-classic';
 import { themes as prismThemes } from 'prism-react-renderer';
 import repositoryLinks from './src/remark/repositoryLinks';
+import applicationVersion from './src/remark/applicationVersion';
+import codeBlockTitles from './src/remark/codeBlockTitles';
+import overviewCards from './src/remark/overviewCards';
+import documentInformation from './src/remark/documentInformation';
+import { applicationVersions } from './src/navigation/applicationVersions';
 import { generateSidebarItems } from './src/navigation/generateSidebarItems';
 
 const repositoryRoot = resolve(__dirname, '../..');
@@ -30,18 +35,44 @@ const rootDocuments = [
 
 const config: Config = {
   title: 'Blind',
-  favicon: 'img/favicon.svg',
+  headTags: [
+    {
+      tagName: 'style',
+      attributes: {},
+      innerHTML: `:root { --blind-client-version: ${JSON.stringify(`v${applicationVersions.client}`).replace(/</g, '\\3c ')}; }`,
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'icon',
+        type: 'image/svg+xml',
+        href: `${branchBaseUrls[sourceRef]}img/favicon/blind-light.svg`,
+        media: '(prefers-color-scheme: light)',
+      },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'icon',
+        type: 'image/svg+xml',
+        href: `${branchBaseUrls[sourceRef]}img/favicon/blind-dark.svg`,
+        media: '(prefers-color-scheme: dark)',
+      },
+    },
+  ],
   url: siteUrl,
   baseUrl: branchBaseUrls[sourceRef],
   trailingSlash: true,
   organizationName: 'djakuzi',
   projectName: 'blind',
   onBrokenLinks: 'throw',
+  customFields: { applicationVersions, sourceRef },
   i18n: {
     defaultLocale: 'ru',
     locales: ['ru'],
   },
   markdown: {
+    mermaid: true,
     format: 'detect',
     hooks: {
       onBrokenMarkdownLinks: 'throw',
@@ -50,7 +81,7 @@ const config: Config = {
       const result = await params.defaultParseFrontMatter(params);
       const path = relative(repositoryRoot, resolve(params.filePath)).split(sep).join('/');
       const metadata: Record<string, Record<string, string>> = {
-        'README.md': { slug: '/', sidebar_label: 'О проекте' },
+        'README.md': { slug: '/about', sidebar_label: 'О проекте' },
         'CONTRIBUTING.md': { slug: '/contributing', sidebar_label: 'Работа над проектом' },
         'CHANGELOG.md': { slug: '/changelog', title: 'История изменений' },
         'AGENTS.md': { slug: '/agents/general', sidebar_label: 'Общие инструкции' },
@@ -82,11 +113,15 @@ const config: Config = {
           sidebarCollapsed: true,
           beforeDefaultRemarkPlugins: [
             [repositoryLinks, { repositoryRoot, repositoryUrl, sourceRef, rootDocuments }],
+            [applicationVersion, { repositoryRoot, versions: applicationVersions }],
+            codeBlockTitles,
+            [overviewCards, { repositoryRoot }],
+            [documentInformation, { repositoryRoot, repositoryUrl, sourceRef }],
           ],
           editUrl: `${repositoryUrl}/edit/${sourceRef}/`,
         },
         blog: false,
-        pages: false,
+        pages: {},
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -94,6 +129,7 @@ const config: Config = {
     ],
   ],
   themes: [
+    '@docusaurus/theme-mermaid',
     [
       '@easyops-cn/docusaurus-search-local',
       {
@@ -104,6 +140,8 @@ const config: Config = {
         docsRouteBasePath: '/',
         language: ['en', 'ru'],
         highlightSearchTermsOnTargetPage: true,
+        searchBarShortcut: false,
+        searchBarShortcutHint: false,
       },
     ],
   ],
@@ -122,23 +160,23 @@ const config: Config = {
         srcDark: 'img/blind-dark.svg',
       },
       items: [
-        { type: 'doc', docId: 'README', label: 'Документация', position: 'left' },
-        { type: 'doc', docId: 'CONTRIBUTING', label: 'Работа над проектом', position: 'left' },
-        { type: 'doc', docId: 'CHANGELOG', label: 'История изменений', position: 'left' },
+        { to: '/', label: 'Документация', position: 'left', exact: true },
         {
           type: 'dropdown',
           label: sourceRef,
+          className: 'blind-branch-switch',
           position: 'right',
           items: [
-            { label: 'main', href: `${siteUrl}${branchBaseUrls.main}`, target: '_self' },
+            { label: 'main', className: 'blind-branch-target', href: `${siteUrl}${branchBaseUrls.main}`, target: '_self' },
             {
               label: 'development',
+              className: 'blind-branch-target',
               href: `${siteUrl}${branchBaseUrls.development}`,
               target: '_self',
             },
           ],
         },
-        { href: repositoryUrl, label: 'GitHub', position: 'right' },
+        { href: repositoryUrl, label: 'GitHub', className: 'blind-github-link', position: 'right' },
       ],
     },
     prism: {

@@ -4,8 +4,11 @@
 
 ## Принцип работы
 
-```text
-Источник ввода → Событие → Действие → Получатель
+```mermaid
+flowchart LR
+    source["Источник ввода"] --> event["Событие"]
+    event --> action["Действие"]
+    action --> target["Получатель"]
 ```
 
 - **Context** — определяет привязки действий и правила управления фокусом.
@@ -36,8 +39,11 @@
 
 ## Жизненный цикл взаимодействия
 
-```text
-press → move (0..n) → release / cancel
+```mermaid
+flowchart LR
+    press["press"] --> move["move (0..n)"]
+    move --> release["release"]
+    move --> cancel["cancel"]
 ```
 
 | Фаза | Назначение |

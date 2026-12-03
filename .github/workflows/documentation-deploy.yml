@@ -9,6 +9,7 @@ on:
       - 'docs/**'
       - 'apps/documentation/**'
       - 'apps/client/AGENTS.md'
+      - 'apps/client/package.json'
       - 'AGENTS.md'
       - 'README.md'
       - 'CONTRIBUTING.md'
@@ -37,6 +38,7 @@ jobs:
           ref: main
           path: source-main
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Checkout development
         uses: actions/checkout@v7
@@ -44,6 +46,7 @@ jobs:
           ref: development
           path: source-development
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Check documentation sources
         id: sources
@@ -106,4 +109,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
