@@ -86,7 +86,7 @@ function handleComplete() {
       overflow: 'hidden',
     }"
     :options-hold="{ initialProgress: 0, input: { focus: active } }"
-    :options-liquid-fill="{ color: mode.locked ? 'text-disabled' : 'primary' }"
+    :options-liquid-fill="{ color: mode.locked ? 'text-disabled' : 'primary', dropCount: 1 }"
     @pointerenter="handlePointerEnter"
     @pointerleave="handlePointerLeave"
     @complete="handleComplete"
