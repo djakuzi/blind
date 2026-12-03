@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { useDoc } from '@docusaurus/plugin-content-docs/client';
@@ -23,6 +23,7 @@ export default function DocItemContent(props: Props) {
   const { metadata } = useDoc();
   const { siteConfig } = useDocusaurusContext();
   const [reading, setReading] = useState(false);
+  const platformTabs = useRef<HTMLElement>(null);
 
   useEffect(() => {
     try {
@@ -40,6 +41,17 @@ export default function DocItemContent(props: Props) {
   useEffect(() => {
     recordRecentDocument(siteConfig.baseUrl, metadata.permalink, metadata.title);
   }, [siteConfig.baseUrl, metadata.permalink, metadata.title]);
+
+  useEffect(() => {
+    const nav = platformTabs.current;
+    const active = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !active) return;
+
+    const container = nav.getBoundingClientRect();
+    const item = active.getBoundingClientRect();
+    if (item.left < container.left) nav.scrollLeft += item.left - container.left;
+    if (item.right > container.right) nav.scrollLeft += item.right - container.right;
+  }, [metadata.id, reading]);
 
   function toggleReading() {
     const next = !reading;
@@ -67,7 +79,7 @@ export default function DocItemContent(props: Props) {
         </button>
       </div>
       {isSetup && (
-        <nav className="blind-platform-tabs" aria-label="Разворачивание по платформам">
+        <nav ref={platformTabs} className="blind-platform-tabs" aria-label="Разворачивание по платформам">
           {platformPages.map(page => (
             <Link key={page.id} to={page.to}
               aria-current={metadata.id === setupId + page.id ? 'page' : undefined}>
