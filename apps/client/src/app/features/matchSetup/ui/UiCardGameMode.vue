@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue';
+import { computed, ref } from 'vue';
 import type { iGameMode } from '@/app/domain/game/models/GameMode.model';
 import type { Locale } from '@/app/shared/types/locale';
 import AppFlex from '@/app/shared/components/atoms/block/AppFlex.vue';
@@ -14,7 +14,6 @@ import AppOriginLiquidFill from '@/app/shared/components/effects/fill/AppOriginL
 import AppHoldMotion from '@/app/shared/components/effects/interaction/AppHoldMotion.vue';
 import AppCardHold from '@/app/shared/components/ui/card/AppCardHold.vue';
 import { useAppThemeMode } from '@/app/shared/composables/system/useAppThemeMode';
-import { LibScheduler } from '@/core/lib/scheduler';
 
 export interface PropsUiCardGameMode {
   mode: iGameMode;
@@ -41,9 +40,6 @@ const imageSource = computed(() => props.mode.img[resolvedThemeMode.value]);
 const modeDescription = computed(() => props.localeMode?.description ?? '');
 const isDisabled = computed(() => props.disabled || props.mode.locked);
 const isHovered = ref(false);
-const isPointerMoving = ref(false);
-const pointerIdleTimer = LibScheduler.createTimeout();
-const POINTER_IDLE_DELAY = 90;
 const logo = ref<InstanceType<typeof AppHoldMotion> | null>(null);
 const logoElement = computed(() => {
   const element = logo.value?.$el;
@@ -57,26 +53,9 @@ function handlePointerEnter(event: PointerEvent) {
   isHovered.value = event.pointerType === 'mouse' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 }
 
-function resetPointerMotion() {
-  pointerIdleTimer.cancel();
-  isPointerMoving.value = false;
-}
-
-function handlePointerMove(event: PointerEvent) {
-  if (isDisabled.value || event.pointerType !== 'mouse' || event.buttons !== 0) {
-    return;
-  }
-
-  isPointerMoving.value = true;
-  pointerIdleTimer.start(resetPointerMotion, POINTER_IDLE_DELAY);
-}
-
 function handlePointerLeave() {
   isHovered.value = false;
-  resetPointerMotion();
 }
-
-onBeforeUnmount(pointerIdleTimer.cancel);
 
 const imageProps = computed<NonNullable<PropsUiCardGameMode['optionsImage']>>(() => ({
   loading: props.optionsImage?.loading ?? 'lazy',
@@ -99,8 +78,8 @@ function handleComplete() {
     :class="{
       'ui-card-game-mode--active': active && !mode.locked,
       'ui-card-game-mode--locked': mode.locked,
-      'ui-card-game-mode--pointer-moving': isPointerMoving && !isDisabled,
     }"
+    data-cursor-motion="grab"
     :disabled="isDisabled"
     width="100%"
     max-width="100%"
@@ -117,8 +96,6 @@ function handleComplete() {
     :options-hold="{ initialProgress: 0, input: { focus: active } }"
     :options-liquid-fill="{ color: mode.locked ? 'text-disabled' : 'primary', dropCount: 1 }"
     @pointerenter="handlePointerEnter"
-    @pointermove="handlePointerMove"
-    @pointerdown="resetPointerMotion"
     @pointerleave="handlePointerLeave"
     @complete="handleComplete"
   >
@@ -179,11 +156,6 @@ function handleComplete() {
 
 .ui-card-game-mode :deep(.app-card-hold__content) {
   height: 100%;
-}
-
-.ui-card-game-mode--pointer-moving,
-.ui-card-game-mode--pointer-moving :deep(.app-card-hold) {
-  cursor: var(--app-cursor-grab);
 }
 
 .ui-card-game-mode__main {

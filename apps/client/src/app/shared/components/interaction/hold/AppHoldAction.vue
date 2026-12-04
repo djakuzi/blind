@@ -8,6 +8,7 @@ import { LibStyle } from '@/core/lib/style';
 import { Input } from '@/core/input';
 import { useInputOptions } from '@/app/shared/composables/input/useInputOptions';
 import { useInputTarget } from '@/app/shared/composables/input/useInputTarget';
+import { useAppCursor } from '@/app/shared/composables/interaction/useAppCursor';
 import type { iInputTargetEvent } from '@/core/input';
 
 import { useAudio } from '@/app/shared/composables/audio/useAudio';
@@ -59,6 +60,7 @@ const emit = defineEmits<{
 }>();
 
 const { play, loop, setLoopVolume, stop } = useAudio();
+const cursor = useAppCursor();
 
 const PROGRESS_SOUND_START_DELAY = 0;
 const PROGRESS_SOUND_START_VOLUME = 0.1;
@@ -383,6 +385,7 @@ function releasePointerCapture() {
 
   activePointerId = undefined;
   activePointerTarget = undefined;
+  cursor.release();
 
   if (
     pointerId === undefined ||
@@ -446,6 +449,9 @@ function handleInput(event: iInputTargetEvent) {
         target.setPointerCapture(input.pointerId);
         activePointerId = input.pointerId;
         activePointerTarget = target;
+        if (input.source === 'mouse' || input.source === 'pen') {
+          cursor.claim({ gesture: 'hold', pointerId: input.pointerId, target });
+        }
       }
     }
     scheduleHold();
@@ -488,7 +494,7 @@ onBeforeUnmount(() => {
     }"
     :tabindex="inputFocus && !disabled ? 0 : -1"
     class="app-hold-action"
-    :class="{ 'app-hold-action--disabled': disabled }"
+    :data-cursor="disabled ? 'disabled' : 'pointer'"
     :style="holdActionStyle"
     @lostpointercapture="handleLostPointerCapture"
     @keydown.space.prevent
@@ -504,12 +510,7 @@ onBeforeUnmount(() => {
   width: var(--cp-hold-action-width);
   max-width: var(--cp-hold-action-max-width);
   min-width: 0;
-  cursor: var(--app-cursor-pointer);
   touch-action: none;
   -webkit-touch-callout: none;
-}
-
-.app-hold-action--disabled {
-  cursor: var(--app-cursor-disabled);
 }
 </style>

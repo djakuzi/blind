@@ -1,0 +1,27 @@
+body {
+  cursor: var(--app-current-cursor, var(--app-cursor-default));
+}
+
+body[data-app-cursor='pointer'] {
+  --app-current-cursor: var(--app-cursor-pointer);
+}
+
+body[data-app-cursor='text'] {
+  --app-current-cursor: var(--app-cursor-text);
+}
+
+body[data-app-cursor='disabled'] {
+  --app-current-cursor: var(--app-cursor-disabled);
+}
+
+body[data-app-cursor='grab'] {
+  --app-current-cursor: var(--app-cursor-grab);
+}
+
+body[data-app-cursor='grabbing'] {
+  --app-current-cursor: var(--app-cursor-grabbing);
+}
+
+:where(body[data-app-cursor] *) {
+  cursor: inherit;
+}

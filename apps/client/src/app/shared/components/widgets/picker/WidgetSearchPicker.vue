@@ -217,6 +217,7 @@ watch(
           type="button"
           :disabled="item.disabled"
           :aria-pressed="item.value === selectedValue"
+          :data-cursor="item.value === selectedValue ? 'default' : undefined"
           @keydown.space.prevent
         >
           <AppInfoRow v-bind="rowProps" :text="item.label" :image="resolveItemImage(item)" />

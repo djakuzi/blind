@@ -224,7 +224,6 @@ const buttonClass = computed(() => [
   line-height: var(--app-line-height-control);
   text-align: center;
   overflow: hidden;
-  cursor: var(--app-cursor-pointer);
   user-select: none;
   appearance: none;
   -webkit-tap-highlight-color: transparent;
@@ -267,7 +266,6 @@ const buttonClass = computed(() => [
   border-color: var(--app-color-border-default);
   background: var(--app-color-surface-secondary);
   color: var(--app-color-text-disabled);
-  cursor: var(--app-cursor-disabled);
 }
 
 .app-button__text {

@@ -14,6 +14,7 @@
 @import './tokens/motion.css';
 
 @import './core/base.css';
+@import './core/cursor.css';
 @import './core/root.css';
 
 @import './utilities/selectable.css';

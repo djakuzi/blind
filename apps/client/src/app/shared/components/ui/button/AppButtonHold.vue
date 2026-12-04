@@ -89,7 +89,6 @@ function handleComplete() {
   text-align: center;
   text-transform: uppercase;
   overflow: hidden;
-  cursor: var(--app-cursor-pointer);
   user-select: none;
   touch-action: none;
   appearance: none;
@@ -109,7 +108,6 @@ function handleComplete() {
 
 .app-button-hold:disabled {
   color: var(--app-color-text-disabled);
-  cursor: var(--app-cursor-disabled);
 }
 
 .app-button-hold__content {

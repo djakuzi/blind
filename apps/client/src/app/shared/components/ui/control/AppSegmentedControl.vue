@@ -112,6 +112,7 @@ const { setTarget } = useInputTargets<string>(inputAction, (value, event) => {
       type="button"
       role="radio"
       :aria-checked="option.value === modelValue"
+      :data-cursor="option.value === modelValue ? 'default' : undefined"
       :disabled="disabled || option.disabled"
       @focus="handleFocus(option)"
       @blur="handleBlur(option)"

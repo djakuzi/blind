@@ -1,5 +1,4 @@
 .app-interactive {
-  cursor: var(--app-cursor-pointer);
   transition:
     background-color var(--app-motion-duration-base) var(--app-motion-ease-default),
     border-color var(--app-motion-duration-base) var(--app-motion-ease-default),
@@ -16,13 +15,11 @@
 .app-interactive:disabled,
 .app-interactive--disabled {
   color: var(--app-color-text-disabled);
-  cursor: var(--app-cursor-disabled);
 }
 
 .app-interactive--selected:not(:disabled):not(.app-interactive--disabled) {
   background: var(--app-color-primary);
   color: var(--app-color-on-primary);
-  cursor: var(--app-cursor-default);
 }
 
 .app-interactive:not(.app-interactive--selected):not(:disabled):not(.app-interactive--disabled):focus {

@@ -52,7 +52,6 @@ function handleComplete() {
         v-bind="cardProps"
         class="app-card-hold"
         :class="{
-          'app-card-hold--disabled': disabled,
           'app-card-hold--holding': isHolding,
           'app-card-hold--complete': isComplete,
         }"
@@ -77,7 +76,6 @@ function handleComplete() {
 <style scoped>
 .app-card-hold {
   position: relative;
-  cursor: var(--app-cursor-pointer);
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -88,9 +86,5 @@ function handleComplete() {
   z-index: 1;
   width: 100%;
   min-width: 0;
-}
-
-.app-card-hold--disabled {
-  cursor: var(--app-cursor-disabled);
 }
 </style>
