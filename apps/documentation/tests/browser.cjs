@@ -40,7 +40,7 @@ async function check(name, run) {
     for (const [group, routes] of [
       ['applications', ['client/', 'documentation/']],
       ['modules', ['engine/', 'game/']],
-      ['development', ['code/', 'generators/', 'workflow/', 'agents/', 'contributing/']],
+      ['development', ['code/', 'workflow/', 'agents/', 'contributing/']],
       ['other', ['about/', 'changelog/']],
     ]) {
       const links = await page.locator(`section[aria-labelledby="${group}-sections"] a`).evaluateAll(items => items.map(item => item.href));

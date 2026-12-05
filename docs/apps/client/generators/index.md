@@ -4,7 +4,7 @@
 
 ## Правила
 
-- [Правила Generate](../../../project/generators/rules/generateRule.md) — общие требования к генераторам.
+- [Правила Generate](./rules/generateRule.md) — общие требования к генераторам.
 
 ## Разделы
 

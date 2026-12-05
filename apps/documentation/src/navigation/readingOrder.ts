@@ -39,6 +39,7 @@ export const readingOrder = [
   'docs/apps/client/plugins/rules/capacitorPluginRule',
   'docs/apps/client/plugins/rules/electronPluginRule',
   // Client generators.
+  'docs/apps/client/generators/rules/generateRule',
   'docs/apps/client/generators/sections/generate-style-contracts',
   'docs/apps/client/generators/sections/generate-icons',
   'docs/apps/client/generators/sections/generate-audio',
@@ -54,7 +55,6 @@ export const readingOrder = [
   'docs/project/code/rules/codeStyle',
   'docs/project/code/rules/codeFormatting',
   'docs/project/code/rules/codeVerification',
-  'docs/project/generators/rules/generateRule',
   // Repository-wide workflow and agent rules.
   'docs/project/workflow/rules/gitRule',
   'docs/project/workflow/rules/requestRule',

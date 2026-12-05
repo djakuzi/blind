@@ -39,7 +39,6 @@ flowchart LR
 | [`game`](./game) | Игровая симуляция и правила боя |
 | [`docs`](./docs) | Исходная документация |
 | [`.ai-core`](./.ai-core) | Skills и плагины AI-агентов |
-| [`scripts`](./scripts) | Общие проверки репозитория |
 
 ## Быстрый старт
 
@@ -73,7 +72,7 @@ npm run cli
 
 ### Приложения и игровые модули
 
-- [Client](./docs/apps/client/architecture/index.md) — архитектура, интерфейс, управление и платформы. [Настройки](./docs/apps/client/settingsProject/index.md) · [Интерфейс](./docs/apps/client/interface/index.md) · [Аудио](./docs/apps/client/audio/index.md) · [Плагины](./docs/apps/client/plugins/index.md).
+- [Client](./docs/apps/client/architecture/index.md) — архитектура, интерфейс, управление и платформы. [Настройки](./docs/apps/client/settingsProject/index.md) · [Интерфейс](./docs/apps/client/interface/index.md) · [Аудио](./docs/apps/client/audio/index.md) · [Плагины](./docs/apps/client/plugins/index.md) · [Генераторы](./docs/apps/client/generators/index.md).
 - [Documentation](./docs/apps/documentation/index.md) — устройство, навигация и публикация сайта.
 - [Engine](./docs/engine/index.md) — техническая архитектура игрового движка.
 - [Game](./docs/game/index.md) — механики, правила и архитектура симуляции.
@@ -84,7 +83,6 @@ npm run cli
 - [Код](./docs/project/code/index.md) — TypeScript, форматирование и проверки.
 - [Процесс работы](./docs/project/workflow/index.md) — Git, Issue, Pull Request и CI.
 - [AI-агенты](./docs/project/agents/index.md) — AGENTS и Skills.
-- [Генераторы](./docs/project/generators/index.md) — общие правила. [Генераторы клиента](./docs/apps/client/generators/index.md).
 
 ### Локальный сайт
 

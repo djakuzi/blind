@@ -14,7 +14,6 @@
 | `docs` | документация: `project/` — общие правила, `apps/` — приложения, `engine/` и `game/` — модули |
 | `.ai-core` | skills проекта, по плагину на приложение или модуль |
 | `.github` | CI, шаблоны PR и issue |
-| `scripts` | общерепозиторные проверки |
 | корневые `package.json` и конфигурации инструментов | общие инструменты разработки и проверки, без npm Workspaces |
 
 1. Каждое приложение собирается и запускается из своей папки. Клиентские команды выполняются в `apps/client`. Общие инструменты разработки и проверки Game/Engine установлены в корне; команды проверок определены в `docs/project/code/rules/codeVerification.md`. Приложение документации независимо от корневых инструментов.
@@ -40,7 +39,6 @@
 | Задача | Документ |
 |---|---|
 | общие соглашения TypeScript и форматирование | `docs/project/code/index.md` |
-| общие правила генераторов | `docs/project/generators/index.md` |
 | требования и организация проверок кода | `docs/project/code/rules/codeVerification.md` |
 | git, реквесты, issue, GitHub Actions, оформление документации | `docs/project/workflow/rules` |
 | сайт документации, навигация, поиск и публикация | `docs/apps/documentation/index.md` |
