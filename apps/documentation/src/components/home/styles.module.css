@@ -1,0 +1,192 @@
+.card,
+.otherLink {
+  border: 1px solid var(--blind-border);
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.card:hover,
+.otherLink:hover {
+  border-color: var(--ifm-color-primary);
+  background: var(--blind-surface);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.card {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 1.5rem;
+  border-radius: 10px;
+}
+
+.featured {
+  min-height: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1.75rem;
+  border-inline-start: 2px solid var(--blind-accent);
+  background: var(--blind-surface);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.cardIcon {
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  color: var(--ifm-font-color-base);
+}
+
+.featured .cardIcon {
+  color: var(--ifm-color-primary);
+}
+
+.version {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--blind-border);
+  border-radius: 4px;
+  color: var(--blind-muted);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+}
+
+.featured h3 {
+  font-size: 1.65rem;
+}
+
+.card p {
+  max-width: 38rem;
+  margin-bottom: 1.4rem;
+  color: var(--blind-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.cardBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--blind-border);
+  color: var(--blind-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.arrow {
+  flex: 0 0 1rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--blind-muted);
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.card:hover .arrow,
+.otherLink:hover .arrow {
+  transform: translate(2px, -2px);
+  color: var(--ifm-color-primary);
+}
+
+.otherList {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.otherLink {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+}
+
+.otherIcon {
+  flex: 0 0 1.4rem;
+  height: 1.4rem;
+  color: var(--blind-muted);
+}
+
+.otherText {
+  min-width: 0;
+  flex: 1;
+}
+
+.otherText h3 {
+  margin-bottom: 0.15rem;
+  font-size: 0.9375rem;
+}
+
+.otherText p {
+  margin: 0;
+  color: var(--blind-muted);
+  font-size: 0.8125rem;
+}
+@media (max-width: 600px) {
+  .card, .featured { min-height: 0; padding: 1rem; }
+  .cardTop { margin-bottom: 0.6rem; }
+  .card p { margin-bottom: 0.8rem; }
+  .otherLink { padding: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .otherLink, .arrow { transition: none; }
+  .card:hover .arrow, .otherLink:hover .arrow { transform: none; }
+}
+
+.iconFrame {
+  display: grid;
+  width: 2.85rem;
+  height: 2.85rem;
+  place-items: center;
+  border: 1px solid var(--blind-border);
+  border-radius: 7px;
+  background: var(--blind-code);
+}
+.iconFrame .cardIcon { width: 1.55rem; height: 1.55rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.1rem; }
+.tags span {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--blind-border);
+  border-radius: 4px;
+  background: var(--ifm-background-surface-color);
+  color: var(--blind-muted);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.72rem;
+}
+.featured::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 42%;
+  opacity: 0.6;
+  background: repeating-linear-gradient(135deg, transparent 0 22px, var(--blind-border) 22px 23px, transparent 23px 46px);
+  mask-image: linear-gradient(to left, black, transparent);
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  .featured::before { opacity: 0.3; }
+  .tags { margin-bottom: 0.85rem; }
+}

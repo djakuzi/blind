@@ -1,0 +1,20 @@
+@import './tokens.css';
+@import './navbar.css';
+@import './sidebar.css';
+@import './markdown.css';
+@import './navigation.css';
+@import './mermaid.css';
+@import './reading.css';
+
+:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu__link,
+  .navbar__search-input,
+  .pagination-nav__link {
+    transition: none;
+  }
+}
