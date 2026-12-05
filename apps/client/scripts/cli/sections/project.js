@@ -104,6 +104,7 @@ async function doctor(context, args) {
   healthy = report('npm', Boolean(runVersion(process.platform === 'win32' ? 'npm.cmd' : 'npm'))) && healthy;
   healthy = report('Git', Boolean(runVersion('git'))) && healthy;
   healthy = report('node_modules', await exists(join(context.root, 'node_modules'))) && healthy;
+  healthy = report('shared tooling', await exists(join(context.root, '..', '..', 'node_modules', 'prettier'))) && healthy;
   healthy = (await checkEnvironment(context.root)) && healthy;
   if (target === 'android' || target === 'ios') {
     healthy = report(`${target} project`, await exists(join(context.root, target))) && healthy;

@@ -1,6 +1,6 @@
 # Разворачивание проекта
 
-Что нужно для разработки и запуска клиента на Web, Android, iOS и Desktop. Все команды выполняются из `apps/client`.
+Что нужно для разработки и запуска клиента на Web, Android, iOS и Desktop. Команды клиента выполняются из `apps/client`; общие инструменты устанавливаются из корня репозитория.
 
 ## Требования
 
@@ -8,6 +8,7 @@
 
 1. Node.js <span hidden data-doc-marker="node-version:start"></span>`>=22.12.0`<span hidden data-doc-marker="node-version:end"></span> и npm из его поставки.
 2. Git.
+3. Для общих инструментов проверки и CLI — Node.js 22 LTS не ниже 22.13.0 (ограничение ESLint).
 
 ### Android
 
@@ -44,6 +45,8 @@
 - <span hidden data-doc-marker="setup-vue-router:start"></span>`vue-router 5.3.0`<span hidden data-doc-marker="setup-vue-router:end"></span>
 
 ## Подготовка
+
+Для полной разработки установить зависимости отдельно: `npm ci` в корне и `npm ci` в `apps/client`. Для непосредственной сборки приложения достаточно клиентских зависимостей.
 
 1. Заполнить `.env.dev` и `.env.prod` по `.env.template` в `apps/client` — [переменные окружения](../settingsProject/sections/env.md).
 2. Для мобильных платформ — [нативные настройки](../settingsProject/sections/property.md).

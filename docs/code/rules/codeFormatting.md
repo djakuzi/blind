@@ -4,7 +4,7 @@
 
 ## Что задаёт Prettier
 
-Источник истины — [prettier.config.js](../../../apps/client/prettier.config.js). Основное:
+Источник истины — [prettier.config.mjs](../../../prettier.config.mjs). Основное:
 
 1. Отступ — 2 пробела, без табов.
 2. Точка с запятой и одинарные кавычки.

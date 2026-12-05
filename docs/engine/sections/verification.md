@@ -1,19 +1,12 @@
 # Проверки Engine
 
-Общие требования — [проверка кода](../../code/rules/codeVerification.md). Пока используются инструменты клиента, без собственных зависимостей проверки.
-
-Из `apps/client`:
+Общие требования — [проверка кода](../../code/rules/codeVerification.md). Из корня репозитория:
 
 ```sh
 npm ci
-npx --no-install tsc -p ../../engine/tsconfig.json
-npx --no-install prettier --config prettier.config.js --check '../../engine/**/*.{ts,json}'
+npm run verify:engine
 ```
 
-ESLint из корня репозитория после установки зависимостей клиента:
+Отдельные проверки: `npm run typecheck:engine`, `npm run lint:engine`, `npm run format:check:engine`. Исправление форматирования — `npm run format:engine`.
 
-```sh
-apps/client/node_modules/.bin/eslint --config apps/client/eslint.config.js engine/src
-```
-
-Эти проверки выполняются в `Client / Verify` для обоих модулей. Самостоятельный тестовый runner пока не настроен. При появлении собственных зависимостей или инструментов процедура уточняется.
+`Engine / Verify` запускает те же проверки. Клиентские зависимости не требуются. Отдельный тестовый runner пока не настроен; при появлении собственных зависимостей и тестов процедура дополняется.

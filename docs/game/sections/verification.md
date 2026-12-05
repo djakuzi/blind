@@ -1,19 +1,12 @@
 # Проверки Game
 
-Общие требования — [проверка кода](../../code/rules/codeVerification.md). Пока используются инструменты клиента, без собственных зависимостей проверки.
-
-Из `apps/client`:
+Общие требования — [проверка кода](../../code/rules/codeVerification.md). Из корня репозитория:
 
 ```sh
 npm ci
-npx --no-install tsc -p ../../game/tsconfig.json
-npx --no-install prettier --config prettier.config.js --check '../../game/**/*.{ts,json}'
+npm run verify:game
 ```
 
-ESLint из корня репозитория после установки зависимостей клиента:
+Отдельные проверки: `npm run typecheck:game`, `npm run lint:game`, `npm run format:check:game`. Исправление форматирования — `npm run format:game`.
 
-```sh
-apps/client/node_modules/.bin/eslint --config apps/client/eslint.config.js game/src
-```
-
-Эти проверки выполняются в `Client / Verify` для обоих модулей. Самостоятельный тестовый runner пока не настроен. При появлении собственных зависимостей или инструментов процедура уточняется.
+`Game / Verify` запускает те же проверки. Клиентские зависимости не требуются. Отдельный тестовый runner пока не настроен; при появлении собственных зависимостей и тестов процедура дополняется.

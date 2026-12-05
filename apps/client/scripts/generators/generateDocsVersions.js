@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const PACKAGE_JSON_PATH = path.resolve('package.json');
+const TOOLING_PACKAGE_JSON_PATH = path.resolve('../../package.json');
 
 const MARKERS = [
   {
@@ -32,7 +33,7 @@ const MARKERS = [
   {
     filePath: path.resolve('../../docs/client/architecture/sections/stack.md'),
     marker: 'stack-eslint',
-    value: (packageJson) => `ESLint ${toMajorVersion(packageJson.devDependencies.eslint)}`,
+    value: (_packageJson, toolingPackageJson) => `ESLint ${toMajorVersion(toolingPackageJson.devDependencies.eslint)}`,
   },
   {
     filePath: path.resolve('../../docs/client/architecture/sections/stack.md'),
@@ -110,6 +111,7 @@ async function readPackageJson() {
 
 async function syncDocsVersions() {
   const packageJson = await readPackageJson();
+  const toolingPackageJson = JSON.parse(await readFile(TOOLING_PACKAGE_JSON_PATH, 'utf8'));
   const filePaths = [...new Set(MARKERS.map(({ filePath }) => filePath))];
   let updatedFilesCount = 0;
   let updatedMarkersCount = 0;
@@ -128,7 +130,7 @@ async function syncDocsVersions() {
         throw new Error(`В документе ${filePath} не найдена пара маркеров ${markerConfig.marker}`);
       }
 
-      const value = markerConfig.value(packageJson);
+      const value = markerConfig.value(packageJson, toolingPackageJson);
 
       nextSource = nextSource.replace(
         markerRegExp,
