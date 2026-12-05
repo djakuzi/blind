@@ -28,12 +28,16 @@ npm run dev
 - [Процесс работы](./docs/workflow/index.md)
 - [Агенты](./docs/agents/index.md)
 
+Игровые модули:
+
+- [Игра](./docs/game/index.md) — концепция, правила и архитектура симуляции.
+- [Движок](./docs/engine/index.md) — техническая архитектура Engine.
+
 Клиент:
 
 - [Разворачивание проекта](./docs/client/projectSetup/index.md)
 - [Настройка проекта](./docs/client/settingsProject/index.md)
 - [Архитектура](./docs/client/architecture/index.md)
-- [Игра](./docs/client/game/index.md) — концепция игры и текущее состояние.
 - [Код клиента](./docs/client/code/index.md)
 - [Интерфейс](./docs/client/interface/index.md)
 - [Аудио](./docs/client/audio/index.md)

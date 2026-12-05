@@ -1,0 +1,17 @@
+# AGENTS — game
+
+Общие правила — [корневой AGENTS.md](../AGENTS.md).
+
+## Источники
+
+- [Архитектура игры](../docs/game/sections/game-flow.md) — симуляция, состояние, команды и публичный API.
+- [Игровой процесс](../docs/game/sections/gameplay.md) — согласованные механики.
+- [Архитектура движка](../docs/engine/sections/engine-flow.md) — технические механизмы Engine.
+- Skills: [Game Architecture](../.ai-core/client/skills/game-architecture/SKILL.md), [Game Design](../.ai-core/client/skills/game-design/SKILL.md).
+
+## Правила
+
+1. Game содержит правила Blind и может зависеть от Engine, но не от Match, приложений, сети, UI и физического ввода.
+2. Публичные контракты — через `src/index.ts`. Не дублировать типы и правила в потребителях.
+3. Не менять согласованные механики без разрешения пользователя; разделять полное и доступное участнику состояние.
+4. Проверка типов из `apps/client`: `npx --no-install tsc -p ../../game/tsconfig.json`. Форматирование — проверкой клиента в CI. Собственную сборку и зависимости добавлять по мере необходимости.

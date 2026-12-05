@@ -13,8 +13,6 @@
 |---|---|
 | `src/app` | интерфейс и прикладные сценарии |
 | `src/core` | инфраструктура, Input, платформенные инструменты |
-| `src/game` | игровая симуляция; реализация в начале разработки |
-| `src/engine` | технические механизмы игры; реализация в начале разработки |
 | Match (планируется) | организация и синхронизация сетевого матча |
 
 `src/assets`, `src/config`, `src/App.vue` и `src/main.ts` — ресурсы, конфигурация и точки входа, а не отдельные архитектурные слои. Плагины, скрипты и генераторы описаны в соответствующих разделах документации.
@@ -27,9 +25,9 @@
 | запуск приложения, setup, готовность, loader | `docs/client/architecture/sections/app-lifecycle.md` |
 | `src/core`, platform runtime/tool, `media`, SDK-обёртки | `docs/client/architecture/sections/core-flow.md` |
 | Input, действия, контексты, слои, фокус | `docs/client/architecture/sections/input-flow.md` |
-| концепция Blind и текущее состояние игры | `docs/client/game/index.md` |
-| правила боя, персонажи, режимы | `docs/client/game/sections/gameplay.md` |
-| Game, Engine, симуляция, состояние, физика, рендер | `docs/client/architecture/sections/game-flow.md` |
+| концепция Blind и текущее состояние игры | `docs/game/index.md` |
+| правила боя, персонажи, режимы | `docs/game/sections/gameplay.md` |
+| Game, Engine, симуляция, состояние, физика, рендер | `docs/game/sections/game-flow.md`, `docs/engine/sections/engine-flow.md` |
 | Match, клиент и сервер, сетевой протокол, синхронизация | `docs/client/architecture/sections/match-flow.md` |
 | именование, общий code style | `docs/client/code/rules/codeStyle.md` |
 | props Vue-компонентов | `docs/client/code/rules/componentProps.md` |
@@ -48,7 +46,7 @@
 ## Правила клиента
 
 1. `src/core/platform/runtime` не зависит от `src/core/platform/tool`. Реализация инструмента — в его Tool, runtime — только инфраструктура среды.
-2. Game и Engine не зависят от сети, UI, физического ввода и платформенных SDK. Match использует Game, не дублируя правила боя. Границы и открытые вопросы определены в документах архитектуры.
+2. Game и Engine находятся в корне репозитория. Клиент использует публичные API локальных пакетов, не импортирует их внутренние файлы. Match использует Game, не дублируя правила боя. Границы определены в документах архитектуры.
 
 ## Skills
 

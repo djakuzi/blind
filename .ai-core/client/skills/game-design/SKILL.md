@@ -13,11 +13,11 @@ description: >
 
 ## Источники
 
-- `docs/client/game/index.md` — концепция, принятые решения и состояние проекта.
-- `docs/client/game/sections/gameplay.md` — правила боя и открытые вопросы.
-- `docs/client/architecture/sections/game-flow.md` — технические ограничения, если механика влияет на симуляцию.
+- `docs/game/index.md` — концепция, принятые решения и состояние проекта.
+- `docs/game/sections/gameplay.md` — правила боя и открытые вопросы.
+- `docs/game/sections/game-flow.md` — технические ограничения, если механика влияет на симуляцию.
 - `docs/client/architecture/sections/match-flow.md` — если решение влияет на проведение сетевого матча.
-- `AGENTS.md`, `apps/client/AGENTS.md` — порядок работы.
+- `AGENTS.md`, `game/AGENTS.md`, `apps/client/AGENTS.md` — порядок работы.
 
 ## Проектирование
 
