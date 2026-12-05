@@ -110,7 +110,8 @@ async function doctor(context, args) {
   const tooling = await getPackage(join(context.root, '..', '..'));
   let healthy = report('Node.js (client)', supportsNode(pkg.engines.node), `${process.version} (requires ${pkg.engines.node})`);
   healthy =
-    report('Node.js (shared tooling)', supportsNode(tooling.engines.node), `${process.version} (requires ${tooling.engines.node})`) && healthy;
+    report('Node.js (shared tooling)', supportsNode(tooling.engines.node), `${process.version} (requires ${tooling.engines.node})`) &&
+    healthy;
   healthy = report('npm', Boolean(runVersion(process.platform === 'win32' ? 'npm.cmd' : 'npm'))) && healthy;
   healthy = report('Git', Boolean(runVersion('git'))) && healthy;
   healthy = report('node_modules', await exists(join(context.root, 'node_modules'))) && healthy;
