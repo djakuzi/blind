@@ -25,7 +25,7 @@ Default, Hover (если применимо), Focus, Pressed, Active, Selected, 
 
 - Обратная связь — это визуал, звук и haptic вместе как одно событие.
 - Звуки назначаются по смыслу взаимодействия, а не всем кнопкам подряд.
-- Правила звукового языка — `docs/client/audio/sections/ui-audio.md`. Воспроизведение из Vue — по правилам `docs/client/interface/index.md`.
+- Правила звукового языка — `docs/apps/client/audio/sections/ui-audio.md`. Воспроизведение из Vue — по правилам `docs/apps/client/interface/index.md`.
 
 ## Оценка удобства
 

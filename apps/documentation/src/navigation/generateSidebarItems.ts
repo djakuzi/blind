@@ -6,49 +6,49 @@ type SidebarItemsGenerator = NonNullable<Options['sidebarItemsGenerator']>;
 // Unlisted documents still appear automatically after the listed items.
 const readingOrder = [
   // Client: onboarding, architecture, implementation, tooling.
-  'docs/client/projectSetup/index',
-  'docs/client/settingsProject/index',
-  'docs/client/architecture/index',
-  'docs/client/code/index',
-  'docs/client/interface/index',
-  'docs/client/audio/index',
-  'docs/client/plugins/index',
-  'docs/client/cli/index',
-  'docs/client/generators/index',
+  'docs/apps/client/projectSetup/index',
+  'docs/apps/client/settingsProject/index',
+  'docs/apps/client/architecture/index',
+  'docs/apps/client/code/index',
+  'docs/apps/client/interface/index',
+  'docs/apps/client/audio/index',
+  'docs/apps/client/plugins/index',
+  'docs/apps/client/cli/index',
+  'docs/apps/client/generators/index',
   // Startup and configuration.
-  'docs/client/projectSetup/sections/cli',
-  'docs/client/projectSetup/sections/web',
-  'docs/client/projectSetup/sections/android',
-  'docs/client/projectSetup/sections/ios',
-  'docs/client/projectSetup/sections/desktop',
-  'docs/client/settingsProject/sections/env',
-  'docs/client/settingsProject/sections/property',
+  'docs/apps/client/projectSetup/sections/cli',
+  'docs/apps/client/projectSetup/sections/web',
+  'docs/apps/client/projectSetup/sections/android',
+  'docs/apps/client/projectSetup/sections/ios',
+  'docs/apps/client/projectSetup/sections/desktop',
+  'docs/apps/client/settingsProject/sections/env',
+  'docs/apps/client/settingsProject/sections/property',
   // Architecture: foundations before individual flows.
-  'docs/client/architecture/sections/stack',
-  'docs/client/architecture/sections/app-flow',
-  'docs/client/architecture/sections/app-lifecycle',
-  'docs/client/architecture/sections/core-flow',
-  'docs/client/architecture/sections/input-flow',
-  'docs/client/architecture/sections/match-flow',
+  'docs/apps/client/architecture/sections/stack',
+  'docs/apps/client/architecture/sections/app-flow',
+  'docs/apps/client/architecture/sections/app-lifecycle',
+  'docs/apps/client/architecture/sections/core-flow',
+  'docs/apps/client/architecture/sections/input-flow',
+  'docs/apps/client/architecture/sections/match-flow',
   // Code, interface, audio and platform rules.
-  'docs/client/code/rules/codeStyle',
-  'docs/client/code/rules/componentProps',
-  'docs/client/code/rules/cssStyle',
-  'docs/client/code/rules/codeFormatting',
-  'docs/client/code/rules/codeVerification',
-  'docs/client/interface/sections/ui-scale',
-  'docs/client/interface/sections/localization',
-  'docs/client/audio/sections/ui-audio',
-  'docs/client/audio/sections/assets',
-  'docs/client/plugins/rules/capacitorPluginRule',
-  'docs/client/plugins/rules/electronPluginRule',
+  'docs/apps/client/code/rules/codeStyle',
+  'docs/apps/client/code/rules/componentProps',
+  'docs/apps/client/code/rules/cssStyle',
+  'docs/apps/client/code/rules/codeFormatting',
+  'docs/apps/client/code/rules/codeVerification',
+  'docs/apps/client/interface/sections/ui-scale',
+  'docs/apps/client/interface/sections/localization',
+  'docs/apps/client/audio/sections/ui-audio',
+  'docs/apps/client/audio/sections/assets',
+  'docs/apps/client/plugins/rules/capacitorPluginRule',
+  'docs/apps/client/plugins/rules/electronPluginRule',
   // Generators: shared rules before individual tools.
-  'docs/client/generators/rules/generateRule',
-  'docs/client/generators/sections/generate-style-contracts',
-  'docs/client/generators/sections/generate-icons',
-  'docs/client/generators/sections/generate-audio',
-  'docs/client/generators/sections/generate-node-docs',
-  'docs/client/generators/sections/generate-fonts-woff2',
+  'docs/apps/client/generators/rules/generateRule',
+  'docs/apps/client/generators/sections/generate-style-contracts',
+  'docs/apps/client/generators/sections/generate-icons',
+  'docs/apps/client/generators/sections/generate-audio',
+  'docs/apps/client/generators/sections/generate-node-docs',
+  'docs/apps/client/generators/sections/generate-fonts-woff2',
   // Game and engine.
   'docs/game/sections/gameplay',
   'docs/game/sections/game-flow',
@@ -56,17 +56,17 @@ const readingOrder = [
   'docs/engine/sections/engine-flow',
   'docs/engine/sections/verification',
   // Shared TypeScript rules.
-  'docs/code/rules/codeStyle',
-  'docs/code/rules/codeFormatting',
-  'docs/code/rules/codeVerification',
+  'docs/project/code/rules/codeStyle',
+  'docs/project/code/rules/codeFormatting',
+  'docs/project/code/rules/codeVerification',
   // Repository-wide workflow and agent rules.
-  'docs/workflow/rules/gitRule',
-  'docs/workflow/rules/requestRule',
-  'docs/workflow/rules/issueRule',
-  'docs/workflow/rules/docsRule',
-  'docs/workflow/rules/workflowRule',
-  'docs/agents/rules/agentRule',
-  'docs/agents/rules/skillRule',
+  'docs/project/workflow/rules/gitRule',
+  'docs/project/workflow/rules/requestRule',
+  'docs/project/workflow/rules/issueRule',
+  'docs/project/workflow/rules/docsRule',
+  'docs/project/workflow/rules/workflowRule',
+  'docs/project/agents/rules/agentRule',
+  'docs/project/agents/rules/skillRule',
 ];
 
 const positions = new Map(readingOrder.map((id, index) => [id, index]));
@@ -106,17 +106,17 @@ export const generateSidebarItems: SidebarItemsGenerator = async ({
 
   // These overview pages already act as links on the parent categories in sidebars.ts.
   const overviews: Record<string, string> = {
-    'docs/workflow': 'docs/workflow/index',
-    'docs/agents': 'docs/agents/index',
+    'docs/project/workflow': 'docs/project/workflow/index',
+    'docs/project/agents': 'docs/project/agents/index',
     'docs/game': 'docs/game/index',
     'docs/engine': 'docs/engine/index',
-    'docs/code': 'docs/code/index',
+    'docs/project/code': 'docs/project/code/index',
   };
   const overview = overviews[args.item.dirName];
 
   return result
     .filter((item) => item.type !== 'doc' || item.id !== overview)
-    .map((item) => item.type === 'doc' && item.id === 'docs/documentation/index'
+    .map((item) => item.type === 'doc' && item.id === 'docs/apps/documentation/index'
       ? { ...item, className: 'blind-sidebar-docs' }
       : item);
 };

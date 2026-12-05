@@ -97,7 +97,7 @@ const config: Config = {
       };
       // The docs directory is a source folder, not an extra URL segment.
       if (path.startsWith('docs/') && path.endsWith('.md') && !result.frontMatter.slug) {
-        result.frontMatter.slug = `/${path.slice('docs/'.length).replace(/(?:\/index)?\.md$/, '')}`;
+        result.frontMatter.slug = `/${path.slice('docs/'.length).replace(/^(?:apps|project)\//, '').replace(/(?:\/index)?\.md$/, '')}`;
       }
       Object.assign(result.frontMatter, metadata[path]);
       return result;

@@ -35,7 +35,7 @@
 ## 4. Локализация
 
 - Нет hardcoded пользовательского текста в компонентах — всё через Locale.
-- Ключ добавлен во все языки (`docs/client/interface/sections/localization.md`).
+- Ключ добавлен во все языки (`docs/apps/client/interface/sections/localization.md`).
 - Числа, даты — через `Intl.*`, plural — через `Intl.PluralRules`.
 - Самый длинный перевод не ломает раскладку.
 - Типографика текста: `…` вместо `...`, корректные кавычки для языка.
@@ -55,7 +55,7 @@
 - Нет чтения layout в цикле/на каждом кадре.
 - Изображения с заданными размерами, без скачков layout.
 - Используются существующие shared-компоненты, presets и contracts вместо дублей (`src/app/shared/components`, `src/app/shared/styles`).
-- Код лежит в правильном слое (`docs/client/architecture/sections/app-flow.md`): view — точка сборки, не склад CSS.
+- Код лежит в правильном слое (`docs/apps/client/architecture/sections/app-flow.md`): view — точка сборки, не склад CSS.
 
 ## Быстрые поисковые проверки
 

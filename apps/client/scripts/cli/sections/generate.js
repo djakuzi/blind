@@ -13,7 +13,7 @@ const GENERATORS = [
   {
     id: 'docs',
     script: 'app:generate:docs-versions',
-    outputs: ['../../docs/client/architecture/sections/stack.md', '../../docs/client/projectSetup/index.md'],
+    outputs: ['../../docs/apps/client/architecture/sections/stack.md', '../../docs/apps/client/projectSetup/index.md'],
   },
 ];
 

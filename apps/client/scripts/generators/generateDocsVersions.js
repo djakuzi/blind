@@ -6,72 +6,72 @@ const TOOLING_PACKAGE_JSON_PATH = path.resolve('../../package.json');
 
 const MARKERS = [
   {
-    filePath: path.resolve('../../docs/client/architecture/sections/stack.md'),
+    filePath: path.resolve('../../docs/apps/client/architecture/sections/stack.md'),
     marker: 'stack-vue',
     value: (packageJson) => `Vue ${toMinorVersion(packageJson.dependencies.vue)}`,
   },
   {
-    filePath: path.resolve('../../docs/client/architecture/sections/stack.md'),
+    filePath: path.resolve('../../docs/apps/client/architecture/sections/stack.md'),
     marker: 'stack-typescript',
     value: (packageJson) => `TypeScript ${toMinorVersion(packageJson.devDependencies.typescript)}`,
   },
   {
-    filePath: path.resolve('../../docs/client/architecture/sections/stack.md'),
+    filePath: path.resolve('../../docs/apps/client/architecture/sections/stack.md'),
     marker: 'stack-vite',
     value: (packageJson) => `Vite ${toMinorVersion(packageJson.devDependencies.vite)}`,
   },
   {
-    filePath: path.resolve('../../docs/client/architecture/sections/stack.md'),
+    filePath: path.resolve('../../docs/apps/client/architecture/sections/stack.md'),
     marker: 'stack-pinia',
     value: (packageJson) => `Pinia ${toMinorVersion(packageJson.dependencies.pinia)}`,
   },
   {
-    filePath: path.resolve('../../docs/client/architecture/sections/stack.md'),
+    filePath: path.resolve('../../docs/apps/client/architecture/sections/stack.md'),
     marker: 'stack-vue-router',
     value: (packageJson) => `Vue Router ${toMajorVersion(packageJson.dependencies['vue-router'])}`,
   },
   {
-    filePath: path.resolve('../../docs/client/architecture/sections/stack.md'),
+    filePath: path.resolve('../../docs/apps/client/architecture/sections/stack.md'),
     marker: 'stack-eslint',
     value: (_packageJson, toolingPackageJson) => `ESLint ${toMajorVersion(toolingPackageJson.devDependencies.eslint)}`,
   },
   {
-    filePath: path.resolve('../../docs/client/architecture/sections/stack.md'),
+    filePath: path.resolve('../../docs/apps/client/architecture/sections/stack.md'),
     marker: 'stack-plugin-vue',
     value: (packageJson) => `@vitejs/plugin-vue ${toMajorVersion(packageJson.devDependencies['@vitejs/plugin-vue'])}`,
   },
   {
-    filePath: path.resolve('../../docs/client/architecture/sections/stack.md'),
+    filePath: path.resolve('../../docs/apps/client/architecture/sections/stack.md'),
     marker: 'node-version',
     value: (packageJson) => packageJson.engines.node,
   },
   {
-    filePath: path.resolve('../../docs/client/projectSetup/index.md'),
+    filePath: path.resolve('../../docs/apps/client/projectSetup/index.md'),
     marker: 'node-version',
     value: (packageJson) => packageJson.engines.node,
   },
   {
-    filePath: path.resolve('../../docs/client/projectSetup/index.md'),
+    filePath: path.resolve('../../docs/apps/client/projectSetup/index.md'),
     marker: 'setup-vue',
     value: (packageJson) => `Vue ${normalizeVersion(packageJson.dependencies.vue)}`,
   },
   {
-    filePath: path.resolve('../../docs/client/projectSetup/index.md'),
+    filePath: path.resolve('../../docs/apps/client/projectSetup/index.md'),
     marker: 'setup-capacitor',
     value: (packageJson) => `Capacitor ${normalizeVersion(packageJson.dependencies['@capacitor/core'])}`,
   },
   {
-    filePath: path.resolve('../../docs/client/projectSetup/index.md'),
+    filePath: path.resolve('../../docs/apps/client/projectSetup/index.md'),
     marker: 'setup-vite',
     value: (packageJson) => `Vite ${normalizeVersion(packageJson.devDependencies.vite)}`,
   },
   {
-    filePath: path.resolve('../../docs/client/projectSetup/index.md'),
+    filePath: path.resolve('../../docs/apps/client/projectSetup/index.md'),
     marker: 'setup-pinia',
     value: (packageJson) => `Pinia ${normalizeVersion(packageJson.dependencies.pinia)}`,
   },
   {
-    filePath: path.resolve('../../docs/client/projectSetup/index.md'),
+    filePath: path.resolve('../../docs/apps/client/projectSetup/index.md'),
     marker: 'setup-vue-router',
     value: (packageJson) => `vue-router ${normalizeVersion(packageJson.dependencies['vue-router'])}`,
   },

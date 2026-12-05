@@ -1,6 +1,6 @@
 # Архитектура platform-слоя на практике
 
-Правила — `docs/client/architecture/sections/core-flow.md`. Здесь — как они выглядят в коде.
+Правила — `docs/apps/client/architecture/sections/core-flow.md`. Здесь — как они выглядят в коде.
 
 ## Карта
 

@@ -21,29 +21,29 @@
 
 | Задача | Документ |
 |---|---|
-| слои `src/app`, views, layouts, features, stores, providers, overlays, shared components | `docs/client/architecture/sections/app-flow.md` |
-| запуск приложения, setup, готовность, loader | `docs/client/architecture/sections/app-lifecycle.md` |
-| `src/core`, platform runtime/tool, `media`, SDK-обёртки | `docs/client/architecture/sections/core-flow.md` |
-| Input, действия, контексты, слои, фокус | `docs/client/architecture/sections/input-flow.md` |
+| слои `src/app`, views, layouts, features, stores, providers, overlays, shared components | `docs/apps/client/architecture/sections/app-flow.md` |
+| запуск приложения, setup, готовность, loader | `docs/apps/client/architecture/sections/app-lifecycle.md` |
+| `src/core`, platform runtime/tool, `media`, SDK-обёртки | `docs/apps/client/architecture/sections/core-flow.md` |
+| Input, действия, контексты, слои, фокус | `docs/apps/client/architecture/sections/input-flow.md` |
 | концепция Blind и текущее состояние игры | `docs/game/index.md` |
 | правила боя, персонажи, режимы | `docs/game/sections/gameplay.md` |
 | самостоятельные модули Game и Engine, симуляция, состояние, физика, рендер | `docs/game/sections/game-flow.md`, `docs/engine/sections/engine-flow.md` |
-| Match, клиент и сервер, сетевой протокол, синхронизация | `docs/client/architecture/sections/match-flow.md` |
-| общие соглашения TypeScript | `docs/code/rules/codeStyle.md` |
-| соглашения Vue и клиента | `docs/client/code/rules/codeStyle.md` |
-| props Vue-компонентов | `docs/client/code/rules/componentProps.md` |
-| CSS, tokens, contracts, safe area, responsive | `docs/client/code/rules/cssStyle.md` |
-| форматирование | `docs/client/code/rules/codeFormatting.md`, `docs/code/rules/codeFormatting.md` |
-| проверки и исправления кода клиента | `docs/client/code/rules/codeVerification.md` |
-| масштаб UI, единицы размеров | `docs/client/interface/sections/ui-scale.md` |
-| тексты UI, переводы, языки, aria-тексты, `Intl` | `docs/client/interface/sections/localization.md` |
-| звук из UI, `useAudio`, prop `sound` | `docs/client/interface/index.md` и `docs/client/audio` |
-| generated-файлы, генераторы, audio и icons ассеты | `docs/client/generators` — до изменения generated-файлов |
-| Capacitor plugin | `docs/client/plugins/rules/capacitorPluginRule.md` |
-| Electron plugin, preload, IPC, bridge | `docs/client/plugins/rules/electronPluginRule.md` и core-flow |
-| конкретный plugin | `docs/client/plugins` — общие правила и, при наличии, описание и код plugin |
-| запуск, платформы, CLI | `docs/client/projectSetup/index.md`, `docs/client/cli` |
-| env, нативные настройки | `docs/client/settingsProject` |
+| Match, клиент и сервер, сетевой протокол, синхронизация | `docs/apps/client/architecture/sections/match-flow.md` |
+| общие соглашения TypeScript | `docs/project/code/rules/codeStyle.md` |
+| соглашения Vue и клиента | `docs/apps/client/code/rules/codeStyle.md` |
+| props Vue-компонентов | `docs/apps/client/code/rules/componentProps.md` |
+| CSS, tokens, contracts, safe area, responsive | `docs/apps/client/code/rules/cssStyle.md` |
+| форматирование | `docs/apps/client/code/rules/codeFormatting.md`, `docs/project/code/rules/codeFormatting.md` |
+| проверки и исправления кода клиента | `docs/apps/client/code/rules/codeVerification.md` |
+| масштаб UI, единицы размеров | `docs/apps/client/interface/sections/ui-scale.md` |
+| тексты UI, переводы, языки, aria-тексты, `Intl` | `docs/apps/client/interface/sections/localization.md` |
+| звук из UI, `useAudio`, prop `sound` | `docs/apps/client/interface/index.md` и `docs/apps/client/audio` |
+| generated-файлы, генераторы, audio и icons ассеты | `docs/apps/client/generators` — до изменения generated-файлов |
+| Capacitor plugin | `docs/apps/client/plugins/rules/capacitorPluginRule.md` |
+| Electron plugin, preload, IPC, bridge | `docs/apps/client/plugins/rules/electronPluginRule.md` и core-flow |
+| конкретный plugin | `docs/apps/client/plugins` — общие правила и, при наличии, описание и код plugin |
+| запуск, платформы, CLI | `docs/apps/client/projectSetup/index.md`, `docs/apps/client/cli` |
+| env, нативные настройки | `docs/apps/client/settingsProject` |
 
 ## Правила клиента
 
