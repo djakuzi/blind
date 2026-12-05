@@ -1,6 +1,6 @@
 {
   "name": "blind-local",
-  "description": "Локальный marketplace проекта Blind: по плагину skills на каждое приложение.",
+  "description": "Локальный marketplace проекта Blind: плагины skills приложений и независимых модулей.",
   "owner": {
     "name": "djakuzi"
   },
@@ -8,7 +8,17 @@
     {
       "name": "blind-client",
       "source": "./client",
-      "description": "Skills клиента Blind."
+      "description": "Skills клиента Blind: UI/UX игровых экранов, SVG и визуальные ассеты, визуальный аудит, анимации, Web + Capacitor + Electron, архитектура Match."
+    },
+    {
+      "name": "blind-game",
+      "source": "./game",
+      "description": "Skills Game модуля Blind: геймдизайн, правила боя, игровая симуляция, состояние и публичный API."
+    },
+    {
+      "name": "blind-engine",
+      "source": "./engine",
+      "description": "Skills Engine модуля Blind: ECS, физика, математика, игровое время, рендеринг и headless-симуляция."
     }
   ]
 }

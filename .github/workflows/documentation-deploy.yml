@@ -9,6 +9,8 @@ on:
       - 'docs/**'
       - 'apps/documentation/**'
       - 'apps/client/AGENTS.md'
+      - 'game/AGENTS.md'
+      - 'engine/AGENTS.md'
       - 'apps/client/package.json'
       - 'AGENTS.md'
       - 'README.md'

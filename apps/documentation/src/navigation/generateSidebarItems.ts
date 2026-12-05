@@ -9,7 +9,6 @@ const readingOrder = [
   'docs/client/projectSetup/index',
   'docs/client/settingsProject/index',
   'docs/client/architecture/index',
-  'docs/client/game/index',
   'docs/client/code/index',
   'docs/client/interface/index',
   'docs/client/audio/index',
@@ -30,7 +29,6 @@ const readingOrder = [
   'docs/client/architecture/sections/app-lifecycle',
   'docs/client/architecture/sections/core-flow',
   'docs/client/architecture/sections/input-flow',
-  'docs/client/architecture/sections/game-flow',
   'docs/client/architecture/sections/match-flow',
   // Code, interface, audio and platform rules.
   'docs/client/code/rules/codeStyle',
@@ -50,6 +48,10 @@ const readingOrder = [
   'docs/client/generators/sections/generate-audio',
   'docs/client/generators/sections/generate-node-docs',
   'docs/client/generators/sections/generate-fonts-woff2',
+  // Game and engine.
+  'docs/game/sections/gameplay',
+  'docs/game/sections/game-flow',
+  'docs/engine/sections/engine-flow',
   // Repository-wide workflow and agent rules.
   'docs/workflow/rules/gitRule',
   'docs/workflow/rules/requestRule',
@@ -99,6 +101,8 @@ export const generateSidebarItems: SidebarItemsGenerator = async ({
   const overviews: Record<string, string> = {
     'docs/workflow': 'docs/workflow/index',
     'docs/agents': 'docs/agents/index',
+    'docs/game': 'docs/game/index',
+    'docs/engine': 'docs/engine/index',
   };
   const overview = overviews[args.item.dirName];
 

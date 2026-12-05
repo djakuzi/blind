@@ -5,9 +5,11 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import styles from './index.module.css';
 
-type IconName = 'client' | 'workflow' | 'agents' | 'about' | 'history' | 'docs' | 'search' | 'arrow';
+type IconName = 'game' | 'engine' | 'client' | 'workflow' | 'agents' | 'about' | 'history' | 'docs' | 'search' | 'arrow';
 
 const iconPaths: Record<IconName, ReactNode> = {
+  game: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" /></>,
+  engine: <><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5" /></>,
   client: <><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></>,
   workflow: <><rect x="3" y="3" width="6" height="6" rx="1" /><rect x="15" y="15" width="6" height="6" rx="1" /><path d="M6 9v9h9M9 6h9v9" /></>,
   agents: <><rect x="4" y="7" width="16" height="13" rx="3" /><path d="M12 7V3M9 13h.01M15 13h.01M9 17h6M2 11v5M22 11v5" /></>,
@@ -42,13 +44,27 @@ interface Section {
 const sections: Section[] = [
   {
     title: 'Клиент',
-    description: 'Концепция игры, разворачивание, архитектура, интерфейс и разработка клиентского приложения.',
+    description: 'Разворачивание, архитектура, интерфейс и разработка клиентского приложения.',
     to: '/client/',
     icon: 'client',
     application: 'client',
     featured: true,
     tags: ['Vue', 'TypeScript', 'Capacitor', 'Electron'],
     details: 'Архитектура · Интерфейс · Разработка',
+  },
+  {
+    title: 'Игра',
+    description: 'Концепция Blind, правила боя, игровые режимы и архитектура симуляции.',
+    to: '/game/',
+    icon: 'game',
+    details: 'Механики · Симуляция · Состояние',
+  },
+  {
+    title: 'Движок',
+    description: 'Техническая архитектура Engine, физика, игровое время и рендеринг.',
+    to: '/engine/',
+    icon: 'engine',
+    details: 'ECS · Физика · Рендеринг',
   },
   {
     title: 'Процесс работы',

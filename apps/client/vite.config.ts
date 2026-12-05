@@ -13,7 +13,12 @@ export default defineConfig({
   server: {
     fs: {
       // Dev-only: lets agent tools from <repo>/.ai-core be opened via /@fs/ on the dev server.
-      allow: [searchForWorkspaceRoot(process.cwd()), fileURLToPath(new URL('../../.ai-core', import.meta.url))],
+      allow: [
+        searchForWorkspaceRoot(process.cwd()),
+        fileURLToPath(new URL('../../.ai-core', import.meta.url)),
+        fileURLToPath(new URL('../../game', import.meta.url)),
+        fileURLToPath(new URL('../../engine', import.meta.url)),
+      ],
     },
   },
   resolve: {

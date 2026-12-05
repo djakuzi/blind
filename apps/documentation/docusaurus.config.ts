@@ -31,6 +31,8 @@ const rootDocuments = [
   'AGENTS.md',
   'apps/client/AGENTS.md',
   'apps/documentation/AGENTS.md',
+  'game/AGENTS.md',
+  'engine/AGENTS.md',
 ];
 
 const config: Config = {
@@ -86,6 +88,8 @@ const config: Config = {
         'CHANGELOG.md': { slug: '/changelog', title: 'История изменений' },
         'AGENTS.md': { slug: '/agents/general', sidebar_label: 'Общие инструкции' },
         'apps/client/AGENTS.md': { slug: '/agents/client', sidebar_label: 'Инструкции клиента' },
+        'game/AGENTS.md': { slug: '/agents/game', sidebar_label: 'Инструкции Game' },
+        'engine/AGENTS.md': { slug: '/agents/engine', sidebar_label: 'Инструкции Engine' },
         'apps/documentation/AGENTS.md': {
           slug: '/agents/documentation',
           sidebar_label: 'Инструкции документации',
