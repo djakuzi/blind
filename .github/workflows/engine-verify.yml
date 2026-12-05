@@ -24,10 +24,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            engine/package-lock.json
 
       - name: Install shared tooling
         run: npm ci
 
+      - name: Install Engine dependencies
+        run: npm ci --prefix engine
       - name: Verify engine
         run: npm run verify:engine
