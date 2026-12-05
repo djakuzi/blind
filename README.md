@@ -30,10 +30,10 @@ npm run dev
 
 Клиент:
 
-- [Контекст Blind](./docs/client/game/index.md) — концепция игры и текущее состояние.
 - [Разворачивание проекта](./docs/client/projectSetup/index.md)
 - [Настройка проекта](./docs/client/settingsProject/index.md)
 - [Архитектура](./docs/client/architecture/index.md)
+- [Игра](./docs/client/game/index.md) — концепция игры и текущее состояние.
 - [Код клиента](./docs/client/code/index.md)
 - [Интерфейс](./docs/client/interface/index.md)
 - [Аудио](./docs/client/audio/index.md)
