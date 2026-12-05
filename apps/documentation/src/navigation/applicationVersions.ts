@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const repositoryRoot = resolve(__dirname, '../../../..');
+import { repositoryRoot } from '../config/repository';
 
 function readApplicationVersion(application: string): string {
   const path = resolve(repositoryRoot, 'apps', application, 'package.json');

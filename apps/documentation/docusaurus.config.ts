@@ -1,4 +1,7 @@
 import { relative, resolve, sep } from 'node:path';
+import { repositoryRoot, repositoryUrl, siteUrl } from './src/config/repository';
+import { branchBaseUrls, sourceRef } from './src/config/branches';
+import { getDocumentSlug, rootDocumentMetadata, rootDocuments } from './src/config/documents';
 import type { Config } from '@docusaurus/types';
 import type { Options, ThemeConfig } from '@docusaurus/preset-classic';
 import { themes as prismThemes } from 'prism-react-renderer';
@@ -9,31 +12,6 @@ import overviewCards from './src/remark/overviewCards';
 import documentInformation from './src/remark/documentInformation';
 import { applicationVersions } from './src/navigation/applicationVersions';
 import { generateSidebarItems } from './src/navigation/generateSidebarItems';
-
-const repositoryRoot = resolve(__dirname, '../..');
-const repositoryUrl = 'https://github.com/djakuzi/blind';
-const sourceRef = process.env.DOCS_SOURCE_REF || 'development';
-const siteUrl = 'https://djakuzi.github.io';
-const documentationBaseUrl = '/blind/docs/';
-const branchBaseUrls = {
-  main: documentationBaseUrl,
-  development: `${documentationBaseUrl}development/`,
-} as const;
-
-if (sourceRef !== 'main' && sourceRef !== 'development') {
-  throw new Error('DOCS_SOURCE_REF must be main or development');
-}
-
-const rootDocuments = [
-  'README.md',
-  'CONTRIBUTING.md',
-  'CHANGELOG.md',
-  'AGENTS.md',
-  'apps/client/AGENTS.md',
-  'apps/documentation/AGENTS.md',
-  'game/AGENTS.md',
-  'engine/AGENTS.md',
-];
 
 const config: Config = {
   title: 'Blind',
@@ -82,24 +60,9 @@ const config: Config = {
     async parseFrontMatter(params) {
       const result = await params.defaultParseFrontMatter(params);
       const path = relative(repositoryRoot, resolve(params.filePath)).split(sep).join('/');
-      const metadata: Record<string, Record<string, string>> = {
-        'README.md': { slug: '/about', sidebar_label: 'О проекте' },
-        'CONTRIBUTING.md': { slug: '/contributing', sidebar_label: 'Работа над проектом' },
-        'CHANGELOG.md': { slug: '/changelog', title: 'История изменений' },
-        'AGENTS.md': { slug: '/agents/general', sidebar_label: 'Общие инструкции' },
-        'apps/client/AGENTS.md': { slug: '/agents/client', sidebar_label: 'Инструкции клиента' },
-        'game/AGENTS.md': { slug: '/agents/game', sidebar_label: 'Инструкции Game' },
-        'engine/AGENTS.md': { slug: '/agents/engine', sidebar_label: 'Инструкции Engine' },
-        'apps/documentation/AGENTS.md': {
-          slug: '/agents/documentation',
-          sidebar_label: 'Инструкции документации',
-        },
-      };
-      // The docs directory is a source folder, not an extra URL segment.
-      if (path.startsWith('docs/') && path.endsWith('.md') && !result.frontMatter.slug) {
-        result.frontMatter.slug = `/${path.slice('docs/'.length).replace(/^(?:apps|project)\//, '').replace(/(?:\/index)?\.md$/, '')}`;
-      }
-      Object.assign(result.frontMatter, metadata[path]);
+      const slug = getDocumentSlug(path);
+      if (slug && !result.frontMatter.slug) result.frontMatter.slug = slug;
+      Object.assign(result.frontMatter, rootDocumentMetadata[path]);
       return result;
     },
   },
@@ -127,7 +90,7 @@ const config: Config = {
         blog: false,
         pages: {},
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: './src/styles/index.css',
         },
       } satisfies Options,
     ],
