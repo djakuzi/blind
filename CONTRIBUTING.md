@@ -1,6 +1,6 @@
 # Работа над проектом
 
-Правила разделены на общие для репозитория и правила конкретных приложений.
+Правила разделены на общие для репозитория и правила конкретных приложений и модулей.
 
 ## Общие правила
 
@@ -17,14 +17,19 @@
 - [Правила AGENTS](./docs/agents/rules/agentRule.md) — входной файл для агентов.
 - [Правила Skills](./docs/agents/rules/skillRule.md) — skills проекта.
 
+### Код
+
+- [Code Style](./docs/code/rules/codeStyle.md) — общие соглашения TypeScript.
+- [Форматирование и проверки](./docs/code/rules/codeFormatting.md) — Prettier, ESLint, проверка Game и Engine.
+
 ## Клиент
 
 ### Код клиента
 
-- [Code Style](./docs/client/code/rules/codeStyle.md) — именование и общие правила клиента.
+- [Code Style](./docs/client/code/rules/codeStyle.md) — соглашения Vue и клиента.
 - [Props компонентов](./docs/client/code/rules/componentProps.md) — публичный API Vue-компонента.
 - [CSS Style](./docs/client/code/rules/cssStyle.md) — стили, tokens, contracts.
-- [Форматирование кода](./docs/client/code/rules/codeFormatting.md) — Prettier и ESLint.
+- [Форматирование кода](./docs/client/code/rules/codeFormatting.md) — клиентские команды и особенности.
 
 ### Плагины клиента
 

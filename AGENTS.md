@@ -37,6 +37,7 @@
 
 | Задача | Документ |
 |---|---|
+| общие соглашения TypeScript, форматирование и проверки Game/Engine | `docs/code/index.md` |
 | git, реквесты, issue, GitHub Actions, оформление документации | `docs/workflow/rules` |
 | сайт документации, навигация, поиск и публикация | `docs/documentation/index.md` |
 | `AGENTS.md` | `docs/agents/rules/agentRule.md` |

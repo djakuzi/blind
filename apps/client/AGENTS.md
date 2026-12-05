@@ -29,7 +29,8 @@
 | правила боя, персонажи, режимы | `docs/game/sections/gameplay.md` |
 | Game, Engine, симуляция, состояние, физика, рендер | `docs/game/sections/game-flow.md`, `docs/engine/sections/engine-flow.md` |
 | Match, клиент и сервер, сетевой протокол, синхронизация | `docs/client/architecture/sections/match-flow.md` |
-| именование, общий code style | `docs/client/code/rules/codeStyle.md` |
+| общие соглашения TypeScript | `docs/code/rules/codeStyle.md` |
+| соглашения Vue и клиента | `docs/client/code/rules/codeStyle.md` |
 | props Vue-компонентов | `docs/client/code/rules/componentProps.md` |
 | CSS, tokens, contracts, safe area, responsive | `docs/client/code/rules/cssStyle.md` |
 | форматирование | `docs/client/code/rules/codeFormatting.md` |
