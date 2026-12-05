@@ -48,6 +48,7 @@
     "vue-router": "^5.3.0"
   },
   "devDependencies": {
+    "@blind/game": "file:../../game",
     "@capacitor/cli": "^8.4.3",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.5",

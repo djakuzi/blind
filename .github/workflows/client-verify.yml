@@ -32,6 +32,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Verify game and engine types
+        run: |
+          npx --no-install tsc -p ../../engine/tsconfig.json
+          npx --no-install tsc -p ../../game/tsconfig.json
+
+      - name: Check game and engine formatting
+        run: npx --no-install prettier --check '../../{engine,game}/**/*.{ts,json}'
+
       - name: Prepare example configuration
         run: |
           cp .env.template .env.prod
@@ -42,6 +50,9 @@ jobs:
 
       - name: Build Web with dev configuration
         run: npm run web:build:dev
+
+      - name: Build Electron
+        run: npm run desktop:build
 
       - name: Verify client
         run: npm run cli -- verify all
