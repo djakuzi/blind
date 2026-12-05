@@ -39,7 +39,6 @@ Engine, Game и Client проверяются на каждом Pull Request б�
 ## Команды
 
 - `npm run verify:architecture` — проверка границ импортов между приложениями и модулями (статические импорты, реэкспорты, строковые dynamic import/require в исходниках, включая Vue). Новые публичные точки входа локальных пакетов добавляются в проверку вместе с контрактом.
-- `npm run verify:docs-versions` — проверка версий в Markdown без записи.
 - [Проверка кода клиента](../../../apps/client/code/rules/codeVerification.md) — локальные команды Client и Blind CLI.
 - [Проверки Game](../../../game/sections/verification.md).
 - [Проверки Engine](../../../engine/sections/verification.md).

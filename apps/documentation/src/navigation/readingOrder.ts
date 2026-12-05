@@ -42,6 +42,7 @@ export const readingOrder = [
   'docs/apps/client/generators/sections/generate-style-contracts',
   'docs/apps/client/generators/sections/generate-icons',
   'docs/apps/client/generators/sections/generate-audio',
+  'docs/apps/client/generators/sections/generate-docs-versions',
   'docs/apps/client/generators/sections/generate-fonts-woff2',
   // Game and engine.
   'docs/game/sections/gameplay',
@@ -54,7 +55,6 @@ export const readingOrder = [
   'docs/project/code/rules/codeFormatting',
   'docs/project/code/rules/codeVerification',
   'docs/project/generators/rules/generateRule',
-  'docs/project/generators/sections/generate-docs-versions',
   // Repository-wide workflow and agent rules.
   'docs/project/workflow/rules/gitRule',
   'docs/project/workflow/rules/requestRule',

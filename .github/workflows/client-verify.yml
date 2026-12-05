@@ -39,8 +39,7 @@ jobs:
         working-directory: .
         run: npm run verify:architecture
 
-      - name: Verify documentation versions
-        working-directory: .
+      - name: Verify client documentation versions
         run: npm run verify:docs-versions
 
       - name: Install client dependencies

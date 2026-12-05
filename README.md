@@ -28,7 +28,7 @@ npm run dev
 - [Процесс работы](./docs/project/workflow/index.md)
 - [Агенты](./docs/project/agents/index.md)
 - [Код](./docs/project/code/index.md) — общие соглашения TypeScript и проверки.
-- [Генераторы проекта](./docs/project/generators/index.md) — общие инструменты генерации.
+- [Генераторы проекта](./docs/project/generators/index.md) — общие правила генераторов.
 
 Игровые модули:
 

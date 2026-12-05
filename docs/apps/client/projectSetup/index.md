@@ -36,7 +36,7 @@
 
 ### Версии ключевых пакетов
 
-Обновляются [генератором версий документации](../../../project/generators/sections/generate-docs-versions.md), руками не правятся:
+Обновляются [генератором версий документации](../generators/sections/generate-docs-versions.md), руками не правятся:
 
 - <span hidden data-doc-marker="setup-vue:start"></span>`Vue 3.5.39`<span hidden data-doc-marker="setup-vue:end"></span>
 - <span hidden data-doc-marker="setup-capacitor:start"></span>`Capacitor 8.5.0`<span hidden data-doc-marker="setup-capacitor:end"></span>

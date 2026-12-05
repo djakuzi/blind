@@ -74,8 +74,6 @@ async function generateCheck(context) {
     const repositoryRoot = join(context.root, '..', '..');
     await mkdir(temporary, { recursive: true });
     await cp(join(repositoryRoot, 'docs'), join(base, 'docs'), { recursive: true });
-    await mkdir(join(base, 'scripts'), { recursive: true });
-    await cp(join(repositoryRoot, 'scripts', 'generators'), join(base, 'scripts', 'generators'), { recursive: true });
     for (const file of ['package.json', 'prettier.config.mjs']) {
       await cp(join(repositoryRoot, file), join(base, file));
     }

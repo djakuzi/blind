@@ -16,7 +16,7 @@ export const rootDocuments = Object.keys(rootDocumentMetadata);
 
 const movedDocumentSlugs: Record<string, string> = {
   'docs/project/generators/rules/generateRule.md': '/client/generators/rules/generateRule',
-  'docs/project/generators/sections/generate-docs-versions.md': '/client/generators/sections/generate-node-docs',
+  'docs/apps/client/generators/sections/generate-docs-versions.md': '/client/generators/sections/generate-node-docs',
 };
 
 // Keep public URLs independent of the technical grouping directories.

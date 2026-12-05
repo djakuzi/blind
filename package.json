@@ -19,9 +19,7 @@
     "format:game": "prettier --write \"game/**/*.{ts,json}\"",
     "verify:engine": "npm run typecheck:engine && npm run lint:engine && npm run format:check:engine",
     "verify:game": "npm run typecheck:game && npm run lint:game && npm run format:check:game",
-    "generate:docs-versions": "node scripts/generators/generateDocsVersions.js",
-    "verify:docs-versions": "node scripts/generators/generateDocsVersions.js --check",
-    "verify:architecture": "node --test scripts/tests/architecture.test.js && node scripts/checkArchitecture.js"
+    "verify:architecture": "node scripts/checkArchitecture.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

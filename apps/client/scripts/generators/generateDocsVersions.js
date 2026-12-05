@@ -2,7 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const ROOT = fileURLToPath(new URL('../../../../', import.meta.url));
 const PACKAGE_JSON_PATH = path.join(ROOT, 'apps/client/package.json');
 const TOOLING_PACKAGE_JSON_PATH = path.join(ROOT, 'package.json');
 
