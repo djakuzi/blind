@@ -6,7 +6,7 @@ import type { tKeyTypeConnection } from '@/app/shared/constants/game/typeConnect
 import { useGameModeStore } from '@/app/stores/gameMode/gameMode.store';
 import { usePreGameStore } from '@/app/stores/preGame/preGame.store';
 import type { iPreGameSelection } from '@/app/stores/preGame/preGame.type';
-import type { tGameModeKey } from '@/game/types/gameMode.types';
+import type { tGameModeKey } from '@blind/game';
 import {
   createPreGameSelectionQuery,
   isPreGameSelectionQueryCurrent,
