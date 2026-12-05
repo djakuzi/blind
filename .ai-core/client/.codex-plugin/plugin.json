@@ -1,6 +1,6 @@
 {
   "name": "blind-client",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "Skills клиента Blind: UI/UX игровых экранов, SVG и визуальные ассеты, визуальный аудит, анимации, Web + Capacitor + Electron, архитектура Match.",
   "author": {
     "name": "djakuzi"

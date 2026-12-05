@@ -38,7 +38,7 @@
 | масштаб UI, единицы размеров | `docs/apps/client/interface/sections/ui-scale.md` |
 | тексты UI, переводы, языки, aria-тексты, `Intl` | `docs/apps/client/interface/sections/localization.md` |
 | звук из UI, `useAudio`, prop `sound` | `docs/apps/client/interface/index.md` и `docs/apps/client/audio` |
-| generated-файлы, генераторы, audio и icons ассеты | `docs/apps/client/generators` — до изменения generated-файлов |
+| generated-файлы, генераторы, audio и icons ассеты | `docs/apps/client/generators` и `docs/project/generators` — до изменения generated-файлов |
 | Capacitor plugin | `docs/apps/client/plugins/rules/capacitorPluginRule.md` |
 | Electron plugin, preload, IPC, bridge | `docs/apps/client/plugins/rules/electronPluginRule.md` и core-flow |
 | конкретный plugin | `docs/apps/client/plugins` — общие правила и, при наличии, описание и код plugin |

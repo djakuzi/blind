@@ -5,7 +5,6 @@
 | Где | Что |
 |---|---|
 | `src/app/shared/components/effects/transition/` | `AppFadeTransition`, `AppRevealTransition`, `AppScaleTransition`, `AppSwapTransition` (смена контента по `transitionKey`, `out-in`) |
-| `src/app/shared/components/effects/interaction/AppInteractionScale.vue` | отклик hover/press масштабом |
 | `src/app/shared/components/effects/attention/AppPulseAttention.vue` | привлечение внимания |
 | `src/app/shared/components/effects/fill/` | `AppBloodFill`, `AppFillAware` — заливка/прогресс |
 | `src/app/layouts/components/transition/` | `AppTransitionScreen` (переход между route), `AppTransitionHeader` |

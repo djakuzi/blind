@@ -8,7 +8,7 @@
 
 1. Node.js <span hidden data-doc-marker="node-version:start"></span>`>=22.12.0`<span hidden data-doc-marker="node-version:end"></span> и npm из его поставки.
 2. Git.
-3. Для общих инструментов проверки и CLI — Node.js 22 LTS не ниже 22.13.0 (ограничение ESLint).
+3. Для общих инструментов проверки и CLI — Node.js 22 LTS от 22.13.0 либо 24 и новее (см. корневой `package.json`).
 
 ### Android
 
@@ -36,7 +36,7 @@
 
 ### Версии ключевых пакетов
 
-Обновляются генератором, руками не правятся:
+Обновляются [генератором версий документации](../../../project/generators/sections/generate-docs-versions.md), руками не правятся:
 
 - <span hidden data-doc-marker="setup-vue:start"></span>`Vue 3.5.39`<span hidden data-doc-marker="setup-vue:end"></span>
 - <span hidden data-doc-marker="setup-capacitor:start"></span>`Capacitor 8.5.0`<span hidden data-doc-marker="setup-capacitor:end"></span>

@@ -89,18 +89,28 @@ function platformChecks(platform) {
   throw new Error('Usage: project doctor [web|desktop|android|ios]');
 }
 
+// Project manifests use minimum versions and same-major caret ranges.
+function supportsNode(requirement) {
+  const actual = process.versions.node.split('.').map(Number);
+  return requirement.split('||').some((part) => {
+    const match = part.trim().match(/^(>=|\^)(\d+)\.(\d+)\.(\d+)$/);
+    if (!match) throw new Error(`Unsupported Node.js engine requirement: ${part.trim()}`);
+    const required = match.slice(2).map(Number);
+    const difference = actual.findIndex((value, index) => value !== required[index]);
+    const atLeast = difference === -1 || actual[difference] > required[difference];
+    return atLeast && (match[1] !== '^' || actual[0] === required[0]);
+  });
+}
+
 async function doctor(context, args) {
   if (args.length > 1) throw new Error('Usage: project doctor [web|desktop|android|ios]');
   const target = args[0] ?? 'web';
   const checks = platformChecks(target);
   const pkg = await getPackage(context.root);
-  const requiredNode = pkg.engines.node.match(/^>=(\d+)\.(\d+)\.(\d+)$/);
-  if (!requiredNode) throw new Error('Unsupported Node.js engine requirement');
-  const actualParts = process.versions.node.split('.').map(Number);
-  const requiredParts = requiredNode.slice(1).map(Number);
-  const firstDifference = actualParts.findIndex((part, index) => part !== requiredParts[index]);
-  const nodeOk = firstDifference === -1 || actualParts[firstDifference] > requiredParts[firstDifference];
-  let healthy = report('Node.js', nodeOk, `${process.version} (requires ${pkg.engines.node})`);
+  const tooling = await getPackage(join(context.root, '..', '..'));
+  let healthy = report('Node.js (client)', supportsNode(pkg.engines.node), `${process.version} (requires ${pkg.engines.node})`);
+  healthy =
+    report('Node.js (shared tooling)', supportsNode(tooling.engines.node), `${process.version} (requires ${tooling.engines.node})`) && healthy;
   healthy = report('npm', Boolean(runVersion(process.platform === 'win32' ? 'npm.cmd' : 'npm'))) && healthy;
   healthy = report('Git', Boolean(runVersion('git'))) && healthy;
   healthy = report('node_modules', await exists(join(context.root, 'node_modules'))) && healthy;

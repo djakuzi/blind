@@ -93,6 +93,15 @@ export const sectionGroups: SectionGroup[] = [
       },
       {
         kind: 'category',
+        directory: 'docs/project/generators',
+        title: 'Генераторы',
+        description: 'Общие инструменты генерации и актуализации документации.',
+        icon: 'code',
+        sidebarClass: 'blind-sidebar-code',
+        details: 'Генерация · Документация',
+      },
+      {
+        kind: 'category',
         directory: 'docs/project/workflow',
         title: 'Процесс работы',
         description: 'Git, реквесты, задачи, CI и общие правила разработки.',

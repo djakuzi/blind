@@ -23,6 +23,10 @@
 - [Форматирование кода](./docs/project/code/rules/codeFormatting.md) — соглашения Prettier.
 - [Проверка кода](./docs/project/code/rules/codeVerification.md) — требования и инструменты.
 
+### Генераторы
+
+- [Правила Generate](./docs/project/generators/rules/generateRule.md) — общие требования к генераторам.
+
 ## Клиент
 
 ### Код клиента
@@ -37,7 +41,3 @@
 
 - [Правила Capacitor plugins](./docs/apps/client/plugins/rules/capacitorPluginRule.md)
 - [Правила Electron plugins](./docs/apps/client/plugins/rules/electronPluginRule.md)
-
-### Генераторы клиента
-
-- [Правила Generate](./docs/apps/client/generators/rules/generateRule.md) — требования к генераторам клиента.

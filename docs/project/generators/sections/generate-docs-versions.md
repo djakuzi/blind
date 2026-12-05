@@ -4,10 +4,14 @@
 
 | | |
 |---|---|
-| Скрипт | [generateDocsVersions.js](../../../../../apps/client/scripts/generators/generateDocsVersions.js) |
-| Команда | `npm run app:generate:docs-versions` |
+| Скрипт | [generateDocsVersions.js](../../../../scripts/generators/generateDocsVersions.js) |
+| Команда | `npm run generate:docs-versions` из корня |
 | Источник | `apps/client/package.json` (клиентские зависимости и Node.js), корневой `package.json` (ESLint) |
 | Обновляет | значения между маркерами в документах со стеком и требованиями |
+
+Проверка без записи — `npm run verify:docs-versions`. Клиентская команда `npm run app:generate:docs-versions` делегирует корневому генератору.
+
+Версии берутся из заявленных диапазонов манифестов, а не из lock-файлов.
 
 ## Маркеры
 
@@ -28,4 +32,4 @@
 
 ## Связанные разделы
 
-- [Стек приложения](../../architecture/sections/stack.md) — документ, где используются эти маркеры.
+- [Стек приложения](../../../apps/client/architecture/sections/stack.md) — документ, где используются эти маркеры.
