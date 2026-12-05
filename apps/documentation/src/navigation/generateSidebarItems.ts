@@ -35,6 +35,7 @@ const readingOrder = [
   'docs/client/code/rules/componentProps',
   'docs/client/code/rules/cssStyle',
   'docs/client/code/rules/codeFormatting',
+  'docs/client/code/rules/codeVerification',
   'docs/client/interface/sections/ui-scale',
   'docs/client/interface/sections/localization',
   'docs/client/audio/sections/ui-audio',
@@ -51,10 +52,13 @@ const readingOrder = [
   // Game and engine.
   'docs/game/sections/gameplay',
   'docs/game/sections/game-flow',
+  'docs/game/sections/verification',
   'docs/engine/sections/engine-flow',
+  'docs/engine/sections/verification',
   // Shared TypeScript rules.
   'docs/code/rules/codeStyle',
   'docs/code/rules/codeFormatting',
+  'docs/code/rules/codeVerification',
   // Repository-wide workflow and agent rules.
   'docs/workflow/rules/gitRule',
   'docs/workflow/rules/requestRule',

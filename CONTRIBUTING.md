@@ -20,7 +20,8 @@
 ### Код
 
 - [Code Style](./docs/code/rules/codeStyle.md) — общие соглашения TypeScript.
-- [Форматирование и проверки](./docs/code/rules/codeFormatting.md) — Prettier, ESLint, проверка Game и Engine.
+- [Форматирование кода](./docs/code/rules/codeFormatting.md) — соглашения Prettier.
+- [Проверка кода](./docs/code/rules/codeVerification.md) — требования и инструменты.
 
 ## Клиент
 
@@ -29,7 +30,8 @@
 - [Code Style](./docs/client/code/rules/codeStyle.md) — соглашения Vue и клиента.
 - [Props компонентов](./docs/client/code/rules/componentProps.md) — публичный API Vue-компонента.
 - [CSS Style](./docs/client/code/rules/cssStyle.md) — стили, tokens, contracts.
-- [Форматирование кода](./docs/client/code/rules/codeFormatting.md) — клиентские команды и особенности.
+- [Форматирование кода](./docs/client/code/rules/codeFormatting.md) — особенности Vue и CSS.
+- [Проверка кода](./docs/client/code/rules/codeVerification.md) — команды клиента.
 
 ### Плагины клиента
 

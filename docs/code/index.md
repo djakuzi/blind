@@ -5,4 +5,5 @@
 ## Правила
 
 - [Code Style](./rules/codeStyle.md) — именование, типы, импорты и общие соглашения TypeScript.
-- [Форматирование и проверки](./rules/codeFormatting.md) — общая конфигурация инструментов и проверка Game и Engine.
+- [Форматирование кода](./rules/codeFormatting.md) — общие соглашения Prettier.
+- [Проверка кода](./rules/codeVerification.md) — требования, инструменты и проверки модулей.

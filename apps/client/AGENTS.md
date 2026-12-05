@@ -33,7 +33,8 @@
 | соглашения Vue и клиента | `docs/client/code/rules/codeStyle.md` |
 | props Vue-компонентов | `docs/client/code/rules/componentProps.md` |
 | CSS, tokens, contracts, safe area, responsive | `docs/client/code/rules/cssStyle.md` |
-| форматирование | `docs/client/code/rules/codeFormatting.md` |
+| форматирование | `docs/client/code/rules/codeFormatting.md`, `docs/code/rules/codeFormatting.md` |
+| проверки и исправления кода клиента | `docs/client/code/rules/codeVerification.md` |
 | масштаб UI, единицы размеров | `docs/client/interface/sections/ui-scale.md` |
 | тексты UI, переводы, языки, aria-тексты, `Intl` | `docs/client/interface/sections/localization.md` |
 | звук из UI, `useAudio`, prop `sound` | `docs/client/interface/index.md` и `docs/client/audio` |
