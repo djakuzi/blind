@@ -31,6 +31,7 @@ const readingOrder = [
   'docs/client/architecture/sections/core-flow',
   'docs/client/architecture/sections/input-flow',
   'docs/client/architecture/sections/game-flow',
+  'docs/client/architecture/sections/match-flow',
   // Code, interface, audio and platform rules.
   'docs/client/code/rules/codeStyle',
   'docs/client/code/rules/componentProps',

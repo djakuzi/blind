@@ -9,7 +9,15 @@
 
 ## Слои
 
-app, core, game, generators, plugins, setup, styles, stores.
+| Часть | Назначение |
+|---|---|
+| `src/app` | интерфейс и прикладные сценарии |
+| `src/core` | инфраструктура, Input, платформенные инструменты |
+| `src/game` | игровая симуляция; реализация в начале разработки |
+| `src/engine` | технические механизмы игры; реализация в начале разработки |
+| Match (планируется) | организация и синхронизация сетевого матча |
+
+`src/assets`, `src/config`, `src/App.vue` и `src/main.ts` — ресурсы, конфигурация и точки входа, а не отдельные архитектурные слои. Плагины, скрипты и генераторы описаны в соответствующих разделах документации.
 
 ## Где брать информацию
 
@@ -20,7 +28,9 @@ app, core, game, generators, plugins, setup, styles, stores.
 | `src/core`, platform runtime/tool, `media`, SDK-обёртки | `docs/client/architecture/sections/core-flow.md` |
 | Input, действия, контексты, слои, фокус | `docs/client/architecture/sections/input-flow.md` |
 | концепция Blind и текущее состояние игры | `docs/client/game/index.md` |
-| игровая логика, состояние, рендер | `docs/client/architecture/sections/game-flow.md` |
+| правила боя, персонажи, режимы | `docs/client/game/sections/gameplay.md` |
+| Game, Engine, симуляция, состояние, физика, рендер | `docs/client/architecture/sections/game-flow.md` |
+| Match, клиент и сервер, сетевой протокол, синхронизация | `docs/client/architecture/sections/match-flow.md` |
 | именование, общий code style | `docs/client/code/rules/codeStyle.md` |
 | props Vue-компонентов | `docs/client/code/rules/componentProps.md` |
 | CSS, tokens, contracts, safe area, responsive | `docs/client/code/rules/cssStyle.md` |
@@ -38,6 +48,7 @@ app, core, game, generators, plugins, setup, styles, stores.
 ## Правила клиента
 
 1. `src/core/platform/runtime` не зависит от `src/core/platform/tool`. Реализация инструмента — в его Tool, runtime — только инфраструктура среды.
+2. Game и Engine не зависят от сети, UI, физического ввода и платформенных SDK. Match использует Game, не дублируя правила боя. Границы и открытые вопросы определены в документах архитектуры.
 
 ## Skills
 
@@ -50,4 +61,5 @@ app, core, game, generators, plugins, setup, styles, stores.
 | аудит и доводка готового интерфейса | `visual-review` |
 | анимации и переходы | `ui-animation` |
 | Web, Capacitor, Electron, platform Tools | `platform-bridge` |
-| механики и архитектура игры | `game-design`, `game-architecture` (заготовки) |
+| механики, персонажи, правила боя и баланс | `game-design` |
+| Game, Engine, Match, симуляция, рендеринг и сетевой протокол | `game-architecture` |
