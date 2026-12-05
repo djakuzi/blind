@@ -14,7 +14,7 @@
 - `currentColor` в иконках проекта не используется: цвет зашит в файл, тему выбирает `MediaIcons` по `resolvedThemeMode`.
 - После добавления, удаления, переименования или переноса — `npm run app:generate:icons-assets`. `src/core/media/icons/const.ts` и `type.ts` — generated, руками не править.
 - В UI: `AppIcon` (`src/app/shared/components/elements/media/AppIcon.vue`) → `MediaIcons.getIcon(group, icon, theme)`. Прямой импорт `ICONS_ASSETS` в UI запрещён.
-- Подробно: `docs/client/generators/sections/generate-icons.md`.
+- Подробно: `docs/apps/client/generators/sections/generate-icons.md`.
 
 ## Inline-вставка и id
 

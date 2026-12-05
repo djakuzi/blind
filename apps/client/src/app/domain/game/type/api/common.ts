@@ -1,5 +1,5 @@
 import type { tKeyTypeConnection } from '@/app/shared/constants/game/typeConnection.conts';
-import type { tGameModeKey } from '@/game/types/gameMode.types';
+import type { tGameModeKey } from '@blind/game';
 
 export interface iApiThemeMedia {
   dark: string;

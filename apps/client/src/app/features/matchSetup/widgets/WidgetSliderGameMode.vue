@@ -4,7 +4,7 @@ import type { Locale } from '@/app/shared/types/locale';
 import UiCardGameMode from '@/app/features/matchSetup/ui/UiCardGameMode.vue';
 import AppSlider from '@/app/shared/components/interaction/slider/AppSlider.vue';
 import { useGameModeStore } from '@/app/stores/gameMode/gameMode.store';
-import type { tGameModeKey } from '@/game/types/gameMode.types';
+import type { tGameModeKey } from '@blind/game';
 
 export interface iWidgetSliderGameModeSelection {
   key: 'mode';

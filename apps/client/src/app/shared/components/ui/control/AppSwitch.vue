@@ -117,7 +117,6 @@ useInputTarget(switchElement, inputAction, (event) => {
   border-radius: v-bind(switchBorderRadius);
   background: v-bind(switchInactiveColor);
   overflow: hidden;
-  cursor: var(--app-cursor-pointer);
   appearance: none;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -133,7 +132,6 @@ useInputTarget(switchElement, inputAction, (event) => {
 
   &.app-switch--disabled {
     opacity: 0.5;
-    cursor: var(--app-cursor-disabled);
   }
 
   &:not(.app-switch--disabled):focus {

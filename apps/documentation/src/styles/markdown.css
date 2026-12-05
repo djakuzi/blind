@@ -1,0 +1,233 @@
+/* Reading surface */
+.markdown {
+  --ifm-h1-font-size: clamp(1.85rem, 3.4vw, 2.4rem);
+  --ifm-h2-font-size: 1.45rem;
+  --ifm-h3-font-size: 1.15rem;
+  --ifm-leading: 1.15rem;
+  overflow-wrap: break-word;
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  letter-spacing: -0.035em;
+}
+
+.markdown h1 {
+  font-size: clamp(1.85rem, 3.4vw, 2.4rem);
+  margin-bottom: 1rem;
+  font-weight: 750;
+}
+
+.markdown h2 {
+  font-size: 1.45rem;
+  margin-top: 2.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--blind-border);
+}
+
+.markdown h3 {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.markdown a:not([class]) {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+.markdown a:not([class]):hover {
+  text-decoration-color: currentColor;
+}
+
+.markdown li + li {
+  margin-top: 0.35rem;
+}
+
+.markdown blockquote {
+  padding: 0.65rem 1rem;
+  border-inline-start: 2px solid var(--blind-accent);
+  background-color: var(--blind-surface);
+  color: var(--blind-muted);
+}
+
+.markdown blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown :not(pre) > code {
+  border: 1px solid var(--blind-border);
+  border-radius: 4px;
+  padding: 0.1em 0.3em;
+  font-size: 0.85em;
+}
+
+.markdown pre,
+.markdown table {
+  overflow-wrap: normal;
+}
+
+.markdown table {
+  font-size: 0.875rem;
+}
+
+.markdown table th,
+.markdown table td {
+  border: 0;
+  border-bottom: 1px solid var(--blind-border);
+  padding: 0.65rem 0.85rem;
+  text-align: start;
+  vertical-align: top;
+}
+
+.markdown table tr {
+  border: 0;
+}
+
+.markdown table th {
+  background-color: var(--blind-surface);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.theme-code-block {
+  overflow: hidden;
+  border: 1px solid var(--blind-border);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.theme-code-block pre {
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.theme-code-block button {
+  border: 1px solid var(--blind-border);
+  border-radius: 5px;
+  box-shadow: none;
+}
+
+.theme-admonition {
+  border: 1px solid var(--blind-border);
+  border-inline-start: 3px solid var(--ifm-alert-border-color);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.markdown .blind-app-version {
+  display: table;
+  margin-block: 0 1.25rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--blind-border);
+  border-radius: 4px;
+  color: var(--blind-muted);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.theme-doc-markdown table {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.theme-doc-markdown table tr:nth-child(2n) { background: transparent; }
+.theme-doc-markdown table th { white-space: nowrap; }
+.theme-code-block [class*='codeBlockTitle_'] {
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid var(--blind-border);
+  background: var(--blind-surface);
+  color: var(--blind-muted);
+  font: 0.75rem / 1.4 var(--ifm-font-family-monospace);
+}
+.theme-code-block [class*='buttonGroup_'] button {
+  opacity: 1;
+  min-height: 28px;
+}
+.theme-code-block:has([class*='codeBlockTitle_']) [class*='buttonGroup_'] { top: -2rem; right: 0.5rem; }
+.theme-code-block:hover [class*='buttonGroup_'] button { opacity: 1; }
+.theme-code-block pre { padding-inline-end: 3rem; scrollbar-width: thin; }
+.thin-scrollbar, .theme-doc-markdown pre { scrollbar-width: thin; scrollbar-color: var(--blind-border) transparent; }
+
+@media (max-width: 600px) {
+  .theme-doc-markdown table, .theme-code-block { border-radius: 6px; }
+  .theme-doc-markdown table {
+    border: 1px solid var(--blind-border);
+    background:
+      linear-gradient(to right, var(--ifm-background-color) 35%, transparent) left / 2rem 100% local no-repeat,
+      linear-gradient(to left, var(--ifm-background-color) 35%, transparent) right / 2rem 100% local no-repeat,
+      radial-gradient(farthest-side at 0 50%, var(--blind-border), transparent) left / 0.75rem 100% scroll no-repeat,
+      radial-gradient(farthest-side at 100% 50%, var(--blind-border), transparent) right / 0.75rem 100% scroll no-repeat;
+  }
+  .theme-doc-markdown table th, .theme-doc-markdown table td { padding: 0.5rem 0.65rem; }
+  .markdown h2 { margin-top: 1.9rem; }
+}
+
+/* Repository overview */
+.markdown .blind-readme-logo {
+  margin-block: 1.25rem;
+}
+.markdown .blind-readme-logo img {
+  width: min(100%, 300px);
+  height: auto;
+  display: block;
+}
+.markdown .blind-readme-logo img[alt="Blind — тёмная тема"],
+[data-theme='dark'] .markdown .blind-readme-logo img[alt="Blind — светлая тема"] {
+  display: none;
+}
+[data-theme='dark'] .markdown .blind-readme-logo img[alt="Blind — тёмная тема"] {
+  display: block;
+}
+
+/* Section overviews and document utilities */
+.markdown .blind-overview-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0.85rem;
+  padding: 0;
+  list-style: none;
+}
+.markdown .blind-overview-cards > li {
+  position: relative;
+  margin: 0;
+  padding: 1.1rem;
+  border: 1px solid var(--blind-border);
+  border-radius: 8px;
+  background: var(--ifm-background-surface-color);
+  color: var(--blind-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.markdown .blind-overview-cards > li:has(a:hover) { border-color: var(--ifm-color-primary); }
+.markdown .blind-overview-cards > li > a:first-child,
+.markdown .blind-overview-cards > li > p:first-child > a:first-child {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--ifm-font-color-base);
+  font-size: 1rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.markdown .blind-overview-cards > li > p:last-child { margin-bottom: 0; }
+.markdown .blind-overview-cards > li a:hover { color: var(--ifm-color-primary); }
+a[class*='cardContainer_'] {
+  border: 1px solid var(--blind-border);
+  border-radius: 8px;
+  background: var(--ifm-background-surface-color);
+  box-shadow: none;
+}
+a[class*='cardContainer_']:hover { border-color: var(--ifm-color-primary); box-shadow: none; }
+.markdown .blind-document-info {
+  margin-top: 2rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--blind-border);
+  border-radius: 6px;
+  color: var(--blind-muted);
+  font-size: 0.78rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.blind-copy-markdown { cursor: pointer; }

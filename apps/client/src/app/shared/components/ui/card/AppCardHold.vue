@@ -5,15 +5,15 @@ import type { PropsSizeVariant } from '@/app/shared/types/props/size.props';
 import { computed } from 'vue';
 import AppCard from '@/app/shared/components/elements/card/AppCard.vue';
 import type { PropsAppCard } from '@/app/shared/components/elements/card/AppCard.vue';
-import AppBloodFill from '@/app/shared/components/effects/fill/AppBloodFill.vue';
-import type { PropsAppBloodFill } from '@/app/shared/components/effects/fill/AppBloodFill.vue';
+import AppLiquidFill from '@/app/shared/components/effects/fill/AppLiquidFill.vue';
+import type { PropsAppLiquidFill } from '@/app/shared/components/effects/fill/AppLiquidFill.vue';
 import AppHoldAction from '@/app/shared/components/interaction/hold/AppHoldAction.vue';
 import type { PropsAppHoldAction } from '@/app/shared/components/interaction/hold/AppHoldAction.vue';
 
 export interface PropsAppCardHold extends PropsWidth, PropsSizeVariant, PropsDisabled {
   optionsCard?: Omit<PropsAppCard, 'width' | 'maxWidth' | 'size'>;
   optionsHold?: Omit<PropsAppHoldAction, 'width' | 'maxWidth' | 'disabled'>;
-  optionsBloodFill?: Omit<PropsAppBloodFill, 'isActive' | 'progressRatio'>;
+  optionsLiquidFill?: Omit<PropsAppLiquidFill, 'isActive' | 'progressRatio'>;
 }
 
 const props = withDefaults(defineProps<PropsAppCardHold>(), {
@@ -23,7 +23,7 @@ const props = withDefaults(defineProps<PropsAppCardHold>(), {
   disabled: false,
   optionsCard: undefined,
   optionsHold: undefined,
-  optionsBloodFill: undefined,
+  optionsLiquidFill: undefined,
 });
 
 const cardProps = computed<NonNullable<PropsAppCardHold['optionsCard']>>(() => ({
@@ -34,12 +34,6 @@ const cardProps = computed<NonNullable<PropsAppCardHold['optionsCard']>>(() => (
 const holdProps = computed<NonNullable<PropsAppCardHold['optionsHold']>>(() => ({
   ...props.optionsHold,
   holdStartDelay: props.optionsHold?.holdStartDelay ?? 40,
-}));
-
-const bloodFillProps = computed<NonNullable<PropsAppCardHold['optionsBloodFill']>>(() => ({
-  ...props.optionsBloodFill,
-  waveHeight: props.optionsBloodFill?.waveHeight ?? 'clamp(3.5rem, 12%, 6rem)',
-  waveLengthScale: props.optionsBloodFill?.waveLengthScale ?? 1.3,
 }));
 
 const emit = defineEmits<{
@@ -58,7 +52,6 @@ function handleComplete() {
         v-bind="cardProps"
         class="app-card-hold"
         :class="{
-          'app-card-hold--disabled': disabled,
           'app-card-hold--holding': isHolding,
           'app-card-hold--complete': isComplete,
         }"
@@ -66,7 +59,9 @@ function handleComplete() {
         width="100%"
         max-width="100%"
       >
-        <AppBloodFill v-bind="bloodFillProps" :is-active="isProgressActive" />
+        <slot name="fill">
+          <AppLiquidFill v-bind="optionsLiquidFill" :is-active="isProgressActive" />
+        </slot>
 
         <div class="app-card-hold__content">
           <slot :is-holding="isHolding" :is-complete="isComplete" />
@@ -81,7 +76,6 @@ function handleComplete() {
 <style scoped>
 .app-card-hold {
   position: relative;
-  cursor: var(--app-cursor-pointer);
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -92,9 +86,5 @@ function handleComplete() {
   z-index: 1;
   width: 100%;
   min-width: 0;
-}
-
-.app-card-hold--disabled {
-  cursor: var(--app-cursor-disabled);
 }
 </style>

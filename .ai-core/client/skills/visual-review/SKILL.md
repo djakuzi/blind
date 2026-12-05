@@ -35,10 +35,10 @@ A делается раньше B, чтобы цифры и найденные �
 
 ## Опора на проект
 
-- `docs/client/code/rules/cssStyle.md` — tokens, safe area через `--app-safe-area-*`, темы через semantic tokens и `light-dark()`, responsive через CSS.
-- `docs/client/interface/sections/ui-scale.md` — единый масштаб через `rem`, reference `2560 × 1318`.
-- `docs/client/interface/sections/localization.md` — весь видимый текст и accessibility labels через Locale.
-- `docs/client/architecture/sections/app-flow.md` — где должен жить найденный UI-код (shared / features / view / layouts / overlay).
+- `docs/apps/client/code/rules/cssStyle.md` — tokens, safe area через `--app-safe-area-*`, темы через semantic tokens и `light-dark()`, responsive через CSS.
+- `docs/apps/client/interface/sections/ui-scale.md` — единый масштаб через `rem`, reference `2560 × 1318`.
+- `docs/apps/client/interface/sections/localization.md` — весь видимый текст и accessibility labels через Locale.
+- `docs/apps/client/architecture/sections/app-flow.md` — где должен жить найденный UI-код (shared / features / view / layouts / overlay).
 - Палитра — `src/app/shared/styles/tokens/colors.css`, motion — `tokens/motion.css`.
 
 Если находка противоречит документации проекта — правило проекта важнее общего web-совета. Если сама документация расходится с кодом — отметь расхождение, не выбирай молча.

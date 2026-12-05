@@ -2,6 +2,24 @@ version: 2
 
 updates:
   - package-ecosystem: npm
+    directory: "/"
+    target-branch: development
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Europe/Helsinki
+    open-pull-requests-limit: 5
+    versioning-strategy: increase-if-necessary
+    commit-message:
+      prefix: deps
+    groups:
+      tooling-minor-patch:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: npm
     directory: "/apps/client"
     target-branch: development
     schedule:
@@ -21,6 +39,30 @@ updates:
           - patch
       development-minor-patch:
         dependency-type: development
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: npm
+    directory: "/apps/documentation"
+    target-branch: development
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Europe/Helsinki
+    open-pull-requests-limit: 5
+    versioning-strategy: increase-if-necessary
+    commit-message:
+      prefix: deps
+    groups:
+      docusaurus:
+        patterns:
+          - "@docusaurus/*"
+        update-types:
+          - minor
+          - patch
+      documentation-minor-patch:
         update-types:
           - minor
           - patch

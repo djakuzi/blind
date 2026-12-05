@@ -3,7 +3,7 @@
     "blind-local": {
       "source": {
         "source": "directory",
-        "path": "./.ai-core"
+        "path": "../../.ai-core"
       }
     }
   },

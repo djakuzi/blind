@@ -8,6 +8,8 @@
     }
   },
   "enabledPlugins": {
-    "blind-client@blind-local": true
+    "blind-client@blind-local": true,
+    "blind-game@blind-local": true,
+    "blind-engine@blind-local": true
   }
 }

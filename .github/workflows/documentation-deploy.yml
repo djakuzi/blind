@@ -9,6 +9,8 @@ on:
       - 'docs/**'
       - 'apps/documentation/**'
       - 'apps/client/AGENTS.md'
+      - 'game/AGENTS.md'
+      - 'engine/AGENTS.md'
       - 'apps/client/package.json'
       - 'AGENTS.md'
       - 'README.md'
@@ -91,7 +93,7 @@ jobs:
 
       - name: Upload Pages artifact
         if: steps.sources.outputs.ready == 'true'
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
@@ -109,4 +111,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

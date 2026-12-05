@@ -37,7 +37,7 @@ Experimental (набросок) → Proposed (предложено) → Approved
 
 Перед работой с файлами прочитай `references/project-assets.md`. Главное:
 
-- Иконки — `src/assets/icons/<group>/<name>-dark.svg` и `<name>-light.svg`. Цвет зашит в файл, `currentColor` не используется. После добавления/переименования — `npm run app:generate:icons-assets`. Generated `src/core/media/icons/const.ts` и `type.ts` руками не править (`docs/client/generators/sections/generate-icons.md`).
+- Иконки — `src/assets/icons/<group>/<name>-dark.svg` и `<name>-light.svg`. Цвет зашит в файл, `currentColor` не используется. После добавления/переименования — `npm run app:generate:icons-assets`. Generated `src/core/media/icons/const.ts` и `type.ts` руками не править (`docs/apps/client/generators/sections/generate-icons.md`).
 - В UI иконки выводятся через `AppIcon` / `MediaIcons` и вставляются inline — все `id` внутри SVG должны быть уникальными с префиксом.
 - Курсоры — `src/app/shared/styles/cursor/`, hotspot задаётся в `tokens/cursors.css`.
 

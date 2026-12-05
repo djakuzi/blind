@@ -30,6 +30,8 @@ defineSlots<{
 const context = inject(FILL_CONTEXT, null);
 
 const element = ref<HTMLElement | null>(null);
+const leftRatio = ref(0);
+const rightRatio = ref(1);
 const topRatio = ref(0);
 const bottomRatio = ref(1);
 const isMeasured = ref(false);
@@ -37,6 +39,7 @@ const isMeasured = ref(false);
 let resizeObserver: ResizeObserver | undefined;
 
 const normalizedThreshold = computed(() => Math.min(1, Math.max(0, props.threshold)));
+const SAMPLE_OFFSETS = [1 / 6, 1 / 2, 5 / 6];
 
 const coverageRatio = computed(() => {
   if (!isMeasured.value) {
@@ -44,6 +47,21 @@ const coverageRatio = computed(() => {
   }
 
   const progress = context?.progressRatio.value ?? 0;
+  const sampleCoverage = context?.sampleCoverage.value;
+  if (sampleCoverage) {
+    const width = rightRatio.value - leftRatio.value;
+    const height = bottomRatio.value - topRatio.value;
+    let covered = 0;
+
+    for (const column of SAMPLE_OFFSETS) {
+      for (const row of SAMPLE_OFFSETS) {
+        covered += sampleCoverage(leftRatio.value + width * column, topRatio.value + height * row, progress);
+      }
+    }
+
+    return covered / SAMPLE_OFFSETS.length ** 2;
+  }
+
   const fillTop = 1 - progress;
   const height = bottomRatio.value - topRatio.value;
 
@@ -82,10 +100,12 @@ function updatePosition() {
   const rootRect = root.getBoundingClientRect();
   const targetRect = target.getBoundingClientRect();
 
-  if (rootRect.height <= 0 || targetRect.height <= 0) {
+  if (rootRect.width <= 0 || rootRect.height <= 0 || targetRect.width <= 0 || targetRect.height <= 0) {
     return;
   }
 
+  leftRatio.value = Math.min(1, Math.max(0, (targetRect.left - rootRect.left) / rootRect.width));
+  rightRatio.value = Math.min(1, Math.max(0, (targetRect.right - rootRect.left) / rootRect.width));
   topRatio.value = Math.min(1, Math.max(0, (targetRect.top - rootRect.top) / rootRect.height));
   bottomRatio.value = Math.min(1, Math.max(0, (targetRect.bottom - rootRect.top) / rootRect.height));
   isMeasured.value = true;
@@ -152,5 +172,11 @@ onBeforeUnmount(stopObserving);
 <style scoped>
 .app-fill-aware {
   transition: color var(--cp-fill-aware-transition-duration) ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-fill-aware {
+    transition: none;
+  }
 }
 </style>

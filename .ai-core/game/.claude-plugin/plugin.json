@@ -1,0 +1,9 @@
+{
+  "name": "blind-game",
+  "displayName": "Blind Game Skills",
+  "version": "0.1.3",
+  "description": "Skills Game модуля Blind: геймдизайн, правила боя, игровая симуляция, состояние и публичный API.",
+  "author": {
+    "name": "djakuzi"
+  }
+}

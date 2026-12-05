@@ -6,6 +6,7 @@ import type { PropsInput } from '@/app/shared/types/props/input.props';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useResizeObserver } from '@/app/shared/composables/dom/useResizeObserver';
 import { useSelectionFeedback } from '@/app/shared/composables/interaction/useSelectionFeedback';
+import { useAppCursor } from '@/app/shared/composables/interaction/useAppCursor';
 import { useInputOptions } from '@/app/shared/composables/input/useInputOptions';
 import { useInputTarget } from '@/app/shared/composables/input/useInputTarget';
 import { UI_INPUT_ACTION } from '@/app/shared/constants/input/uiInput.const';
@@ -65,6 +66,7 @@ const props = withDefaults(defineProps<PropsAppSlider>(), {
 
 const { triggerSelectionFeedback } = useSelectionFeedback(props);
 const { inputFocus } = useInputOptions(props);
+const cursor = useAppCursor();
 
 const emit = defineEmits<{
   'update:modelValue': [value: number];
@@ -98,17 +100,18 @@ const SIZE_MAP: Record<
 };
 
 const DRAG_START_THRESHOLD = 12;
+const DRAG_SWITCH_THRESHOLD = 20;
 
 const viewportElement = ref<HTMLElement | null>(null);
 const trackElement = ref<HTMLElement | null>(null);
 const trackTranslate = ref(0);
 const dragOffset = ref(0);
-const activeItemWidth = ref(0);
 const isDragging = ref(false);
 
 let activePointerId: number | null = null;
 let pointerStartX = 0;
 let pointerMoved = false;
+let pendingDragStep = 0;
 const dragFrame = LibScheduler.createAnimationFrame();
 const positionFrame = LibScheduler.createAnimationFrame();
 const wheelResetTimer = LibScheduler.createTimeout();
@@ -196,11 +199,8 @@ async function updateTrackPosition() {
 
     if (!viewport || !activeItem) {
       trackTranslate.value = 0;
-      activeItemWidth.value = 0;
       return;
     }
-
-    activeItemWidth.value = activeItem.offsetWidth;
 
     const itemCenter = activeItem.offsetLeft + activeItem.offsetWidth / 2;
     const viewportCenter = viewport.clientWidth / 2;
@@ -248,9 +248,11 @@ function releaseSliderPointer(pointerId: number) {
 
 function resetPointerState() {
   dragFrame.cancel();
+  cursor.release();
 
   activePointerId = null;
   pointerStartX = 0;
+  pendingDragStep = 0;
   isDragging.value = false;
   dragOffset.value = 0;
 }
@@ -269,21 +271,35 @@ function handlePointerDown(event: iPointerInputEvent) {
   pointerMoved = false;
 }
 
+function resolveDragStep(offset: number) {
+  return Math.abs(offset) >= DRAG_SWITCH_THRESHOLD ? -Math.sign(offset) : 0;
+}
+
 function handlePointerMove(event: iPointerInputEvent) {
   if (event.pointerId !== activePointerId) {
     return;
   }
 
   const offset = event.position.x - pointerStartX;
+  const distance = Math.abs(offset);
+  const step = resolveDragStep(offset);
+  // Keep the crossed threshold unless the pointer moves back into the starting area.
+  if (step !== 0 || distance < DRAG_START_THRESHOLD) {
+    pendingDragStep = step;
+  }
 
   if (!isDragging.value) {
-    if (Math.abs(offset) < DRAG_START_THRESHOLD) {
+    if (distance < DRAG_START_THRESHOLD) {
       return;
     }
 
     isDragging.value = true;
     pointerMoved = true;
     captureSliderPointer(event.pointerId);
+    const viewport = viewportElement.value;
+    if (viewport && (event.source === 'mouse' || event.source === 'pen')) {
+      cursor.claim({ gesture: 'drag', pointerId: event.pointerId, target: viewport });
+    }
   }
 
   updateDragOffset(offset);
@@ -294,25 +310,15 @@ function handlePointerUp(event: iPointerInputEvent) {
     return;
   }
 
-  if (!isDragging.value) {
-    resetPointerState();
-    return;
-  }
-
   const offset = event.position.x - pointerStartX;
-  const threshold = LibNumber.clamp(activeItemWidth.value * 0.18, 40, 96);
-
-  let nextIndex = activeIndex.value;
-
-  if (offset <= -threshold) {
-    nextIndex++;
-  } else if (offset >= threshold) {
-    nextIndex--;
-  }
+  const step = resolveDragStep(offset) || pendingDragStep;
 
   releaseSliderPointer(event.pointerId);
   resetPointerState();
-  setActiveIndex(nextIndex);
+  if (step !== 0) {
+    pointerMoved = true;
+    setActiveIndex(activeIndex.value + step);
+  }
 }
 
 function handlePointerCancel(event: iPointerInputEvent) {
@@ -420,6 +426,17 @@ watch(
   },
 );
 
+watch(
+  () => props.disabled || props.count <= 1,
+  (unavailable) => {
+    if (unavailable && activePointerId !== null) {
+      releaseSliderPointer(activePointerId);
+      resetPointerState();
+    }
+  },
+  { flush: 'sync' },
+);
+
 useResizeObserver([viewportElement, trackElement], () => {
   updateTrackPosition();
 });
@@ -439,7 +456,6 @@ onBeforeUnmount(() => {
   <div
     class="app-slider app-focus-reveal-scope"
     :class="{
-      'app-slider--disabled': disabled,
       'app-slider--dragging': isDragging,
     }"
     role="region"
@@ -451,6 +467,7 @@ onBeforeUnmount(() => {
         [Input.Attributes.NavigationOwn]: inputFocus && !disabled ? Input.Navigation.Horizontal : null,
       }"
       class="app-slider__viewport"
+      :data-cursor="disabled ? 'disabled' : count > 1 ? 'grab' : 'default'"
       @click.capture="handleClickCapture"
       @keydown.left.prevent
       @keydown.right.prevent
@@ -501,7 +518,6 @@ onBeforeUnmount(() => {
 .app-slider__viewport {
   width: 100%;
   min-width: 0;
-  cursor: var(--app-cursor-grab);
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -590,19 +606,9 @@ onBeforeUnmount(() => {
 }
 
 .app-slider--dragging {
-  .app-slider__viewport {
-    cursor: var(--app-cursor-grabbing);
-  }
-
   .app-slider__track {
     will-change: transform;
     transition: none;
-  }
-}
-
-.app-slider--disabled {
-  .app-slider__viewport {
-    cursor: var(--app-cursor-disabled);
   }
 }
 

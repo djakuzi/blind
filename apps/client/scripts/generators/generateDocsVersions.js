@@ -1,76 +1,79 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const PACKAGE_JSON_PATH = path.resolve('package.json');
+const ROOT = fileURLToPath(new URL('../../../../', import.meta.url));
+const PACKAGE_JSON_PATH = path.join(ROOT, 'apps/client/package.json');
+const TOOLING_PACKAGE_JSON_PATH = path.join(ROOT, 'package.json');
 
 const MARKERS = [
   {
-    filePath: path.resolve('../../docs/client/architecture/sections/stack.md'),
+    filePath: path.join(ROOT, 'docs/apps/client/architecture/sections/stack.md'),
     marker: 'stack-vue',
     value: (packageJson) => `Vue ${toMinorVersion(packageJson.dependencies.vue)}`,
   },
   {
-    filePath: path.resolve('../../docs/client/architecture/sections/stack.md'),
+    filePath: path.join(ROOT, 'docs/apps/client/architecture/sections/stack.md'),
     marker: 'stack-typescript',
     value: (packageJson) => `TypeScript ${toMinorVersion(packageJson.devDependencies.typescript)}`,
   },
   {
-    filePath: path.resolve('../../docs/client/architecture/sections/stack.md'),
+    filePath: path.join(ROOT, 'docs/apps/client/architecture/sections/stack.md'),
     marker: 'stack-vite',
     value: (packageJson) => `Vite ${toMinorVersion(packageJson.devDependencies.vite)}`,
   },
   {
-    filePath: path.resolve('../../docs/client/architecture/sections/stack.md'),
+    filePath: path.join(ROOT, 'docs/apps/client/architecture/sections/stack.md'),
     marker: 'stack-pinia',
     value: (packageJson) => `Pinia ${toMinorVersion(packageJson.dependencies.pinia)}`,
   },
   {
-    filePath: path.resolve('../../docs/client/architecture/sections/stack.md'),
+    filePath: path.join(ROOT, 'docs/apps/client/architecture/sections/stack.md'),
     marker: 'stack-vue-router',
     value: (packageJson) => `Vue Router ${toMajorVersion(packageJson.dependencies['vue-router'])}`,
   },
   {
-    filePath: path.resolve('../../docs/client/architecture/sections/stack.md'),
+    filePath: path.join(ROOT, 'docs/apps/client/architecture/sections/stack.md'),
     marker: 'stack-eslint',
-    value: (packageJson) => `ESLint ${toMajorVersion(packageJson.devDependencies.eslint)}`,
+    value: (_packageJson, toolingPackageJson) => `ESLint ${toMajorVersion(toolingPackageJson.devDependencies.eslint)}`,
   },
   {
-    filePath: path.resolve('../../docs/client/architecture/sections/stack.md'),
+    filePath: path.join(ROOT, 'docs/apps/client/architecture/sections/stack.md'),
     marker: 'stack-plugin-vue',
     value: (packageJson) => `@vitejs/plugin-vue ${toMajorVersion(packageJson.devDependencies['@vitejs/plugin-vue'])}`,
   },
   {
-    filePath: path.resolve('../../docs/client/architecture/sections/stack.md'),
+    filePath: path.join(ROOT, 'docs/apps/client/architecture/sections/stack.md'),
     marker: 'node-version',
     value: (packageJson) => packageJson.engines.node,
   },
   {
-    filePath: path.resolve('../../docs/client/projectSetup/index.md'),
+    filePath: path.join(ROOT, 'docs/apps/client/projectSetup/index.md'),
     marker: 'node-version',
     value: (packageJson) => packageJson.engines.node,
   },
   {
-    filePath: path.resolve('../../docs/client/projectSetup/index.md'),
+    filePath: path.join(ROOT, 'docs/apps/client/projectSetup/index.md'),
     marker: 'setup-vue',
     value: (packageJson) => `Vue ${normalizeVersion(packageJson.dependencies.vue)}`,
   },
   {
-    filePath: path.resolve('../../docs/client/projectSetup/index.md'),
+    filePath: path.join(ROOT, 'docs/apps/client/projectSetup/index.md'),
     marker: 'setup-capacitor',
     value: (packageJson) => `Capacitor ${normalizeVersion(packageJson.dependencies['@capacitor/core'])}`,
   },
   {
-    filePath: path.resolve('../../docs/client/projectSetup/index.md'),
+    filePath: path.join(ROOT, 'docs/apps/client/projectSetup/index.md'),
     marker: 'setup-vite',
     value: (packageJson) => `Vite ${normalizeVersion(packageJson.devDependencies.vite)}`,
   },
   {
-    filePath: path.resolve('../../docs/client/projectSetup/index.md'),
+    filePath: path.join(ROOT, 'docs/apps/client/projectSetup/index.md'),
     marker: 'setup-pinia',
     value: (packageJson) => `Pinia ${normalizeVersion(packageJson.dependencies.pinia)}`,
   },
   {
-    filePath: path.resolve('../../docs/client/projectSetup/index.md'),
+    filePath: path.join(ROOT, 'docs/apps/client/projectSetup/index.md'),
     marker: 'setup-vue-router',
     value: (packageJson) => `vue-router ${normalizeVersion(packageJson.dependencies['vue-router'])}`,
   },
@@ -108,8 +111,9 @@ async function readPackageJson() {
   return JSON.parse(packageJsonRaw);
 }
 
-async function syncDocsVersions() {
+async function syncDocsVersions(check) {
   const packageJson = await readPackageJson();
+  const toolingPackageJson = JSON.parse(await readFile(TOOLING_PACKAGE_JSON_PATH, 'utf8'));
   const filePaths = [...new Set(MARKERS.map(({ filePath }) => filePath))];
   let updatedFilesCount = 0;
   let updatedMarkersCount = 0;
@@ -128,7 +132,7 @@ async function syncDocsVersions() {
         throw new Error(`В документе ${filePath} не найдена пара маркеров ${markerConfig.marker}`);
       }
 
-      const value = markerConfig.value(packageJson);
+      const value = markerConfig.value(packageJson, toolingPackageJson);
 
       nextSource = nextSource.replace(
         markerRegExp,
@@ -145,6 +149,13 @@ async function syncDocsVersions() {
     updatedMarkersCount += fileMarkersCount;
   }
 
+  if (check) {
+    for (const { filePath } of updates) console.error(`Outdated documentation: ${path.relative(ROOT, filePath)}`);
+    if (updates.length) process.exitCode = 1;
+    else console.log('Documentation versions are up to date.');
+    return;
+  }
+
   for (const { filePath, nextSource } of updates) {
     await writeFile(filePath, nextSource, 'utf8');
     updatedFilesCount += 1;
@@ -154,7 +165,13 @@ async function syncDocsVersions() {
   console.log(`Updated files: ${updatedFilesCount}`);
 }
 
-syncDocsVersions().catch((error) => {
-  console.error(error.message);
+const args = process.argv.slice(2);
+if (args.length && (args.length !== 1 || args[0] !== '--check')) {
+  console.error('Usage: generateDocsVersions.js [--check]');
   process.exitCode = 1;
-});
+} else {
+  syncDocsVersions(args.includes('--check')).catch((error) => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
+}

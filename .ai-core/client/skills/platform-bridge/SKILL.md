@@ -14,17 +14,17 @@ description: >
 
 ## Источник правил (читать перед изменениями)
 
-- `docs/client/architecture/sections/core-flow.md` — `adapter`, `runtime`, `tool`, границы зависимостей.
-- `docs/client/plugins/rules/capacitorPluginRule.md` — Capacitor plugins.
-- `docs/client/plugins/rules/electronPluginRule.md` — Electron plugins.
-- `docs/client/projectSetup/` — запуск и сборка Web, Android, iOS, Desktop.
-- `docs/client/plugins/` — описания конкретных plugins (если есть).
+- `docs/apps/client/architecture/sections/core-flow.md` — `adapter`, `runtime`, `tool`, границы зависимостей.
+- `docs/apps/client/plugins/rules/capacitorPluginRule.md` — Capacitor plugins.
+- `docs/apps/client/plugins/rules/electronPluginRule.md` — Electron plugins.
+- `docs/apps/client/projectSetup/` — запуск и сборка Web, Android, iOS, Desktop.
+- `docs/apps/client/plugins/` — описания конкретных plugins (если есть).
 
 Этот skill объясняет, **как** применять эти правила; при расхождении правила в `docs/` важнее, а расхождение надо назвать пользователю.
 
 ## Главные инварианты
 
-1. Прикладной код (`src/app`, будущий `src/game`) не импортирует `@capacitor/*`, `@capgo/*`, `@capawesome/*`, `electron` и не трогает `window.<bridgeKey>` — только публичный API Tool из `src/core/platform/tool/<name>`.
+1. App и платформенная интеграция Match обращаются к возможностям среды через публичный API Tool из `src/core/platform/tool/<name>`, не импортируя `@capacitor/*`, `@capgo/*`, `@capawesome/*`, `electron` и не обращаясь к `window.<bridgeKey>`. Game и Engine не зависят от платформенных Tools и SDK; правила симуляции и сетевого протокола описаны в `docs/game/sections/game-flow.md` и `docs/apps/client/architecture/sections/match-flow.md`.
 2. `runtime` не импортирует `tool`. `tool → runtime` — можно.
 3. Реализация инструмента — внутри его Tool (adapters, helpers, engines), не в `runtime`.
 4. Electron plugin — только то, что требует main process / privileged API. Он не дублирует Tool целиком.

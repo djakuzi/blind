@@ -1,6 +1,6 @@
 # Electron в Blind
 
-Правила — `docs/client/plugins/rules/electronPluginRule.md`. Запуск и сборка — `docs/client/projectSetup/sections/desktop.md`.
+Правила — `docs/apps/client/plugins/rules/electronPluginRule.md`. Запуск и сборка — `docs/apps/client/projectSetup/sections/desktop.md`.
 
 ## Как устроено
 

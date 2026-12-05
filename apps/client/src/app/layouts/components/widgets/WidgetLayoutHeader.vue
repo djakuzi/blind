@@ -80,12 +80,7 @@ function handleActionBeforeLeave(element: Element) {
       <div ref="actionArea" class="layout-header__action-area">
         <Transition name="layout-header-action-set" mode="out-in" @before-leave="deactivateLeavingGroup">
           <div v-if="actionsKey !== undefined" :key="actionsKey" class="layout-header__action-set">
-            <TransitionGroup
-              name="layout-header-action"
-              tag="div"
-              class="layout-header__actions"
-              @before-leave="handleActionBeforeLeave"
-            >
+            <TransitionGroup name="layout-header-action" tag="div" class="layout-header__actions" @before-leave="handleActionBeforeLeave">
               <div
                 v-for="action in actions"
                 :key="`action:${action.key}`"

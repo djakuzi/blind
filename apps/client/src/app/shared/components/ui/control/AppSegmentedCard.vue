@@ -199,6 +199,7 @@ const { setTarget } = useInputTargets<string>(inputAction, (value, event) => {
       type="button"
       role="radio"
       :aria-checked="isOptionSelected(option)"
+      :data-cursor="isOptionSelected(option) ? 'default' : undefined"
       :disabled="disabled || option.disabled"
       @keydown.space.prevent
     >
@@ -270,7 +271,6 @@ const { setTarget } = useInputTargets<string>(inputAction, (value, event) => {
   border-radius: v-bind(itemBorderRadius);
   background: var(--app-color-surface-primary);
   color: var(--app-color-text-primary);
-  cursor: var(--app-cursor-pointer);
   appearance: none;
   transition:
     background-color var(--app-motion-duration-base) var(--app-motion-ease-default),
@@ -281,7 +281,6 @@ const { setTarget } = useInputTargets<string>(inputAction, (value, event) => {
     border-color: var(--app-color-primary);
     background: var(--app-color-primary);
     color: var(--app-color-on-primary);
-    cursor: var(--app-cursor-default);
   }
 
   &:not(:disabled):not(.app-segmented-card__item--selected):focus {
@@ -291,7 +290,6 @@ const { setTarget } = useInputTargets<string>(inputAction, (value, event) => {
 
   &:disabled {
     color: var(--app-color-text-disabled);
-    cursor: var(--app-cursor-disabled);
   }
 }
 

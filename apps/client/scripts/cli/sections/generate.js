@@ -13,7 +13,7 @@ const GENERATORS = [
   {
     id: 'docs',
     script: 'app:generate:docs-versions',
-    outputs: ['../../docs/client/architecture/sections/stack.md', '../../docs/client/projectSetup/index.md'],
+    outputs: ['../../docs/apps/client/architecture/sections/stack.md', '../../docs/apps/client/projectSetup/index.md'],
   },
 ];
 
@@ -71,8 +71,12 @@ async function generateCheck(context) {
   const base = await mkdtemp(join(tmpdir(), 'blind-cli-generate-'));
   const temporary = join(base, 'apps', 'client');
   try {
+    const repositoryRoot = join(context.root, '..', '..');
     await mkdir(temporary, { recursive: true });
-    await cp(join(context.root, '..', '..', 'docs'), join(base, 'docs'), { recursive: true });
+    await cp(join(repositoryRoot, 'docs'), join(base, 'docs'), { recursive: true });
+    for (const file of ['package.json', 'prettier.config.mjs']) {
+      await cp(join(repositoryRoot, file), join(base, file));
+    }
     await cp(context.root, temporary, {
       recursive: true,
       filter: (path) => {
@@ -81,10 +85,13 @@ async function generateCheck(context) {
       },
     });
     try {
+      const linkType = process.platform === 'win32' ? 'junction' : 'dir';
+      await access(join(repositoryRoot, 'node_modules'));
       await access(join(context.root, 'node_modules'));
-      await symlink(join(context.root, 'node_modules'), join(temporary, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
+      await symlink(join(repositoryRoot, 'node_modules'), join(base, 'node_modules'), linkType);
+      await symlink(join(context.root, 'node_modules'), join(temporary, 'node_modules'), linkType);
     } catch {
-      printLine('Dependencies are missing. Run npm ci before checking generated files.');
+      printLine('Dependencies are missing. Run npm ci in the repository root and apps/client before checking generated files.');
       return 1;
     }
     for (const generator of GENERATORS) {

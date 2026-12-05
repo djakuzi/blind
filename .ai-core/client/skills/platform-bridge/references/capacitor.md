@@ -1,6 +1,6 @@
 # Capacitor в Blind
 
-Правила — `docs/client/plugins/rules/capacitorPluginRule.md`. Запуск — `docs/client/projectSetup/sections/android.md`, `ios.md`.
+Правила — `docs/apps/client/plugins/rules/capacitorPluginRule.md`. Запуск — `docs/apps/client/projectSetup/sections/android.md`, `ios.md`.
 
 ## Текущее состояние
 
@@ -48,4 +48,4 @@
 
 ## Окружение
 
-Требования к окружению — `docs/client/projectSetup/index.md`: Android собирается с Java 21 (`JavaVersion.VERSION_21` в `android/app/capacitor.build.gradle`), iOS использует SPM и открывается через `ios/App/App.xcodeproj`. Перед советом по версиям инструментов сверь с этими файлами; если они расходятся с документацией — сообщи пользователю, не исправляй `docs/` молча.
+Требования к окружению — `docs/apps/client/projectSetup/index.md`: Android собирается с Java 21 (`JavaVersion.VERSION_21` в `android/app/capacitor.build.gradle`), iOS использует SPM и открывается через `ios/App/App.xcodeproj`. Перед советом по версиям инструментов сверь с этими файлами; если они расходятся с документацией — сообщи пользователю, не исправляй `docs/` молча.

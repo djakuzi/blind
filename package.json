@@ -1,0 +1,34 @@
+{
+  "name": "blind-tooling",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
+  },
+  "scripts": {
+    "lint:client": "eslint apps/client",
+    "lint:client:fix": "eslint apps/client --fix",
+    "lint:engine": "eslint engine/src",
+    "lint:game": "eslint game/src",
+    "typecheck:engine": "tsc -p engine/tsconfig.json",
+    "typecheck:game": "tsc -p game/tsconfig.json",
+    "format:check:engine": "prettier --check \"engine/**/*.{ts,json}\"",
+    "format:check:game": "prettier --check \"game/**/*.{ts,json}\"",
+    "format:engine": "prettier --write \"engine/**/*.{ts,json}\"",
+    "format:game": "prettier --write \"game/**/*.{ts,json}\"",
+    "verify:engine": "npm run typecheck:engine && npm run lint:engine && npm run format:check:engine",
+    "verify:game": "npm run typecheck:game && npm run lint:game && npm run format:check:game"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.9.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-vue": "^10.10.0",
+    "globals": "^17.11.0",
+    "prettier": "^3.9.9",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.68.0",
+    "vue-eslint-parser": "^10.4.1"
+  }
+}

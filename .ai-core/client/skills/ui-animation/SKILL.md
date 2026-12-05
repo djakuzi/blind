@@ -39,14 +39,14 @@ Motion объясняет: что изменилось, откуда пришл�
 - Hover-эффекты — только в `@media (hover: hover) and (pointer: fine)`, как уже сделано в проекте.
 - Анимации прерываемы и не блокируют ввод. Длинный отклик ощущается как лаг.
 - Один сильный приём на экран лучше набора эффектов. Fade-and-slide на каждом блоке — шаблон.
-- Звук и haptic — часть того же события (`docs/client/audio/sections/ui-audio.md`, принцип Haptic-First): начало совпадает с визуальной реакцией.
+- Звук и haptic — часть того же события (`docs/apps/client/audio/sections/ui-audio.md`, принцип Haptic-First): начало совпадает с визуальной реакцией.
 
 ## Опора на проект
 
 - `src/app/shared/styles/tokens/motion.css` — длительности и easing.
-- `docs/client/code/rules/cssStyle.md` — технические значения анимации могут оставаться локальными, повторяемые — tokens.
-- `docs/client/interface/sections/ui-scale.md` — смещения в `rem`, чтобы движение масштабировалось вместе с UI.
-- `docs/client/audio/sections/ui-audio.md`, `docs/client/interface/index.md` — звук и haptic.
+- `docs/apps/client/code/rules/cssStyle.md` — технические значения анимации могут оставаться локальными, повторяемые — tokens.
+- `docs/apps/client/interface/sections/ui-scale.md` — смещения в `rem`, чтобы движение масштабировалось вместе с UI.
+- `docs/apps/client/audio/sections/ui-audio.md`, `docs/apps/client/interface/index.md` — звук и haptic.
 
 ## Связь с другими skills
 

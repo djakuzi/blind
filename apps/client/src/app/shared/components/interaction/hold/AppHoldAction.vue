@@ -2,12 +2,13 @@
 import type { PropsWidth } from '@/app/shared/types/props/dimensions.props';
 import type { PropsDisabled } from '@/app/shared/types/props/interaction.props';
 import type { PropsInput } from '@/app/shared/types/props/input.props';
-import { computed, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, provide, ref, watch } from 'vue';
 import { FILL_CONTEXT } from '@/app/shared/context/fill/fill.context';
 import { LibStyle } from '@/core/lib/style';
 import { Input } from '@/core/input';
 import { useInputOptions } from '@/app/shared/composables/input/useInputOptions';
 import { useInputTarget } from '@/app/shared/composables/input/useInputTarget';
+import { useAppCursor } from '@/app/shared/composables/interaction/useAppCursor';
 import type { iInputTargetEvent } from '@/core/input';
 
 import { useAudio } from '@/app/shared/composables/audio/useAudio';
@@ -59,6 +60,7 @@ const emit = defineEmits<{
 }>();
 
 const { play, loop, setLoopVolume, stop } = useAudio();
+const cursor = useAppCursor();
 
 const PROGRESS_SOUND_START_DELAY = 0;
 const PROGRESS_SOUND_START_VOLUME = 0.1;
@@ -116,19 +118,17 @@ provide(FILL_CONTEXT, {
   rootElement,
   progressRatio,
   isActive: isProgressActive,
+  isHolding,
+  sampleCoverage: ref(),
 });
 
 const holdActionStyle = computed(() => ({
   '--cp-hold-action-width': LibStyle.toSizeValue(props.width) ?? 'auto',
   '--cp-hold-action-max-width': LibStyle.toSizeValue(props.maxWidth) ?? 'none',
-  '--cp-hold-initial-progress-offset': `${100 - normalizedInitialProgress.value}%`,
 }));
 
 function setProgress(value: number) {
-  const nextProgress = LibNumber.clampFinite(value, 0, 100, 0);
-
-  progress.value = nextProgress;
-  rootElement.value?.style.setProperty('--cp-hold-progress-offset', `${100 - nextProgress}%`);
+  progress.value = LibNumber.clampFinite(value, 0, 100, 0);
 }
 
 setProgress(normalizedInitialProgress.value);
@@ -385,6 +385,7 @@ function releasePointerCapture() {
 
   activePointerId = undefined;
   activePointerTarget = undefined;
+  cursor.release();
 
   if (
     pointerId === undefined ||
@@ -448,6 +449,9 @@ function handleInput(event: iInputTargetEvent) {
         target.setPointerCapture(input.pointerId);
         activePointerId = input.pointerId;
         activePointerTarget = target;
+        if (input.source === 'mouse' || input.source === 'pen') {
+          cursor.claim({ gesture: 'hold', pointerId: input.pointerId, target });
+        }
       }
     }
     scheduleHold();
@@ -476,10 +480,6 @@ function handleLostPointerCapture(event: PointerEvent) {
   if (activePointerId === event.pointerId) resetHoldState();
 }
 
-onMounted(() => {
-  setProgress(progress.value);
-});
-
 onBeforeUnmount(() => {
   resetHoldState(true);
 });
@@ -494,6 +494,7 @@ onBeforeUnmount(() => {
     }"
     :tabindex="inputFocus && !disabled ? 0 : -1"
     class="app-hold-action"
+    :data-cursor="disabled ? 'disabled' : 'pointer'"
     :style="holdActionStyle"
     @lostpointercapture="handleLostPointerCapture"
     @keydown.space.prevent
@@ -505,8 +506,6 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .app-hold-action {
-  --cp-hold-progress-offset: var(--cp-hold-initial-progress-offset, 100%);
-
   display: inline-flex;
   width: var(--cp-hold-action-width);
   max-width: var(--cp-hold-action-max-width);

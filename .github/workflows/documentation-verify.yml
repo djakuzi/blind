@@ -6,6 +6,8 @@ on:
       - 'docs/**'
       - 'apps/documentation/**'
       - 'apps/client/AGENTS.md'
+      - 'game/AGENTS.md'
+      - 'engine/AGENTS.md'
       - 'apps/client/package.json'
       - 'AGENTS.md'
       - 'README.md'
@@ -75,3 +77,32 @@ jobs:
           path: ${{ runner.temp }}/documentation-preview
           if-no-files-found: error
           retention-days: 7
+
+  browser:
+    name: Documentation browser checks
+    needs: verify
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Download documentation preview
+        uses: actions/download-artifact@v4
+        with:
+          name: documentation-preview
+          path: ${{ runner.temp }}/blind-preview
+
+      - name: Install browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/blind-browser" --no-save --package-lock=false playwright@1.58.2
+          "$RUNNER_TEMP/blind-browser/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Check documentation interactions
+        env:
+          PREVIEW_DIR: ${{ runner.temp }}/blind-preview
+        run: NODE_PATH="$RUNNER_TEMP/blind-browser/node_modules" node apps/documentation/tests/browser.cjs
