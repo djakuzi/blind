@@ -29,5 +29,15 @@ jobs:
       - name: Install shared tooling
         run: npm ci
 
+      # Temporary bootstrap: remove after committing the generated lockfile.
+      - name: Generate Engine lockfile
+        working-directory: engine
+        run: |
+          npm install --package-lock-only --ignore-scripts
+          echo 'ENGINE_LOCK_BEGIN'
+          node -e "process.stdout.write(JSON.stringify(require('./package-lock.json')) + '\\n')"
+          echo 'ENGINE_LOCK_END'
+      - name: Install Engine dependencies
+        run: npm ci --prefix engine
       - name: Verify engine
         run: npm run verify:engine

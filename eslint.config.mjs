@@ -23,9 +23,9 @@ const headlessImports = [
   '**/apps/documentation/**',
 ];
 
-const headlessRules = (extra = []) => ({
+const headlessRules = (extra = [], allowThreeMath = false) => ({
   'no-restricted-globals': ['error', 'window', 'document', 'navigator', 'localStorage', 'sessionStorage', 'requestAnimationFrame', 'cancelAnimationFrame'],
-  'no-restricted-imports': ['error', { patterns: [{ group: [...headlessImports, ...extra], message: 'Headless simulation must use portable public APIs.' }] }],
+  'no-restricted-imports': ['error', { patterns: [{ group: [...headlessImports.filter((pattern) => !allowThreeMath || pattern !== 'three/*'), ...(allowThreeMath ? ['three/**', '!three/src', '!three/src/math', '!three/src/math/MathUtils.js', '!three/src/math/Vector2.js', '!three/src/math/Vector3.js'] : []), ...extra], message: 'Headless simulation must use portable public APIs.' }] }],
 });
 
 export default tseslint.config(
@@ -69,5 +69,9 @@ export default tseslint.config(
   {
     files: ['engine/src/**/*.ts'],
     rules: headlessRules(['@blind/game', '@blind/game/*', '**/game/src/**']),
+  },
+  {
+    files: ['engine/src/math/adapters/three.ts'],
+    rules: headlessRules(['@blind/game', '@blind/game/*', '**/game/src/**'], true),
   },
 );
