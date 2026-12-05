@@ -1,7 +1,7 @@
 {
   "name": "blind-engine",
   "displayName": "Blind Engine Skills",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Skills Engine модуля Blind: ECS, физика, математика, игровое время, рендеринг и headless-симуляция.",
   "author": {
     "name": "djakuzi"

@@ -20,16 +20,16 @@
 
 Корневой [package.json](../../../../package.json) и lock-файл содержат общие инструменты разработки. Установка — `npm ci` из корня, без npm Workspaces. Клиент и сайт документации сохраняют собственные зависимости и lock-файлы. TypeScript также остаётся в клиенте для самостоятельных сборок через vue-tsc.
 
-- [ESLint](../../../../eslint.config.mjs) — общий flat config с отдельными областями для Vue, Electron и headless Game/Engine.
-- [Prettier](../../../../prettier.config.mjs) — единое форматирование.
+- [ESLint](../../../../eslint.config.mjs) — базовые правила JavaScript и TypeScript. Специфичные правила добавляются при необходимости в одном конфиге на корень приложения или модуля; локальный конфиг явно подключает общую базу. [Client](../../../../apps/client/eslint.config.mjs) добавляет Vue и настройки окружения. Архитектурные границы проверяются при разработке и code review по документации и AGENTS, без специальных запретов импортов в ESLint.
+- [Prettier](../../../../prettier.config.mjs) — единое форматирование без локальных конфигов Client, Game и Engine.
 - [Базовый tsconfig](../../../../tsconfig.base.json) — общие параметры; модули определяют собственное окружение и точки входа. Headless использует ES2022 без DOM и глобальных Node-типов. При реализации рендерера его браузерный конфиг и отдельную точку входа необходимо выделить отдельно.
-- Engine использует Node.js test runner для проверки headless-совместимости; тесты поведения добавляются вместе с механизмами Math и ECS.
+- Отдельный тестовый runner для Game и Engine пока не настроен; тесты поведения добавляются при реализации игровых механизмов.
 
 ## CI
 
 | Workflow | Проверяет |
 |---|---|
-| [Engine / Verify](../../../../.github/workflows/engine-verify.yml) | Типы, ESLint, форматирование и headless-тест Engine |
+| [Engine / Verify](../../../../.github/workflows/engine-verify.yml) | Типы, ESLint, форматирование Engine |
 | [Game / Verify](../../../../.github/workflows/game-verify.yml) | Типы, ESLint, форматирование Game |
 | [Client / Verify](../../../../.github/workflows/client-verify.yml) | Клиент, отсутствие старых импортов, окружение, Web/Electron и CLI |
 | Documentation / Verify | Сайт документации |

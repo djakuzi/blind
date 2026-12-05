@@ -46,7 +46,7 @@
 | Game | Корень | `npm run verify:game` |
 | Documentation | `apps/documentation` | `npm run typecheck` и `npm run build` |
 
-Проверки Client требуют собственных зависимостей и настроенного окружения; сайт документации использует собственный `npm ci`. Подробности — в документации соответствующей области.
+Проверки Engine требуют отдельной установки `npm ci --prefix engine` из корня. Проверки Client требуют собственных зависимостей и настроенного окружения; сайт документации использует собственный `npm ci`. Подробности — в документации соответствующей области.
 
 [Правила проверок](./docs/project/code/rules/codeVerification.md) · [Правила Pull Request](./docs/project/workflow/rules/requestRule.md) · [GitHub Actions](https://github.com/djakuzi/blind/actions)
 
