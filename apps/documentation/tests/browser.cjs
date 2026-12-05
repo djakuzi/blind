@@ -51,7 +51,8 @@ async function check(name, run) {
       ['Приложения', 'Игровые модули', 'Разработка', 'Прочее']);
     await page.locator('.blind-sidebar-docs a').click();
     await page.waitForURL('**/documentation/');
-    assert.equal(await page.locator('.blind-sidebar-docs a').getAttribute('aria-current'), 'page');
+    // The route can change before Docusaurus finishes rendering the active sidebar item.
+    await page.locator('.blind-sidebar-docs a[aria-current="page"]').waitFor();
   });
   await check('home and search keyboard', async () => {
     await go('');
