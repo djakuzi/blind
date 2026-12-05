@@ -24,7 +24,7 @@ description: >
 
 ## Главные инварианты
 
-1. App и платформенная интеграция Match обращаются к возможностям среды через публичный API Tool из `src/core/platform/tool/<name>`, не импортируя `@capacitor/*`, `@capgo/*`, `@capawesome/*`, `electron` и не обращаясь к `window.<bridgeKey>`. Game и Engine не зависят от платформенных Tools и SDK; правила симуляции и сетевого протокола описаны в `docs/client/architecture/sections/game-flow.md` и `docs/client/architecture/sections/match-flow.md`.
+1. App и платформенная интеграция Match обращаются к возможностям среды через публичный API Tool из `src/core/platform/tool/<name>`, не импортируя `@capacitor/*`, `@capgo/*`, `@capawesome/*`, `electron` и не обращаясь к `window.<bridgeKey>`. Game и Engine не зависят от платформенных Tools и SDK; правила симуляции и сетевого протокола описаны в `docs/game/sections/game-flow.md` и `docs/client/architecture/sections/match-flow.md`.
 2. `runtime` не импортирует `tool`. `tool → runtime` — можно.
 3. Реализация инструмента — внутри его Tool (adapters, helpers, engines), не в `runtime`.
 4. Electron plugin — только то, что требует main process / privileged API. Он не дублирует Tool целиком.

@@ -38,7 +38,19 @@ jobs:
           npx --no-install tsc -p ../../game/tsconfig.json
 
       - name: Check game and engine formatting
-        run: npx --no-install prettier --check '../../{engine,game}/**/*.{ts,json}'
+        run: npx --no-install prettier --config prettier.config.js --check '../../{engine,game}/**/*.{ts,json}'
+
+      - name: Lint game and engine
+        working-directory: .
+        run: apps/client/node_modules/.bin/eslint --config apps/client/eslint.config.js engine/src game/src
+
+      - name: Check removed module imports
+        working-directory: .
+        run: |
+          if git grep -n -E '@/((game|engine)/|(game|engine)["\x27])' -- apps/client/src; then
+            echo 'Use the public API of the local module instead'
+            exit 1
+          fi
 
       - name: Prepare example configuration
         run: |
