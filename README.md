@@ -27,6 +27,7 @@ npm run dev
 - [Работа над проектом](./CONTRIBUTING.md)
 - [Процесс работы](./docs/workflow/index.md)
 - [Агенты](./docs/agents/index.md)
+- [Код](./docs/code/index.md) — общие соглашения TypeScript и проверки.
 
 Игровые модули:
 

@@ -4,7 +4,7 @@
 
 ## Пути
 
-1. Пути к коду (`src/…`, `electron/…`, `scripts/…`) — от `apps/client`. Здесь же выполняются команды `npm run …`.
+1. Пути к коду (`src/…`, `electron/…`, `scripts/…`) — от `apps/client`. Здесь же выполняются клиентские команды `npm run …`. Для CLI и проверок предварительно установить общие инструменты через `npm ci` в корне репозитория.
 2. Пути к документации (`docs/…`) — от корня репозитория.
 
 ## Слои
@@ -13,7 +13,7 @@
 |---|---|
 | `src/app` | интерфейс и прикладные сценарии |
 | `src/core` | инфраструктура, Input, платформенные инструменты |
-| Match (планируется) | организация и синхронизация сетевого матча |
+| Match (планируется) | управление игровым сеансом, локальным Game и взаимодействием с Host |
 
 `src/assets`, `src/config`, `src/App.vue` и `src/main.ts` — ресурсы, конфигурация и точки входа, а не отдельные архитектурные слои. Плагины, скрипты и генераторы описаны в соответствующих разделах документации.
 
@@ -27,12 +27,14 @@
 | Input, действия, контексты, слои, фокус | `docs/client/architecture/sections/input-flow.md` |
 | концепция Blind и текущее состояние игры | `docs/game/index.md` |
 | правила боя, персонажи, режимы | `docs/game/sections/gameplay.md` |
-| Game, Engine, симуляция, состояние, физика, рендер | `docs/game/sections/game-flow.md`, `docs/engine/sections/engine-flow.md` |
+| самостоятельные модули Game и Engine, симуляция, состояние, физика, рендер | `docs/game/sections/game-flow.md`, `docs/engine/sections/engine-flow.md` |
 | Match, клиент и сервер, сетевой протокол, синхронизация | `docs/client/architecture/sections/match-flow.md` |
-| именование, общий code style | `docs/client/code/rules/codeStyle.md` |
+| общие соглашения TypeScript | `docs/code/rules/codeStyle.md` |
+| соглашения Vue и клиента | `docs/client/code/rules/codeStyle.md` |
 | props Vue-компонентов | `docs/client/code/rules/componentProps.md` |
 | CSS, tokens, contracts, safe area, responsive | `docs/client/code/rules/cssStyle.md` |
-| форматирование | `docs/client/code/rules/codeFormatting.md` |
+| форматирование | `docs/client/code/rules/codeFormatting.md`, `docs/code/rules/codeFormatting.md` |
+| проверки и исправления кода клиента | `docs/client/code/rules/codeVerification.md` |
 | масштаб UI, единицы размеров | `docs/client/interface/sections/ui-scale.md` |
 | тексты UI, переводы, языки, aria-тексты, `Intl` | `docs/client/interface/sections/localization.md` |
 | звук из UI, `useAudio`, prop `sound` | `docs/client/interface/index.md` и `docs/client/audio` |
@@ -46,7 +48,7 @@
 ## Правила клиента
 
 1. `src/core/platform/runtime` не зависит от `src/core/platform/tool`. Реализация инструмента — в его Tool, runtime — только инфраструктура среды.
-2. Game и Engine находятся в корне репозитория. Клиент использует публичные API локальных пакетов, не импортирует их внутренние файлы. Match использует Game, не дублируя правила боя. Границы определены в документах архитектуры.
+2. Game и Engine находятся в корне репозитория. Клиент использует публичные API локальных пакетов, не импортирует их внутренние файлы. Match управляет локальным Game через публичный API, передаёт команды и получает авторитетное состояние от Host; не дублирует правила боя. Границы определены в документах архитектуры.
 
 ## Skills
 

@@ -27,22 +27,16 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: apps/client/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            apps/client/package-lock.json
 
-      - name: Install dependencies
+      - name: Install shared tooling
+        working-directory: .
         run: npm ci
 
-      - name: Verify game and engine types
-        run: |
-          npx --no-install tsc -p ../../engine/tsconfig.json
-          npx --no-install tsc -p ../../game/tsconfig.json
-
-      - name: Check game and engine formatting
-        run: npx --no-install prettier --config prettier.config.js --check '../../{engine,game}/**/*.{ts,json}'
-
-      - name: Lint game and engine
-        working-directory: .
-        run: apps/client/node_modules/.bin/eslint --config apps/client/eslint.config.js engine/src game/src
+      - name: Install client dependencies
+        run: npm ci
 
       - name: Check removed module imports
         working-directory: .
