@@ -52,6 +52,9 @@ const readingOrder = [
   'docs/game/sections/gameplay',
   'docs/game/sections/game-flow',
   'docs/engine/sections/engine-flow',
+  // Shared TypeScript rules.
+  'docs/code/rules/codeStyle',
+  'docs/code/rules/codeFormatting',
   // Repository-wide workflow and agent rules.
   'docs/workflow/rules/gitRule',
   'docs/workflow/rules/requestRule',
@@ -103,6 +106,7 @@ export const generateSidebarItems: SidebarItemsGenerator = async ({
     'docs/agents': 'docs/agents/index',
     'docs/game': 'docs/game/index',
     'docs/engine': 'docs/engine/index',
+    'docs/code': 'docs/code/index',
   };
   const overview = overviews[args.item.dirName];
 

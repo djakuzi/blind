@@ -5,9 +5,10 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import styles from './index.module.css';
 
-type IconName = 'game' | 'engine' | 'client' | 'workflow' | 'agents' | 'about' | 'history' | 'docs' | 'search' | 'arrow';
+type IconName = 'code' | 'game' | 'engine' | 'client' | 'workflow' | 'agents' | 'about' | 'history' | 'docs' | 'search' | 'arrow';
 
 const iconPaths: Record<IconName, ReactNode> = {
+  code: <><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16" /></>,
   game: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" /></>,
   engine: <><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5" /></>,
   client: <><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></>,
@@ -65,6 +66,13 @@ const sections: Section[] = [
     to: '/engine/',
     icon: 'engine',
     details: 'ECS · Физика · Рендеринг',
+  },
+  {
+    title: 'Код',
+    description: 'Общие соглашения TypeScript, форматирование и проверки приложений и модулей.',
+    to: '/code/',
+    icon: 'code',
+    details: 'TypeScript · Prettier · ESLint',
   },
   {
     title: 'Процесс работы',
