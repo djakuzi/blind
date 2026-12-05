@@ -16,7 +16,7 @@ interface MarkdownNode {
 export default function applicationVersion({ repositoryRoot, versions }: Options) {
   return (tree: MarkdownNode, file: { path: string }) => {
     const path = relative(repositoryRoot, file.path).split(sep).join('/');
-    const application = /^docs\/([^/]+)\//.exec(path)?.[1] ??
+    const application = /^docs\/apps\/([^/]+)\//.exec(path)?.[1] ??
       /^apps\/([^/]+)\/AGENTS\.md$/.exec(path)?.[1];
 
     if (!application || !Object.hasOwn(versions, application) || !tree.children) return;

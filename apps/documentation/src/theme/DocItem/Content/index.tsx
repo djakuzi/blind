@@ -6,7 +6,7 @@ import type { Props } from '@theme/DocItem/Content';
 import OriginalContent from '@theme-original/DocItem/Content';
 import { recordRecentDocument } from '../../../navigation/recentDocuments';
 
-const setupId = 'docs/client/projectSetup/';
+const setupId = 'docs/apps/client/projectSetup/';
 const setupPath = '/client/projectSetup/';
 const platformPages = [
   { title: 'Обзор', id: 'index', to: setupPath },

@@ -4,7 +4,7 @@
 
 ## Источники
 
-- [Общие правила кода](../docs/code/index.md) — TypeScript, именование, импорты и проверки.
+- [Общие правила кода](../docs/project/code/index.md) — TypeScript, именование, импорты и проверки.
 - [Архитектура игры](../docs/game/sections/game-flow.md) — симуляция, состояние, команды и публичный API.
 - [Игровой процесс](../docs/game/sections/gameplay.md) — согласованные механики.
 - [Архитектура движка](../docs/engine/sections/engine-flow.md) — технические механизмы Engine.

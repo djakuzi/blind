@@ -1,6 +1,6 @@
 # Проверки Game
 
-Общие требования — [проверка кода](../../code/rules/codeVerification.md). Из корня репозитория:
+Общие требования — [проверка кода](../../project/code/rules/codeVerification.md). Из корня репозитория:
 
 ```sh
 npm ci

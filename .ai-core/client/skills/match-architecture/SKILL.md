@@ -11,9 +11,9 @@ description: >
 ## Источники
 
 - `apps/client/AGENTS.md`, `AGENTS.md` — порядок работы и зависимости.
-- `docs/client/architecture/sections/match-flow.md` — авторитетная модель, протокол, синхронизация и восстановление.
+- `docs/apps/client/architecture/sections/match-flow.md` — авторитетная модель, протокол, синхронизация и восстановление.
 - `docs/game/sections/game-flow.md` — публичный API Game, история и доступность информации.
-- `docs/client/architecture/sections/input-flow.md` — интеграция управления.
+- `docs/apps/client/architecture/sections/input-flow.md` — интеграция управления.
 
 ## Порядок работы
 

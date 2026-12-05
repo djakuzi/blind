@@ -4,7 +4,7 @@
 
 ## Модель размеров Blind
 
-Подробно — `docs/client/interface/sections/ui-scale.md`. Кратко:
+Подробно — `docs/apps/client/interface/sections/ui-scale.md`. Кратко:
 
 - Один общий масштаб UI через root font size (`min()` по ширине и высоте). Размеры — в `rem` и tokens.
 - Layout при этом занимает реальный viewport.
@@ -43,4 +43,4 @@
 ## Платформенные отличия
 
 - Не предполагай, что эффект (blur, backdrop-filter, тяжёлые тени, большие SVG-фильтры) одинаково быстро работает на всех платформах, особенно в мобильном WebView.
-- Платформенная логика — через `core/platform`, не напрямую из компонентов (`docs/client/architecture/sections/core-flow.md`).
+- Платформенная логика — через `core/platform`, не напрямую из компонентов (`docs/apps/client/architecture/sections/core-flow.md`).
