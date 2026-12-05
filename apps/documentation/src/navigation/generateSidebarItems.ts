@@ -1,6 +1,6 @@
 import type { Options } from '@docusaurus/plugin-content-docs';
 import { readingOrder } from './readingOrder';
-import { getOverviewDocument } from './sections';
+import { getOverviewDocument, getStandaloneDocumentClass } from './sections';
 
 type SidebarItemsGenerator = NonNullable<Options['sidebarItemsGenerator']>;
 
@@ -42,5 +42,10 @@ export const generateSidebarItems: SidebarItemsGenerator = async ({
   // These overview pages already act as links on the parent categories in sidebars.ts.
   const overview = getOverviewDocument(args.item.dirName);
 
-  return result.filter((item) => item.type !== 'doc' || item.id !== overview);
+  return result
+    .filter((item) => item.type !== 'doc' || item.id !== overview)
+    .map((item) => {
+      const className = item.type === 'doc' ? getStandaloneDocumentClass(item.id) : undefined;
+      return className ? { ...item, className } : item;
+    });
 };

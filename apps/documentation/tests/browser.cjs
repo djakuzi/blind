@@ -35,6 +35,24 @@ async function check(name, run) {
   page.setDefaultTimeout(5000);
   page.on('pageerror', e => { errors.push(String(e)); console.log('PAGE ERROR '+String(e)); });
   const go = async route => { await page.goto(base + route); await page.waitForLoadState('networkidle'); };
+  await check('shared section groups and stable routes', async () => {
+    await go('');
+    for (const [group, routes] of [
+      ['applications', ['client/', 'documentation/']],
+      ['modules', ['engine/', 'game/']],
+      ['development', ['code/', 'workflow/', 'agents/', 'contributing/']],
+      ['other', ['about/', 'changelog/']],
+    ]) {
+      const links = await page.locator(`section[aria-labelledby="${group}-sections"] a`).evaluateAll(items => items.map(item => item.href));
+      assert.deepEqual(links, routes.map(route => base + route));
+    }
+    await go('client/projectSetup/');
+    assert.deepEqual(await page.locator('.blind-sidebar-heading').allTextContents(),
+      ['Приложения', 'Игровые модули', 'Разработка', 'Прочее']);
+    await page.locator('.blind-sidebar-docs a').click();
+    await page.waitForURL('**/documentation/');
+    assert.equal(await page.locator('.blind-sidebar-docs a').getAttribute('aria-current'), 'page');
+  });
   await check('home and search keyboard', async () => {
     await go('');
     await page.keyboard.press('Control+k');

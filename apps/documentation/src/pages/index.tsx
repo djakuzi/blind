@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import Icon from '../components/Icon';
@@ -30,19 +31,20 @@ export default function HomePage() {
         </header>
 
         {sectionGroups.map(group => (
-          <section key={group.id} aria-labelledby={group.id + '-sections'} className={styles.section}>
-            <h2 id={group.id + '-sections'}>{group.title}</h2>
-            <div className={group.id === 'other' ? styles.links : styles.grid}>
-              {group.sections.map(section => group.id === 'other'
-                ? <DocumentLink key={getSectionRoute(section)} to={getSectionRoute(section)}
-                    title={section.title} description={section.description} icon={section.icon} />
-                : <SectionCard key={getSectionRoute(section)} section={section}
-                    version={section.application ? versions?.[section.application] : undefined} />)}
-            </div>
-          </section>
+          <Fragment key={group.id}>
+            {group.id === 'other' && <RecentDocuments baseUrl={siteConfig.baseUrl} className={styles.section} />}
+            <section aria-labelledby={group.id + '-sections'} className={styles.section}>
+              <h2 id={group.id + '-sections'}>{group.title}</h2>
+              <div className={group.id === 'other' ? styles.links : styles.grid}>
+                {group.sections.map(section => group.id === 'other'
+                  ? <DocumentLink key={getSectionRoute(section)} to={getSectionRoute(section)}
+                      title={section.title} description={section.description} icon={section.icon} />
+                  : <SectionCard key={getSectionRoute(section)} section={section}
+                      version={section.application ? versions?.[section.application] : undefined} />)}
+              </div>
+            </section>
+          </Fragment>
         ))}
-
-        <RecentDocuments baseUrl={siteConfig.baseUrl} className={styles.section} />
 
         <footer className={styles.footer}>
           <span>Blind</span>

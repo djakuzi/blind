@@ -27,13 +27,13 @@ export default function PlatformNavigation({ documentId, reading }: { documentId
   if (!platformPages.some(page => setupId + page.id === documentId)) return null;
 
   return (
-        <nav ref={platformTabs} className="blind-platform-tabs" aria-label="Разворачивание по платформам">
-          {platformPages.map(page => (
-            <Link key={page.id} to={page.to}
-              aria-current={documentId === setupId + page.id ? 'page' : undefined}>
-              {page.title}
-            </Link>
-          ))}
-        </nav>
+    <nav ref={platformTabs} className="blind-platform-tabs" aria-label="Разворачивание по платформам">
+      {platformPages.map(page => (
+        <Link key={page.id} to={page.to}
+          aria-current={documentId === setupId + page.id ? 'page' : undefined}>
+          {page.title}
+        </Link>
+      ))}
+    </nav>
   );
 }

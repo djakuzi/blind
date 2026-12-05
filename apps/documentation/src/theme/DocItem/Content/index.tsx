@@ -4,7 +4,6 @@ import { useDoc } from '@docusaurus/plugin-content-docs/client';
 import type { Props } from '@theme/DocItem/Content';
 import OriginalContent from '@theme-original/DocItem/Content';
 import { recordRecentDocument } from '../../../navigation/recentDocuments';
-
 import PlatformNavigation from '../../../components/PlatformNavigation';
 import { useReadingMode } from '../../../hooks/useReadingMode';
 

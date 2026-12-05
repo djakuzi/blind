@@ -15,6 +15,7 @@ interface SectionInfo {
 
 export type Section = SectionInfo & (
   | { kind: 'category'; directory: string; generated?: boolean; agentInstructions?: boolean }
+  | { kind: 'documents'; directory: string }
   | { kind: 'doc'; docId: string }
 );
 
@@ -43,8 +44,8 @@ export const sectionGroups: SectionGroup[] = [
         details: 'Архитектура · Интерфейс · Разработка',
       },
       {
-        kind: 'doc',
-        docId: 'docs/apps/documentation/index',
+        kind: 'documents',
+        directory: 'docs/apps/documentation',
         title: 'Сайт документации',
         description: 'Устройство и сопровождение сайта документации.',
         icon: 'docs',
@@ -145,7 +146,7 @@ export const sectionGroups: SectionGroup[] = [
 ];
 
 export function getSectionRoute(section: Section): string {
-  return getDocumentRoute(section.kind === 'category' ? `${section.directory}/index` : section.docId);
+  return getDocumentRoute(section.kind === 'doc' ? section.docId : `${section.directory}/index`);
 }
 
 export function getOverviewDocument(directory: string): string | undefined {
@@ -154,6 +155,14 @@ export function getOverviewDocument(directory: string): string | undefined {
       if (section.kind === 'category' && !section.generated && section.directory === directory) {
         return `${section.directory}/index`;
       }
+    }
+  }
+}
+
+export function getStandaloneDocumentClass(id: string): string | undefined {
+  for (const group of sectionGroups) {
+    for (const section of group.sections) {
+      if (section.kind === 'documents' && `${section.directory}/index` === id) return section.sidebarClass;
     }
   }
 }
