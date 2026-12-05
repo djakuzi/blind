@@ -9,5 +9,5 @@
 - [Запуск приложения](./sections/app-lifecycle.md) — setup, готовность, loader, ошибки.
 - [Архитектура core-слоя](./sections/core-flow.md) — `src/core`, платформенный слой.
 - [Input](./sections/input-flow.md) — обработка ввода, действия, контексты и фокус.
-- [Архитектура игры](../../game/sections/game-flow.md) — границы клиента и самостоятельных модулей Game и Engine.
+- [Архитектура игры](../../game/sections/game-flow.md) — независимая игровая симуляция, её публичный API и зависимость от Engine.
 - [Архитектура матча](./sections/match-flow.md) — клиентский Match, связь с Host, лобби, транспорт и синхронизация.

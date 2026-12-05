@@ -1,6 +1,6 @@
 # Code Style
 
-Общие соглашения TypeScript для Client, Game, Engine и будущих TypeScript-приложений. Специфичные правила Vue и UI описаны в документации клиента.
+Общие соглашения TypeScript для `apps/client`, `game` и `engine`. Для будущих игровых приложений применимость определяется при их создании. `apps/documentation` сохраняет собственный стиль и инструменты; эти соглашения не требуют его рефакторинга. Специфичные правила Vue и UI описаны в документации клиента.
 
 ## Именование
 
@@ -10,7 +10,7 @@
 | Файл | `camelCase` | `loadData.ts` |
 | Константа | `UPPER_SNAKE_CASE` | `EXAMPLE_KEYS` |
 | Переменная, функция | `camelCase` | `selectedItem` |
-| `interface` | `PascalCase` с префиксом `i` | `iExampleItem` |
+| `interface` (кроме специальных соглашений компонентов) | `PascalCase` с префиксом `i` | `iExampleItem` |
 | `type` | `PascalCase` с префиксом `t` | `tExampleState` |
 | Модель, сервис (`class`) | смысловой префикс | `ModelExample`, `ServiceExample` |
 
@@ -52,6 +52,8 @@ export type tExampleKey = (typeof EXAMPLE_KEYS)[keyof typeof EXAMPLE_KEYS];
 ```
 
 ## Типы
+
+Специальные соглашения компонентов имеют приоритет над общим именованием; для Vue props действует [Code Style клиента](../../client/code/rules/codeStyle.md).
 
 1. `interface` — описание формы данных; `type` — union, алиасы, выводимые типы. Существующие согласованные контракты не переименовываются без отдельной задачи.
 2. `class` применяется для моделей и сервисов, когда это соответствует их ответственности; не требуется превращать функции, ECS-компоненты и системы в классы.
