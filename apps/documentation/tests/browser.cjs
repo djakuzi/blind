@@ -54,6 +54,24 @@ async function check(name, run) {
     // The route can change before Docusaurus finishes rendering the active sidebar item.
     await page.locator('.blind-sidebar-docs a[aria-current="page"]').waitFor();
   });
+  await check('repository overview pages', async () => {
+    await go('about/');
+    const logo = page.locator('.blind-readme-logo');
+    await logo.waitFor();
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate(t => { localStorage.setItem('theme', t); document.documentElement.dataset.theme = t; }, theme);
+      await page.reload();
+      await page.waitForLoadState('networkidle');
+      const image = logo.locator('img:visible');
+      assert.equal(await image.count(), 1);
+      assert.ok(await image.evaluate(el => el.complete && el.naturalWidth > 0));
+      assert.match(await image.getAttribute('alt'), theme === 'dark' ? /тёмная/ : /светлая/);
+    }
+    assert.ok(await page.locator('.blind-overview-cards > li').count() >= 4);
+    await go('contributing/');
+    assert.equal(await page.locator('.blind-overview-cards > li').count(), 4);
+    assert.equal(await page.locator('.theme-doc-markdown > ol > li').count(), 5);
+  });
   await check('home and search keyboard', async () => {
     await go('');
     await page.keyboard.press('Control+k');
@@ -117,7 +135,7 @@ async function check(name, run) {
   });
   await check('mobile navigation and no horizontal overflow', async () => {
     await page.setViewportSize({width:390,height:844});
-    for (const url of ['', 'client/projectSetup/', 'client/architecture/sections/input-flow/']) {
+    for (const url of ['', 'about/', 'contributing/', 'client/projectSetup/', 'client/architecture/sections/input-flow/']) {
       await go(url);
       const overflow = await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
       assert.equal(overflow,false,url);

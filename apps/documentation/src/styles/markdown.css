@@ -165,6 +165,23 @@
   .markdown h2 { margin-top: 1.9rem; }
 }
 
+/* Repository overview */
+.markdown .blind-readme-logo {
+  margin-block: 1.25rem;
+}
+.markdown .blind-readme-logo img {
+  width: min(100%, 300px);
+  height: auto;
+  display: block;
+}
+.markdown .blind-readme-logo img[alt="Blind — тёмная тема"],
+[data-theme='dark'] .markdown .blind-readme-logo img[alt="Blind — светлая тема"] {
+  display: none;
+}
+[data-theme='dark'] .markdown .blind-readme-logo img[alt="Blind — тёмная тема"] {
+  display: block;
+}
+
 /* Section overviews and document utilities */
 .markdown .blind-overview-cards {
   display: grid;
