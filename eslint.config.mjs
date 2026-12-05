@@ -25,7 +25,25 @@ const headlessImports = [
 
 const headlessRules = (extra = [], allowThreeMath = false) => ({
   'no-restricted-globals': ['error', 'window', 'document', 'navigator', 'localStorage', 'sessionStorage', 'requestAnimationFrame', 'cancelAnimationFrame'],
-  'no-restricted-imports': ['error', { patterns: [{ group: [...headlessImports.filter((pattern) => !allowThreeMath || pattern !== 'three/*'), ...(allowThreeMath ? ['three/**', '!three/src', '!three/src/math', '!three/src/math/MathUtils.js', '!three/src/math/Vector2.js', '!three/src/math/Vector3.js'] : []), ...extra], message: 'Headless simulation must use portable public APIs.' }] }],
+  'no-restricted-imports': [
+    'error',
+    {
+      patterns: [
+        {
+          group: [...headlessImports.filter((pattern) => !allowThreeMath || !['three', 'three/*'].includes(pattern)), ...extra],
+          message: 'Headless simulation must use portable public APIs.',
+        },
+        ...(allowThreeMath
+          ? [
+              {
+                regex: '^three(?:$|/(?!src/math/(?:MathUtils|Vector2|Vector3)\\.js$))',
+                message: 'Only the approved Three.js mathematical modules are allowed in this adapter.',
+              },
+            ]
+          : []),
+      ],
+    },
+  ],
 });
 
 export default tseslint.config(

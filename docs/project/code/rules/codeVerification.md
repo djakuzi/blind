@@ -23,18 +23,18 @@
 - [ESLint](../../../../eslint.config.mjs) — общий flat config с отдельными областями для Vue, Electron и headless Game/Engine.
 - [Prettier](../../../../prettier.config.mjs) — единое форматирование.
 - [Базовый tsconfig](../../../../tsconfig.base.json) — общие параметры; модули определяют собственное окружение и точки входа. Headless использует ES2022 без DOM и глобальных Node-типов. При реализации рендерера его браузерный конфиг и отдельную точку входа необходимо выделить отдельно.
-- Тестовый runner для Game и Engine пока не настроен; тесты добавляются при реализации ECS.
+- Engine использует Node.js test runner для проверки headless-совместимости; тесты поведения добавляются вместе с механизмами Math и ECS.
 
 ## CI
 
 | Workflow | Проверяет |
 |---|---|
-| [Engine / Verify](../../../../.github/workflows/engine-verify.yml) | Типы, ESLint, форматирование Engine |
+| [Engine / Verify](../../../../.github/workflows/engine-verify.yml) | Типы, ESLint, форматирование и headless-тест Engine |
 | [Game / Verify](../../../../.github/workflows/game-verify.yml) | Типы, ESLint, форматирование Game |
 | [Client / Verify](../../../../.github/workflows/client-verify.yml) | Клиент, отсутствие старых импортов, окружение, Web/Electron и CLI |
 | Documentation / Verify | Сайт документации |
 
-Engine, Game и Client проверяются на каждом Pull Request без фильтра по путям: изменения Engine проверяются также в Game и Client; изменения Game — в Client. Documentation / Verify запускается при изменении документации, сайта, подключённых документов, манифеста клиента или workflow документации. Пока Game не подключает Engine как зависимость; при появлении зависимости проверка должна устанавливать необходимые зависимости модулей отдельно.
+Engine, Game и Client проверяются на каждом Pull Request без фильтра по путям: изменения Engine проверяются также в Game и Client; изменения Game — в Client. Documentation / Verify запускается при изменении документации, сайта, подключённых документов, манифеста клиента или workflow документации. Engine имеет собственный lock-файл и устанавливает зависимости отдельной командой `npm ci --prefix engine`. Пока Game не подключает Engine как зависимость; при появлении зависимости проверки Game и Client должны устанавливать необходимые зависимости модулей отдельно.
 
 ## Команды
 
