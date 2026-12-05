@@ -41,5 +41,6 @@ description: >
 
 ## Связанные skills
 
-- `game-architecture` — техническая реализуемость и контракты.
-- `ui-ux-design`, `ui-animation`, `visual-asset-design` — читаемость, обратная связь и представление.
+- `game-architecture` — техническая реализуемость и контракты Game.
+- `.ai-core/engine/skills/engine-architecture/SKILL.md` — технические механизмы Engine.
+- Skills плагина `blind-client`: `ui-ux-design`, `ui-animation`, `visual-asset-design` — читаемость, обратная связь и представление; `match-architecture` — сетевой матч.

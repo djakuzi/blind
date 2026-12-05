@@ -6,7 +6,7 @@
 
 - [Архитектура движка](../docs/engine/sections/engine-flow.md) — технические контракты и границы.
 - [Архитектура игры](../docs/game/sections/game-flow.md) — потребитель Engine и границы правил боя.
-- [Game Architecture](../.ai-core/client/skills/game-architecture/SKILL.md) — skill перед специализированной задачей.
+- Плагин `blind-engine`: [Engine Architecture](../.ai-core/engine/skills/engine-architecture/SKILL.md) — skill перед специализированной задачей.
 
 ## Правила
 

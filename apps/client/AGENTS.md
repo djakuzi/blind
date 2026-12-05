@@ -59,5 +59,6 @@
 | аудит и доводка готового интерфейса | `visual-review` |
 | анимации и переходы | `ui-animation` |
 | Web, Capacitor, Electron, platform Tools | `platform-bridge` |
-| механики, персонажи, правила боя и баланс | `game-design` |
-| Game, Engine, Match, симуляция, рендеринг и сетевой протокол | `game-architecture` |
+| Match, сетевой протокол и синхронизация | `match-architecture` |
+
+При задаче на границе модулей читать соответствующий skill напрямую: `.ai-core/game/skills/game-design/SKILL.md`, `.ai-core/game/skills/game-architecture/SKILL.md` или `.ai-core/engine/skills/engine-architecture/SKILL.md`.
