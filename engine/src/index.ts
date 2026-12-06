@@ -1,1 +1,1 @@
-export {};
+export { Scalar } from './math';
