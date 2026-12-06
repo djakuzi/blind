@@ -46,9 +46,7 @@ flowchart LR
 
 ```bash
 git clone --branch development https://github.com/djakuzi/blind.git
-cd blind
-npm ci
-cd apps/client
+cd blind/apps/client
 npm ci
 ```
 
@@ -80,7 +78,6 @@ npm run cli
 ### Разработка
 
 - [Работа над проектом](./CONTRIBUTING.md) — порядок работы, правила и проверки по областям.
-- [Код](./docs/project/code/index.md) — TypeScript, форматирование и проверки.
 - [Процесс работы](./docs/project/workflow/index.md) — Git, Issue, Pull Request и CI.
 - [AI-агенты](./docs/project/agents/index.md) — AGENTS и Skills.
 

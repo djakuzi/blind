@@ -9,7 +9,7 @@
 1. **Подготовка.** Обновить `development`, определить затронутые области и прочитать их правила.
 2. **Ветка.** Создать `feature/` или `bugfix/` от `development`. Для срочного исправления production использовать `hotfix/` от `main`. [Правила Git](./docs/project/workflow/rules/gitRule.md).
 3. **Разработка.** Соблюдать границы модулей, соглашения кода и требования к документации. Не изменять незатронутые области без необходимости.
-4. **Проверка.** Выполнить проверки изменённых модулей и их потребителей. [Общие требования](./docs/project/code/rules/codeVerification.md).
+4. **Проверка.** Выполнить проверки изменённых модулей и их потребителей.
 5. **Pull Request.** Оформить изменения по [шаблону](./.github/pull_request_template.md), указать результаты проверок и открыть PR в целевую ветку.
 
 ## Общие правила
@@ -20,8 +20,6 @@
 | --- | --- |
 | Создать ветку или коммит | [Git](./docs/project/workflow/rules/gitRule.md) |
 | Оформить задачу или реквест | [Issue](./docs/project/workflow/rules/issueRule.md) · [Pull Request](./docs/project/workflow/rules/requestRule.md) |
-| Написать или отформатировать код | [Code Style](./docs/project/code/rules/codeStyle.md) · [Formatting](./docs/project/code/rules/codeFormatting.md) |
-| Проверить изменения | [Verification](./docs/project/code/rules/codeVerification.md) |
 | Изменить CI | [GitHub Actions](./docs/project/workflow/rules/workflowRule.md) |
 | Обновить документацию | [Правила документации](./docs/project/workflow/rules/docsRule.md) |
 | Настроить AI-агентов | [AGENTS](./docs/project/agents/rules/agentRule.md) · [Skills](./docs/project/agents/rules/skillRule.md) |
@@ -31,24 +29,24 @@
 Выберите область, которую затрагивает задача. Общие правила не заменяют локальные соглашения.
 
 - [Client](./docs/apps/client/architecture/index.md) — `apps/client`. [Code Style](./docs/apps/client/code/rules/codeStyle.md) · [Props](./docs/apps/client/code/rules/componentProps.md) · [CSS](./docs/apps/client/code/rules/cssStyle.md) · [Formatting](./docs/apps/client/code/rules/codeFormatting.md) · [Verification](./docs/apps/client/code/rules/codeVerification.md) · [Правила Generate](./docs/apps/client/generators/rules/generateRule.md). Платформенные плагины: [Capacitor](./docs/apps/client/plugins/rules/capacitorPluginRule.md) · [Electron](./docs/apps/client/plugins/rules/electronPluginRule.md). [AGENTS](./apps/client/AGENTS.md).
-- [Engine](./docs/engine/index.md) — `engine`. [Архитектура](./docs/engine/sections/engine-flow.md) · [Проверки](./docs/engine/sections/verification.md) · [AGENTS](./engine/AGENTS.md).
-- [Game](./docs/game/index.md) — `game`. [Игровые правила](./docs/game/sections/gameplay.md) · [Архитектура](./docs/game/sections/game-flow.md) · [Проверки](./docs/game/sections/verification.md) · [AGENTS](./game/AGENTS.md).
+- [Engine](./docs/engine/index.md) — `engine`. [Архитектура](./docs/engine/sections/engine-flow.md) · [Код](./docs/engine/code/index.md) · [AGENTS](./engine/AGENTS.md).
+- [Game](./docs/game/index.md) — `game`. [Игровые правила](./docs/game/sections/gameplay.md) · [Архитектура](./docs/game/sections/game-flow.md) · [Код](./docs/game/code/index.md) · [AGENTS](./game/AGENTS.md).
 - [Documentation](./docs/apps/documentation/index.md) — `apps/documentation`. [Устройство, сборка и публикация сайта](./docs/apps/documentation/index.md) · [AGENTS](./apps/documentation/AGENTS.md).
 
 ## Проверки перед Pull Request
 
-Установить зависимости затронутых областей. Для Client, Game и Engine общие инструменты устанавливаются командой `npm ci` из корня.
+Выполнить `npm ci` в папке каждой затронутой области. Конфигурации и зависимости инструментов принадлежат соответствующему модулю.
 
 | Область | Рабочая папка | Команда |
 | --- | --- | --- |
 | Client | `apps/client` | `npm run cli -- verify all` |
-| Engine | Корень | `npm run verify:engine` |
-| Game | Корень | `npm run verify:game` |
+| Engine | `engine` | `npm run verify` |
+| Game | `game` | `npm run verify` |
 | Documentation | `apps/documentation` | `npm run typecheck` и `npm run build` |
 
-Проверки Engine требуют отдельной установки `npm ci --prefix engine` из корня. Проверки Client требуют собственных зависимостей и настроенного окружения; сайт документации использует собственный `npm ci`. Подробности — в документации соответствующей области.
+Проверки Client требуют настроенного окружения. Подробности — в документации соответствующей области.
 
-[Правила проверок](./docs/project/code/rules/codeVerification.md) · [Правила Pull Request](./docs/project/workflow/rules/requestRule.md) · [GitHub Actions](https://github.com/djakuzi/blind/actions)
+[Правила Pull Request](./docs/project/workflow/rules/requestRule.md) · [GitHub Actions](https://github.com/djakuzi/blind/actions)
 
 ## Работа с AI-агентами
 

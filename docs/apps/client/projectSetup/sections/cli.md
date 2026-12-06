@@ -8,13 +8,11 @@
 
 ```bash
 git clone https://github.com/djakuzi/blind.git
-cd blind
-npm ci
-cd apps/client
+cd blind/apps/client
 npm ci
 ```
 
-Первый `npm ci` устанавливает общие инструменты разработки, второй — зависимости клиента.
+`npm ci` устанавливает зависимости клиента и его инструменты разработки.
 
 Заполнить `.env.dev` и `.env.prod` по `.env.template` в `apps/client`. Для мобильных платформ — [нативные настройки](../../settingsProject/sections/property.md).
 

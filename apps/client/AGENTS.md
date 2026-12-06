@@ -4,7 +4,7 @@
 
 ## Пути
 
-1. Пути к коду (`src/…`, `electron/…`, `scripts/…`) — от `apps/client`. Здесь же выполняются клиентские команды `npm run …`. Для CLI и проверок предварительно установить общие инструменты через `npm ci` в корне репозитория.
+1. Пути к коду (`src/…`, `electron/…`, `scripts/…`) — от `apps/client`. Здесь же выполняются клиентские команды `npm run …`. Для CLI и проверок выполнить `npm ci` в `apps/client`.
 2. Пути к документации (`docs/…`) — от корня репозитория.
 
 ## Слои
@@ -29,11 +29,10 @@
 | правила боя, персонажи, режимы | `docs/game/sections/gameplay.md` |
 | самостоятельные модули Game и Engine, симуляция, состояние, физика, рендер | `docs/game/sections/game-flow.md`, `docs/engine/sections/engine-flow.md` |
 | Match, клиент и сервер, сетевой протокол, синхронизация | `docs/apps/client/architecture/sections/match-flow.md` |
-| общие соглашения TypeScript | `docs/project/code/rules/codeStyle.md` |
-| соглашения Vue и клиента | `docs/apps/client/code/rules/codeStyle.md` |
+| соглашения TypeScript и Vue | `docs/apps/client/code/rules/codeStyle.md` |
 | props Vue-компонентов | `docs/apps/client/code/rules/componentProps.md` |
 | CSS, tokens, contracts, safe area, responsive | `docs/apps/client/code/rules/cssStyle.md` |
-| форматирование | `docs/apps/client/code/rules/codeFormatting.md`, `docs/project/code/rules/codeFormatting.md` |
+| форматирование | `docs/apps/client/code/rules/codeFormatting.md` |
 | проверки и исправления кода клиента | `docs/apps/client/code/rules/codeVerification.md` |
 | масштаб UI, единицы размеров | `docs/apps/client/interface/sections/ui-scale.md` |
 | тексты UI, переводы, языки, aria-тексты, `Intl` | `docs/apps/client/interface/sections/localization.md` |
