@@ -107,15 +107,10 @@ async function doctor(context, args) {
   const target = args[0] ?? 'web';
   const checks = platformChecks(target);
   const pkg = await getPackage(context.root);
-  const tooling = await getPackage(join(context.root, '..', '..'));
   let healthy = report('Node.js (client)', supportsNode(pkg.engines.node), `${process.version} (requires ${pkg.engines.node})`);
-  healthy =
-    report('Node.js (shared tooling)', supportsNode(tooling.engines.node), `${process.version} (requires ${tooling.engines.node})`) &&
-    healthy;
   healthy = report('npm', Boolean(runVersion(process.platform === 'win32' ? 'npm.cmd' : 'npm'))) && healthy;
   healthy = report('Git', Boolean(runVersion('git'))) && healthy;
   healthy = report('node_modules', await exists(join(context.root, 'node_modules'))) && healthy;
-  healthy = report('shared tooling', await exists(join(context.root, '..', '..', 'node_modules', 'prettier'))) && healthy;
   healthy = (await checkEnvironment(context.root)) && healthy;
   if (target === 'android' || target === 'ios') {
     healthy = report(`${target} project`, await exists(join(context.root, target))) && healthy;

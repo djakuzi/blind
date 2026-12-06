@@ -84,15 +84,6 @@ export const sectionGroups: SectionGroup[] = [
     sections: [
       {
         kind: 'category',
-        directory: 'docs/project/code',
-        title: 'Код',
-        description: 'Общие соглашения TypeScript, форматирование и проверки приложений и модулей.',
-        icon: 'code',
-        sidebarClass: 'blind-sidebar-code',
-        details: 'TypeScript · Prettier · ESLint',
-      },
-      {
-        kind: 'category',
         directory: 'docs/project/workflow',
         title: 'Процесс работы',
         description: 'Git, реквесты, задачи, CI и общие правила разработки.',

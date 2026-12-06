@@ -1,14 +1,13 @@
 # Разворачивание проекта
 
-Что нужно для разработки и запуска клиента на Web, Android, iOS и Desktop. Команды клиента выполняются из `apps/client`; общие инструменты устанавливаются из корня репозитория.
+Что нужно для разработки и запуска клиента на Web, Android, iOS и Desktop. Команды клиента выполняются из `apps/client`.
 
 ## Требования
 
 ### Общие
 
-1. Node.js <span hidden data-doc-marker="node-version:start"></span>`>=22.12.0`<span hidden data-doc-marker="node-version:end"></span> и npm из его поставки.
+1. Node.js <span hidden data-doc-marker="node-version:start"></span>`^22.13.0 || >=24.0.0`<span hidden data-doc-marker="node-version:end"></span> и npm из его поставки.
 2. Git.
-3. Для общих инструментов проверки и CLI — Node.js 22 LTS от 22.13.0 либо 24 и новее (см. корневой `package.json`).
 
 ### Android
 
@@ -46,7 +45,7 @@
 
 ## Подготовка
 
-Для полной разработки установить зависимости отдельно: `npm ci` в корне и `npm ci` в `apps/client`. Для непосредственной сборки приложения достаточно клиентских зависимостей.
+Выполнить `npm ci` в `apps/client`. Эта команда устанавливает зависимости клиента, генераторов и инструментов проверки.
 
 1. Заполнить `.env.dev` и `.env.prod` по `.env.template` в `apps/client` — [переменные окружения](../settingsProject/sections/env.md).
 2. Для мобильных платформ — [нативные настройки](../settingsProject/sections/property.md).

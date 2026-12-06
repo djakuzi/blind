@@ -18,7 +18,7 @@
 
 ## Окружение
 
-1. Node.js <span hidden data-doc-marker="node-version:start"></span>`>=22.12.0`<span hidden data-doc-marker="node-version:end"></span> и npm из его поставки.
+1. Node.js <span hidden data-doc-marker="node-version:start"></span>`^22.13.0 || >=24.0.0`<span hidden data-doc-marker="node-version:end"></span> и npm из его поставки.
 2. Git актуальной версии.
 
 ## Связанные разделы
