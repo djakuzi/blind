@@ -8,16 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-dist
-dist-ssr
-dist-electron
-release
 *.local
-
-# env
-.env
-.env.*
-!.env.template
 
 # Editor directories and files
 .vscode/*
@@ -32,6 +23,3 @@ release
 
 # other
 .development_data
-
-# Vite cache
-.vite

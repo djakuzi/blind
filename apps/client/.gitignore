@@ -1,0 +1,16 @@
+# Build output
+dist
+dist-ssr
+dist-electron
+release
+
+# Environment
+.env
+.env.*
+!.env.template
+
+# Local platform configuration
+/ios/local.xcconfig
+
+# Vite cache
+.vite
