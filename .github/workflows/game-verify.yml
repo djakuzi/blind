@@ -15,6 +15,9 @@ jobs:
   verify:
     name: Game checks
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: game
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -23,11 +26,32 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: package-lock.json
 
-      - name: Install shared tooling
+      # Temporary bootstrap: remove after committing the npm-generated lockfile.
+      - name: Generate module lockfile
+        run: |
+          npm install --package-lock-only --ignore-scripts
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          const lock = JSON.parse(fs.readFileSync('package-lock.json', 'utf8'));
+          let old = { packages: {} };
+          try {
+            old = JSON.parse(execFileSync('git', ['show', 'HEAD:game/package-lock.json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 8 * 1024 * 1024 }));
+          } catch {}
+          const { packages, ...meta } = lock;
+          console.log('LOCK_META ' + JSON.stringify(meta));
+          for (const [name, value] of Object.entries(packages)) {
+            if (JSON.stringify(value) !== JSON.stringify(old.packages[name])) console.log('LOCK_ENTRY ' + JSON.stringify([name, value]));
+          }
+          for (const name of Object.keys(old.packages)) {
+            if (!(name in packages)) console.log('LOCK_ENTRY ' + JSON.stringify([name, null]));
+          }
+          console.log('LOCK_END ' + Object.keys(packages).length);
+          JS
+
+      - name: Install dependencies
         run: npm ci
 
       - name: Verify game
-        run: npm run verify:game
+        run: npm run verify

@@ -2,7 +2,25 @@ version: 2
 
 updates:
   - package-ecosystem: npm
-    directory: "/"
+    directory: "/engine"
+    target-branch: development
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Europe/Helsinki
+    open-pull-requests-limit: 5
+    versioning-strategy: increase-if-necessary
+    commit-message:
+      prefix: deps
+    groups:
+      tooling-minor-patch:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: npm
+    directory: "/game"
     target-branch: development
     schedule:
       interval: weekly

@@ -4,10 +4,10 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['**/dist/**', '**/dist-electron/**', '**/node_modules/**', '**/android/**', '**/ios/**', 'apps/documentation/**'],
+    ignores: ['**/dist/**', '**/node_modules/**'],
   },
   {
-    files: ['**/*.{js,mjs,cjs,ts,vue}'],
+    files: ['**/*.ts'],
     extends: [js.configs.recommended, ...tseslint.configs.recommended, prettierConfig],
     rules: {
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],

@@ -8,6 +8,23 @@
     "three": "0.187.0"
   },
   "devDependencies": {
-    "@types/three": "0.187.0"
+    "@eslint/js": "^10.0.1",
+    "@types/three": "0.187.0",
+    "eslint": "^10.9.1",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.9.9",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.68.0"
+  },
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "format:check": "prettier --check \"src/**/*.ts\" \"*.{json,mjs}\"",
+    "format": "prettier --write \"src/**/*.ts\" \"*.{json,mjs}\"",
+    "verify": "npm run typecheck && npm run lint && npm run format:check"
   }
 }

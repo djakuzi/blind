@@ -1,12 +1,14 @@
 {
-  "extends": "../tsconfig.base.json",
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022"],
     "module": "ESNext",
     "strict": true,
     "types": [],
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "noEmit": true,
+    "noUncheckedIndexedAccess": true,
+    "moduleResolution": "Bundler"
   },
   "include": ["src/**/*.ts"]
 }
