@@ -48,13 +48,15 @@ export const readingOrder = [
   // Game and engine.
   'docs/game/sections/gameplay',
   'docs/game/sections/game-flow',
-  'docs/game/sections/verification',
+  'docs/game/code/index',
+  'docs/game/code/rules/codeStyle',
+  'docs/game/code/rules/codeFormatting',
+  'docs/game/code/rules/codeVerification',
   'docs/engine/sections/engine-flow',
-  'docs/engine/sections/verification',
-  // Shared TypeScript rules.
-  'docs/project/code/rules/codeStyle',
-  'docs/project/code/rules/codeFormatting',
-  'docs/project/code/rules/codeVerification',
+  'docs/engine/code/index',
+  'docs/engine/code/rules/codeStyle',
+  'docs/engine/code/rules/codeFormatting',
+  'docs/engine/code/rules/codeVerification',
   // Repository-wide workflow and agent rules.
   'docs/project/workflow/rules/gitRule',
   'docs/project/workflow/rules/requestRule',
