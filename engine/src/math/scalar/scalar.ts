@@ -22,8 +22,7 @@ export const Scalar = {
   modulo: (value: number, modulus: number): number => MathUtils.euclideanModulo(value, modulus),
 
   /** Requires non-negative lambda and deltaTime in seconds. */
-  damp: (current: number, target: number, lambda: number, deltaTime: number): number =>
-    MathUtils.damp(current, target, lambda, deltaTime),
+  damp: (current: number, target: number, lambda: number, deltaTime: number): number => MathUtils.damp(current, target, lambda, deltaTime),
 
   /** Requires a non-negative maxDelta; never overshoots the target. */
   moveTowards: (current: number, target: number, maxDelta: number): number => {
