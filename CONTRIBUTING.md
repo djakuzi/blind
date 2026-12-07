@@ -29,9 +29,9 @@
 Выберите область, которую затрагивает задача. Общие правила не заменяют локальные соглашения.
 
 - [Client](./docs/apps/client/architecture/index.md) — `apps/client`. [Code Style](./docs/apps/client/code/rules/codeStyle.md) · [Props](./docs/apps/client/code/rules/componentProps.md) · [CSS](./docs/apps/client/code/rules/cssStyle.md) · [Formatting](./docs/apps/client/code/rules/codeFormatting.md) · [Verification](./docs/apps/client/code/rules/codeVerification.md) · [Правила Generate](./docs/apps/client/generators/rules/generateRule.md). Платформенные плагины: [Capacitor](./docs/apps/client/plugins/rules/capacitorPluginRule.md) · [Electron](./docs/apps/client/plugins/rules/electronPluginRule.md). [AGENTS](./apps/client/AGENTS.md).
-- [Engine](./docs/engine/index.md) — `engine`. [Архитектура](./docs/engine/sections/engine-flow.md) · [Код](./docs/engine/code/index.md) · [AGENTS](./engine/AGENTS.md).
-- [Game](./docs/game/index.md) — `game`. [Игровые правила](./docs/game/sections/gameplay.md) · [Архитектура](./docs/game/sections/game-flow.md) · [Код](./docs/game/code/index.md) · [AGENTS](./game/AGENTS.md).
-- [Documentation](./docs/apps/documentation/index.md) — `apps/documentation`. [Устройство, сборка и публикация сайта](./docs/apps/documentation/index.md) · [AGENTS](./apps/documentation/AGENTS.md).
+- [Engine](./docs/engine/index.md) — `engine`. [Архитектура](./docs/engine/architecture/index.md) · [Код](./docs/engine/code/index.md) · [AGENTS](./engine/AGENTS.md).
+- [Game](./docs/game/index.md) — `game`. [Игровые правила](./docs/game/gameplay/index.md) · [Архитектура](./docs/game/architecture/index.md) · [Код](./docs/game/code/index.md) · [AGENTS](./game/AGENTS.md).
+- [Documentation](./docs/apps/documentation/index.md) — `apps/documentation`. [Архитектура](./docs/apps/documentation/architecture/index.md) · [Запуск](./docs/apps/documentation/projectSetup/index.md) · [Публикация](./docs/apps/documentation/deployment/index.md) · [AGENTS](./apps/documentation/AGENTS.md).
 
 ## Проверки перед Pull Request
 

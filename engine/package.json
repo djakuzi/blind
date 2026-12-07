@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "exports": "./src/index.ts",
+  "imports": {
+    "#math": "./src/math/index.ts"
+  },
   "dependencies": {
     "three": "0.187.0"
   },

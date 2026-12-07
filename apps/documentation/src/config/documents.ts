@@ -15,6 +15,10 @@ export const rootDocumentMetadata: Record<string, Record<string, string>> = {
 export const rootDocuments = Object.keys(rootDocumentMetadata);
 
 const movedDocumentSlugs: Record<string, string> = {
+  'docs/engine/architecture/sections/layers.md': '/engine/sections/engine-flow',
+  'docs/engine/systems/sections/math.md': '/engine/architecture/sections/math',
+  'docs/game/architecture/sections/game-flow.md': '/game/sections/game-flow',
+  'docs/game/gameplay/index.md': '/game/sections/gameplay',
   'docs/apps/client/generators/sections/generate-docs-versions.md': '/client/generators/sections/generate-node-docs',
 };
 

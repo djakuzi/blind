@@ -44,7 +44,7 @@ export const sectionGroups: SectionGroup[] = [
         details: 'Архитектура · Интерфейс · Разработка',
       },
       {
-        kind: 'documents',
+        kind: 'category',
         directory: 'docs/apps/documentation',
         title: 'Сайт документации',
         description: 'Устройство и сопровождение сайта документации.',

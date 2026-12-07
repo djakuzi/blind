@@ -14,8 +14,8 @@ description: >
 ## Источники
 
 - `docs/game/index.md` — концепция, принятые решения и состояние проекта.
-- `docs/game/sections/gameplay.md` — правила боя и открытые вопросы.
-- `docs/game/sections/game-flow.md` — технические ограничения, если механика влияет на симуляцию.
+- `docs/game/gameplay/index.md` — правила боя и открытые вопросы.
+- `docs/game/architecture/sections/game-flow.md` — технические ограничения, если механика влияет на симуляцию.
 - `docs/apps/client/architecture/sections/match-flow.md` — если решение влияет на проведение сетевого матча.
 - `AGENTS.md`, `game/AGENTS.md`, `apps/client/AGENTS.md` — порядок работы.
 
