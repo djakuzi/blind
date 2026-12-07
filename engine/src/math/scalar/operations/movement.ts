@@ -1,4 +1,5 @@
 import * as MathUtils from 'three/src/math/MathUtils.js';
+import { isWithinTolerance } from '../helpers';
 
 export const movement = {
   /** Requires non-negative lambda and deltaTime in seconds. */
@@ -8,7 +9,7 @@ export const movement = {
   moveTowards: (current: number, target: number, maxDelta: number): number => {
     const difference = target - current;
 
-    if (Math.abs(difference) <= maxDelta) return target;
+    if (isWithinTolerance(difference, maxDelta)) return target;
 
     return current + Math.sign(difference) * maxDelta;
   },

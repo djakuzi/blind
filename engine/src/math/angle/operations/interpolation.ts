@@ -1,4 +1,4 @@
-import { normalize } from '../helpers/normalization';
+import { normalize } from '../helpers';
 import { normalization } from './normalization';
 
 const { difference } = normalization;

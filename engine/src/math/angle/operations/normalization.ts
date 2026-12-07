@@ -1,4 +1,4 @@
-import { normalize, normalizeSigned } from '../helpers/normalization';
+import { normalize, normalizeSigned } from '../helpers';
 
 const difference = (from: number, to: number): number => normalizeSigned(normalize(to) - normalize(from));
 

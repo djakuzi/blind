@@ -1,6 +1,5 @@
 import type { iVector3 } from '../vector3.types';
-import { writeVector } from '../helpers/conversion';
-import { scratchA } from '../helpers/scratch';
+import { writeVector, scratchA } from '../helpers';
 
 export const creation = {
   create: (x = 0, y = 0, z = 0, out?: iVector3): iVector3 => writeVector(scratchA.set(x, y, z), out),

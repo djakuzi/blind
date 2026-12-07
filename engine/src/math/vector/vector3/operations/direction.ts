@@ -1,6 +1,5 @@
 import type { iVector3 } from '../vector3.types';
-import { toThree, writeVector } from '../helpers/conversion';
-import { scratchA, scratchB } from '../helpers/scratch';
+import { toThree, writeVector, scratchA, scratchB } from '../helpers';
 
 export const direction = {
   /** A zero vector remains zero. */
