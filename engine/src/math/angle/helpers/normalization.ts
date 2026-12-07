@@ -9,3 +9,5 @@ export const normalizeSigned = (angle: number): number => {
 
   return normalized >= Math.PI ? normalized - FULL_TURN : normalized;
 };
+
+export const difference = (from: number, to: number): number => normalizeSigned(normalize(to) - normalize(from));

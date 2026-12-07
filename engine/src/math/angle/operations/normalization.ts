@@ -1,6 +1,4 @@
-import { normalize, normalizeSigned } from '../helpers';
-
-const difference = (from: number, to: number): number => normalizeSigned(normalize(to) - normalize(from));
+import { normalize, normalizeSigned, difference } from '../helpers';
 
 export const normalization = {
   /** Returns an angle in [0, 2 * PI). */
