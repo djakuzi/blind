@@ -1,6 +1,7 @@
 import { conversion } from './operations/conversion';
 import { normalization } from './operations/normalization';
 import { interpolation } from './operations/interpolation';
+import { movement } from './operations/movement';
 
 /**
  * Operations on finite angles in radians, except explicit degree conversions.
@@ -10,4 +11,5 @@ export const Angle = {
   ...conversion,
   ...normalization,
   ...interpolation,
+  ...movement,
 };

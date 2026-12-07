@@ -1,5 +1,6 @@
 import { range } from './operations/range';
 import { interpolation } from './operations/interpolation';
+import { movement } from './operations/movement';
 import { comparison } from './operations/comparison';
 
 /**
@@ -9,5 +10,6 @@ import { comparison } from './operations/comparison';
 export const Scalar = {
   ...range,
   ...interpolation,
+  ...movement,
   ...comparison,
 };
