@@ -5,9 +5,9 @@
 ## Источники
 
 - [Правила кода](../docs/game/code/index.md) — TypeScript, именование, импорты и проверки.
-- [Архитектура игры](../docs/game/sections/game-flow.md) — симуляция, состояние, команды и публичный API.
-- [Игровой процесс](../docs/game/sections/gameplay.md) — согласованные механики.
-- [Архитектура движка](../docs/engine/sections/engine-flow.md) — технические механизмы Engine.
+- [Архитектура игры](../docs/game/architecture/sections/game-flow.md) — симуляция, состояние, команды и публичный API.
+- [Игровой процесс](../docs/game/gameplay/index.md) — согласованные механики.
+- [Архитектура движка](../docs/engine/architecture/sections/engine-flow.md) — технические механизмы Engine.
 - Плагин `blind-game`: [Game Architecture](../.ai-core/game/skills/game-architecture/SKILL.md), [Game Design](../.ai-core/game/skills/game-design/SKILL.md).
 - При интеграции технических механизмов — [Engine Architecture](../.ai-core/engine/skills/engine-architecture/SKILL.md).
 

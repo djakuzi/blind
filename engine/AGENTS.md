@@ -5,8 +5,8 @@
 ## Источники
 
 - [Правила кода](../docs/engine/code/index.md) — TypeScript, именование, импорты и проверки.
-- [Архитектура движка](../docs/engine/sections/engine-flow.md) — технические контракты и границы.
-- [Архитектура игры](../docs/game/sections/game-flow.md) — потребитель Engine и границы правил боя.
+- [Архитектура движка](../docs/engine/architecture/sections/engine-flow.md) — технические контракты и границы.
+- [Архитектура игры](../docs/game/architecture/sections/game-flow.md) — потребитель Engine и границы правил боя.
 - Плагин `blind-engine`: [Engine Architecture](../.ai-core/engine/skills/engine-architecture/SKILL.md) — skill перед специализированной задачей.
 
 ## Правила

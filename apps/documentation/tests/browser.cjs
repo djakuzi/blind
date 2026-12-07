@@ -49,10 +49,14 @@ async function check(name, run) {
     await go('client/projectSetup/');
     assert.deepEqual(await page.locator('.blind-sidebar-heading').allTextContents(),
       ['Приложения', 'Игровые модули', 'Разработка', 'Прочее']);
-    await page.locator('.blind-sidebar-docs a').click();
+    await page.locator('.blind-sidebar-docs > .menu__list-item-collapsible > a').click();
     await page.waitForURL('**/documentation/');
     // The route can change before Docusaurus finishes rendering the active sidebar item.
-    await page.locator('.blind-sidebar-docs a[aria-current="page"]').waitFor();
+    await page.locator('.blind-sidebar-docs > .menu__list-item-collapsible > a[aria-current="page"]').waitFor();
+    for (const route of ['documentation/projectSetup/', 'documentation/architecture/', 'documentation/deployment/', 'documentation/interface/', 'engine/architecture/', 'engine/sections/engine-flow/', 'game/architecture/', 'game/sections/game-flow/', 'game/sections/gameplay/']) {
+      await go(route);
+      await page.locator('.theme-doc-markdown h1').waitFor();
+    }
   });
   await check('repository overview pages', async () => {
     await go('about/');

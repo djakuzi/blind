@@ -11,8 +11,8 @@ description: >
 ## Источники
 
 - `engine/AGENTS.md`, `AGENTS.md` — границы модуля и порядок работы.
-- `docs/engine/sections/engine-flow.md` — технические контракты и открытые вопросы.
-- `docs/game/sections/game-flow.md` — требования потребителя Game, координаты и границы правил боя.
+- `docs/engine/architecture/sections/engine-flow.md` — технические контракты и открытые вопросы.
+- `docs/game/architecture/sections/game-flow.md` — требования потребителя Game, координаты и границы правил боя.
 
 ## Порядок работы
 
