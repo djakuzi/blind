@@ -1,1 +1,1 @@
-export { Scalar } from './scalar';
+export * from './scalar';

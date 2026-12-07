@@ -1,2 +1,2 @@
-export { Vector3 } from './vector3';
-export type { iVector3 } from './vector3.types';
+export * from './vector3';
+export * from './vector3.types';
