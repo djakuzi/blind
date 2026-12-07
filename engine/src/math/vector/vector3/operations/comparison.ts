@@ -1,4 +1,4 @@
-import { isWithinTolerance } from '../../../helpers/tolerance';
+import { isWithinTolerance } from '../helpers/tolerance';
 import type { iVector3 } from '../vector3.types';
 
 export const comparison = {

@@ -1,4 +1,4 @@
-import { moveTowards } from '../../../helpers/movement';
+import { moveTowards } from '../helpers/movement';
 import { normalize, difference } from '../helpers/normalization';
 
 export const movement = {

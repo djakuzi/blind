@@ -1,5 +1,5 @@
 import * as MathUtils from 'three/src/math/MathUtils.js';
-import { moveTowards } from '../../../helpers/movement';
+import { moveTowards } from '../helpers/movement';
 
 export const movement = {
   /** Requires non-negative lambda and deltaTime in seconds. */
