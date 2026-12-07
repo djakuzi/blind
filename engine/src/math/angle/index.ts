@@ -1,1 +1,1 @@
-export * from './angle';
+export * from './angle/angle';
