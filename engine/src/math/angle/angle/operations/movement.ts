@@ -1,4 +1,4 @@
-import { Scalar } from '../../scalar';
+import { Scalar } from '../../../scalar';
 import { normalize, difference } from '../helpers/normalization';
 
 export const movement = {

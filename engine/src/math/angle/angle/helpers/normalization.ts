@@ -1,4 +1,4 @@
-import { Scalar } from '../../scalar';
+import { Scalar } from '../../../scalar';
 
 const FULL_TURN = 2 * Math.PI;
 
