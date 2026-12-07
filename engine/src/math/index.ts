@@ -1,6 +1,6 @@
-import { scalar } from './scalar';
-import { vector } from './vector';
-import { angle } from './angle';
+import * as scalar from './scalar';
+import * as vector from './vector';
+import * as angle from './angle';
 
 export const math = {
   ...scalar,

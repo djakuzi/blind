@@ -1,5 +1,1 @@
-import * as scalarModule from './scalar/scalar';
-
-export const scalar = {
-  ...scalarModule,
-};
+export * from './scalar/scalar';
