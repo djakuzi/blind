@@ -1,10 +1,9 @@
 import { math } from '#math';
 import type { iVector3 } from '#math';
-import { assertFinitePoint } from '../helpers/validation';
 import type { iSphere } from './sphere.types';
 
 const create = (center: Readonly<iVector3>, radius: number): iSphere => {
-  assertFinitePoint(center);
+  if (!math.Vector3.isFinite(center)) throw new RangeError('Geometry coordinates must be finite');
   if (!Number.isFinite(radius) || radius < 0) throw new RangeError('Invalid sphere radius');
 
   return { center: math.Vector3.copy(center), radius };

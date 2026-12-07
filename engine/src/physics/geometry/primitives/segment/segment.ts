@@ -1,13 +1,11 @@
 import { math } from '#math';
 import type { iVector3 } from '#math';
-import { assertFinitePoint } from '../helpers/validation';
 import type { iSegment } from './segment.types';
 
 const length = ({ start, end }: iSegment): number => Math.hypot(end.x - start.x, end.y - start.y, end.z - start.z);
 
 const create = (start: Readonly<iVector3>, end: Readonly<iVector3>): iSegment => {
-  assertFinitePoint(start);
-  assertFinitePoint(end);
+  if (!math.Vector3.isFinite(start) || !math.Vector3.isFinite(end)) throw new RangeError('Geometry coordinates must be finite');
   if (!Number.isFinite(length({ start, end }))) throw new RangeError('Segment length exceeds the supported range');
 
   return { start: math.Vector3.copy(start), end: math.Vector3.copy(end) };
