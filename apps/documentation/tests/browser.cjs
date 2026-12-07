@@ -53,7 +53,7 @@ async function check(name, run) {
     await page.waitForURL('**/documentation/');
     // The route can change before Docusaurus finishes rendering the active sidebar item.
     await page.locator('.blind-sidebar-docs > .menu__list-item-collapsible > a[aria-current="page"]').waitFor();
-    for (const route of ['documentation/projectSetup/', 'documentation/architecture/', 'documentation/deployment/', 'documentation/interface/', 'engine/architecture/', 'engine/sections/engine-flow/', 'engine/systems/', 'engine/architecture/sections/math/', 'game/architecture/', 'game/sections/game-flow/', 'game/sections/gameplay/']) {
+    for (const route of ['documentation/projectSetup/', 'documentation/architecture/', 'documentation/deployment/', 'documentation/interface/', 'engine/architecture/', 'engine/sections/engine-flow/', 'engine/architecture/sections/dependencies/', 'engine/systems/', 'engine/architecture/sections/math/', 'game/architecture/', 'game/sections/game-flow/', 'game/sections/gameplay/']) {
       await go(route);
       await page.locator('.theme-doc-markdown h1').waitFor();
     }

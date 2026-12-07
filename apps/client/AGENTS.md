@@ -27,7 +27,7 @@
 | Input, действия, контексты, слои, фокус | `docs/apps/client/architecture/sections/input-flow.md` |
 | концепция Blind и текущее состояние игры | `docs/game/index.md` |
 | правила боя, персонажи, режимы | `docs/game/gameplay/index.md` |
-| самостоятельные модули Game и Engine, симуляция, состояние, физика, рендер | `docs/game/architecture/sections/game-flow.md`, `docs/engine/architecture/sections/engine-flow.md` |
+| самостоятельные модули Game и Engine, симуляция, состояние, физика, рендер | `docs/game/architecture/sections/game-flow.md`, `docs/engine/architecture/index.md` |
 | Match, клиент и сервер, сетевой протокол, синхронизация | `docs/apps/client/architecture/sections/match-flow.md` |
 | соглашения TypeScript и Vue | `docs/apps/client/code/rules/codeStyle.md` |
 | props Vue-компонентов | `docs/apps/client/code/rules/componentProps.md` |

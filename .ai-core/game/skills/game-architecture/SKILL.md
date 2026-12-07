@@ -13,7 +13,7 @@ description: >
 - `game/AGENTS.md`, `AGENTS.md` — границы модуля и порядок работы.
 - `docs/game/architecture/sections/game-flow.md` — симуляция, состояние и публичный API.
 - `docs/game/gameplay/index.md` — согласованные правила боя.
-- `docs/engine/architecture/sections/engine-flow.md` — технические возможности Engine.
+- `docs/engine/architecture/index.md` — технические возможности Engine.
 
 Проверяй готовность реализации по текущему коду. Открытые вопросы согласовывай до изменения контрактов.
 
