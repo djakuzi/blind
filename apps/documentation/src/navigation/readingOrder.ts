@@ -60,11 +60,12 @@ export const readingOrder = [
   'docs/game/code/rules/codeVerification',
   'docs/engine/architecture/index',
   'docs/engine/architecture/sections/engine-flow',
-  'docs/engine/architecture/sections/math',
   'docs/engine/code/index',
   'docs/engine/code/rules/codeStyle',
   'docs/engine/code/rules/codeFormatting',
   'docs/engine/code/rules/codeVerification',
+  'docs/engine/systems/index',
+  'docs/engine/systems/sections/math',
   // Repository-wide workflow and agent rules.
   'docs/project/workflow/rules/gitRule',
   'docs/project/workflow/rules/requestRule',
