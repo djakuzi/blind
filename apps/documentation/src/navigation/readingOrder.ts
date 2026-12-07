@@ -67,6 +67,7 @@ export const readingOrder = [
   'docs/engine/code/rules/codeVerification',
   'docs/engine/systems/index',
   'docs/engine/systems/sections/math',
+  'docs/engine/systems/sections/ecs',
   // Repository-wide workflow and agent rules.
   'docs/project/workflow/rules/gitRule',
   'docs/project/workflow/rules/requestRule',

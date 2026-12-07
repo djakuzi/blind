@@ -5,7 +5,8 @@
   "type": "module",
   "exports": "./src/index.ts",
   "imports": {
-    "#math": "./src/math/index.ts"
+    "#math": "./src/math/index.ts",
+    "#ecs": "./src/ecs/index.ts"
   },
   "dependencies": {
     "three": "0.187.0"
