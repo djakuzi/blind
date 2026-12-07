@@ -1,5 +1,5 @@
 import * as MathUtils from 'three/src/math/MathUtils.js';
-import { isWithinTolerance } from '../helpers';
+import { isWithinTolerance } from '../helpers/tolerance';
 
 export const movement = {
   /** Requires non-negative lambda and deltaTime in seconds. */

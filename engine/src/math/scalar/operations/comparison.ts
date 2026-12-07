@@ -1,4 +1,4 @@
-import { isWithinTolerance } from '../helpers';
+import { isWithinTolerance } from '../helpers/tolerance';
 
 export const comparison = {
   /** Absolute tolerance; requires a non-negative epsilon. */

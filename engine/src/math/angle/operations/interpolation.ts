@@ -1,4 +1,4 @@
-import { normalize, difference } from '../helpers';
+import { normalize, difference } from '../helpers/normalization';
 
 export const interpolation = {
   /** Shortest-path interpolation; allows extrapolation. Returns a normalized angle. */

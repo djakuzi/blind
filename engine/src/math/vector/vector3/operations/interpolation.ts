@@ -1,5 +1,6 @@
 import type { iVector3 } from '../vector3.types';
-import { toThree, writeVector, scratchA, scratchB } from '../helpers';
+import { toThree, writeVector } from '../helpers/conversion';
+import { scratchA, scratchB } from '../helpers/scratch';
 
 export const interpolation = {
   /** Allows extrapolation when t is outside [0, 1]. */

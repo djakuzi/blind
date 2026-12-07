@@ -1,5 +1,6 @@
 import type { iVector3 } from '../vector3.types';
-import { toThree, writeVector, scratchA, scratchB } from '../helpers';
+import { toThree, writeVector } from '../helpers/conversion';
+import { scratchA, scratchB } from '../helpers/scratch';
 
 export const arithmetic = {
   add: (a: Readonly<iVector3>, b: Readonly<iVector3>, out?: iVector3): iVector3 =>

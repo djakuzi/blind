@@ -1,5 +1,5 @@
 import { Scalar } from '../../scalar';
-import { normalize, difference } from '../helpers';
+import { normalize, difference } from '../helpers/normalization';
 
 export const movement = {
   /** Requires a non-negative maxDelta in radians. Returns a normalized angle without overshooting. */

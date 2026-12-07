@@ -1,4 +1,4 @@
-import { normalize, normalizeSigned, difference } from '../helpers';
+import { normalize, normalizeSigned, difference } from '../helpers/normalization';
 
 export const normalization = {
   /** Returns an angle in [0, 2 * PI). */
