@@ -31,7 +31,7 @@
     "desktop:package:linux": "npm run desktop:build && npx --yes electron-builder@26.15.3 --config electron/build/electron-builder.yml --linux --publish never"
   },
   "dependencies": {
-    "@capacitor/android": "^8.5.0",
+    "@capacitor/android": "^9.0.0",
     "@capacitor/app": "^8.1.0",
     "@capacitor/core": "^8.5.0",
     "@capacitor/device": "^8.0.3",
