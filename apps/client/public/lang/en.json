@@ -66,7 +66,7 @@
         "ui": {
           "interface": "Interface",
           "theme": "Theme",
-          "scale": "Interface size",
+          "scale": "Size",
           "sound": "Sound",
           "soundSaveError": "Your sound setting may not be saved after restarting the app.",
           "language": "Language",
