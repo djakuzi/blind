@@ -95,6 +95,13 @@ export function createWebAudioEngine(loadAudioData: tAudioDataLoader): iAudioAda
     return audioContext;
   }
 
+  function readOutputLatencyMs() {
+    if (audioContext?.state !== 'running') return null;
+
+    const latency = audioContext.outputLatency;
+    return Number.isFinite(latency) && latency > 0 ? latency * 1000 : null;
+  }
+
   function getMasterGain() {
     getAudioContext();
 
@@ -230,12 +237,16 @@ export function createWebAudioEngine(loadAudioData: tAudioDataLoader): iAudioAda
         contextState: context.state,
         sampleRate: context.sampleRate,
         baseLatencyMs: context.baseLatency == null ? null : context.baseLatency * 1000,
-        outputLatencyMs: context.outputLatency == null ? null : context.outputLatency * 1000,
+        outputLatencyMs: readOutputLatencyMs(),
       });
     }
   }
 
   return {
+    async getOutputLatency() {
+      return { value: readOutputLatencyMs() };
+    },
+
     subscribeOutput(callback) {
       onOutput = callback;
       if (audioContext) stopWatchingOutput = watchOutput(audioContext, callback);

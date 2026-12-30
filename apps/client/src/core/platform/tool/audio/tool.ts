@@ -94,6 +94,10 @@ export function createAudioTool(adapter: iAudioAdapter) {
     }
   }
 
+  async function getOutputLatency() {
+    return adapter.getOutputLatency();
+  }
+
   async function activate() {
     await ensureCompleteSubscription();
 
@@ -325,6 +329,7 @@ export function createAudioTool(adapter: iAudioAdapter) {
 
   return {
     activate,
+    getOutputLatency,
     preload,
     play,
     loop,

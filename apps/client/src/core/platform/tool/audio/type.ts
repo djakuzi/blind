@@ -1,4 +1,4 @@
-import type { iPlatformActionResult, iPlatformSubscription } from '../../type';
+import type { iPlatformActionResult, iPlatformSubscription, iPlatformValue } from '../../type';
 
 export interface iAudioResource {
   id: string;
@@ -35,6 +35,7 @@ export interface iAudioOutput {
 export type tAudioOutputCallback = (output: iAudioOutput) => void;
 
 export interface iAudioAdapter {
+  getOutputLatency(): Promise<iPlatformValue<number | null>>;
   subscribeOutput(callback: tAudioOutputCallback): iPlatformSubscription;
   activate(): Promise<iPlatformActionResult>;
   preloadResource(audio: iAudioPreloadResource): Promise<void>;

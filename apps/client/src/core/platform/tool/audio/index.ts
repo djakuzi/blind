@@ -19,5 +19,5 @@ const AudioAdapter = resolveRuntimeAdapter({
   desktop: DesktopAudioAdapter,
 });
 
-export const { activate, preload, play, loop, setLoopVolume, stop, setMuted, setDiagnosticsEnabled, destroy } =
+export const { activate, getOutputLatency, preload, play, loop, setLoopVolume, stop, setMuted, setDiagnosticsEnabled, destroy } =
   createAudioTool(AudioAdapter);

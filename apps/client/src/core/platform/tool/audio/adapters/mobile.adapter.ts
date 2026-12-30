@@ -134,6 +134,10 @@ async function ensureLoopPreloaded(pool: iMobileAudioPool) {
 }
 
 export const MobileAudioAdapter: iAudioAdapter = {
+  async getOutputLatency() {
+    return { value: null };
+  },
+
   subscribeOutput(callback) {
     let active = true;
     let receivedChange = false;
