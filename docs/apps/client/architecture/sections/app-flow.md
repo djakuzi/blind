@@ -58,7 +58,7 @@
 | main | setup, router |
 | setup | feature, store, overlay, shared, core |
 | router | view |
-| view | feature, layout, store, shared |
+| view | feature, layout, store, overlay, shared |
 | feature | store, domain, shared, core |
 | store | domain, shared, core |
 | provider | overlay, feature, store, shared |
