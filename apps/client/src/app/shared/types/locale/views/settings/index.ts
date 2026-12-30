@@ -1,6 +1,7 @@
 export interface LocaleViewSettings {
   index: {
     ui: {
+      interface: string;
       theme: string;
       scale: string;
       sound: string;

@@ -64,6 +64,7 @@
     "settings": {
       "index": {
         "ui": {
+          "interface": "Интерфейс",
           "theme": "Тема",
           "scale": "Размер интерфейса",
           "sound": "Звук",
