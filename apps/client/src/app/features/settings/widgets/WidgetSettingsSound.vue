@@ -9,6 +9,7 @@ import { SETTINGS_SOUND_VALUES } from '../constants/settingsOptions.const';
 import { useSettings } from '../composables/useSettings';
 
 export interface PropsWidgetSettingsSound {
+  stacked: boolean;
   locale: {
     settings: Pick<Locale['settings'], 'sound'>;
     ui: Pick<Locale['views']['settings']['index']['ui'], 'sound' | 'soundSaveError'>;
@@ -40,7 +41,7 @@ async function handleSoundEnabledChange(value: string) {
 
 <template>
   <AppFlex direction="column" width="100%" :gap="6" class="widget-settings-sound">
-    <AppFlex align="center" justify="between" :gap="10">
+    <AppFlex :direction="stacked ? 'column' : 'row'" :align="stacked ? 'start' : 'center'" justify="between" :gap="10">
       <AppText
         class="widget-settings-sound__label"
         :text="locale.ui.sound"
@@ -54,8 +55,8 @@ async function handleSoundEnabledChange(value: string) {
         :options="soundOptions"
         :sound="null"
         size="big"
-        width="fit-content"
-        max-width="60rem"
+        :width="stacked ? '100%' : 'fit-content'"
+        :max-width="stacked ? '100%' : '60rem'"
         @update:model-value="handleSoundEnabledChange"
       />
     </AppFlex>

@@ -11,7 +11,9 @@ import AppCard from '@/app/shared/components/elements/card/AppCard.vue';
 import AppSegmentedCard from '@/app/shared/components/ui/control/AppSegmentedCard.vue';
 import ViewLayout from '@/app/layouts/components/view/ViewLayout.vue';
 import { useLoaderRegistry } from '@/app/overlay/loader/composables/useLoaderRegistry';
+import { PlatformRuntime } from '@/core/platform';
 
+const isMobileDevice = PlatformRuntime.isMobileDevice();
 const route = useRoute();
 const router = useRouter();
 const loader = useLoaderRegistry();
@@ -123,12 +125,13 @@ async function handleLanguageChange(code: string) {
           <WidgetSettingsInterface
             v-if="activeSection === 'interface'"
             v-model:language-picker-open="isLanguagePickerOpen"
+            :stacked="isMobileDevice"
             :locale="{ settings: locale.settings, ui: settingsUi, languageModal: localeLanguageModal }"
             :languages="languages"
             :current-language="currentLanguage"
             @select-language="handleLanguageChange"
           />
-          <WidgetSettingsSound v-else :locale="{ settings: locale.settings, ui: settingsUi }" />
+          <WidgetSettingsSound v-else :stacked="isMobileDevice" :locale="{ settings: locale.settings, ui: settingsUi }" />
         </AppSwapTransition>
       </AppFlex>
     </AppCard>

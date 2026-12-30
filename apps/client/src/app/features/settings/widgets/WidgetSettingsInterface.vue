@@ -15,6 +15,7 @@ import { SETTINGS_SCALE_VALUES, SETTINGS_THEME_VALUES } from '../constants/setti
 import { useSettings } from '../composables/useSettings';
 
 export interface PropsWidgetSettingsInterface {
+  stacked: boolean;
   locale: {
     settings: Pick<Locale['settings'], 'theme' | 'scale'>;
     ui: Pick<Locale['views']['settings']['index']['ui'], 'interface' | 'theme' | 'scale' | 'language' | 'changeLanguage'>;
@@ -114,7 +115,7 @@ async function handleScaleModeChange(value: string) {
     width="100%"
     padding-x="0"
     :padding-y="8"
-    :options-row="{ gap: 10 }"
+    :options-row="{ direction: stacked ? 'column' : 'row', align: stacked ? 'start' : 'center', gap: 10 }"
     :options-divider="{ color: 'border-default', width: 'thin' }"
     :accessibility-label="locale.ui.interface"
   >
@@ -128,13 +129,19 @@ async function handleScaleModeChange(value: string) {
         :uppercase="true"
       />
 
-      <AppFlex class="widget-settings-interface__control" align="center" justify="end" width="fit-content" max-width="60rem">
+      <AppFlex
+        class="widget-settings-interface__control"
+        align="center"
+        :justify="stacked ? 'start' : 'end'"
+        :width="stacked ? '100%' : 'fit-content'"
+        :max-width="stacked ? '100%' : '60rem'"
+      >
         <AppSegmentedControl
           v-if="item.id === 'theme'"
           :model-value="appThemeMode"
           :options="themeOptions"
           size="big"
-          width="fit-content"
+          :width="stacked ? '100%' : 'fit-content'"
           max-width="100%"
           @update:model-value="handleThemeModeChange"
         />
@@ -144,7 +151,7 @@ async function handleScaleModeChange(value: string) {
           :model-value="appScaleMode"
           :options="scaleOptions"
           size="big"
-          width="fit-content"
+          :width="stacked ? '100%' : 'fit-content'"
           max-width="100%"
           @update:model-value="handleScaleModeChange"
         />

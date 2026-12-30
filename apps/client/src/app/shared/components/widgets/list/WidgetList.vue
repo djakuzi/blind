@@ -24,7 +24,7 @@ export interface PropsWidgetList<TItem extends Record<string, unknown> = Record<
   extends PropsWidth, PropsPadding, PropsGap, PropsSizeVariant, PropsAccessibilityLabel {
   items: readonly TItem[];
   itemKey?: string | ((item: TItem, index: number) => tWidgetListKey);
-  optionsRow?: Pick<PropsAppFlex, 'gap' | 'align' | 'justify' | 'wrap'>;
+  optionsRow?: Pick<PropsAppFlex, 'direction' | 'gap' | 'align' | 'justify' | 'wrap'>;
   optionsDivider?: iWidgetListDividerOptions;
 }
 </script>
@@ -66,6 +66,7 @@ const rowPaddingX = computed(() => resolvePaddingValue(props.paddingX));
 const rowPaddingY = computed(() => resolvePaddingValue(props.paddingY ?? ROW_PADDING_Y_MAP[props.size]));
 
 const rowProps = computed<NonNullable<PropsWidgetList<TItem>['optionsRow']>>(() => ({
+  direction: props.optionsRow?.direction ?? 'row',
   gap: props.optionsRow?.gap ?? 0,
   align: props.optionsRow?.align ?? 'center',
   justify: props.optionsRow?.justify ?? 'between',
