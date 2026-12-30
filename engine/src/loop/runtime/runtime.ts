@@ -32,7 +32,9 @@ export const createLoop = ({ tickRate = 60, maxTicksPerUpdate = 5, onTick }: iLo
   const update = (deltaTime: number): void => {
     assertIdle();
     lifecycle.assertActive();
+
     if (!Number.isFinite(deltaTime) || deltaTime < 0) throw new RangeError('Invalid loop delta time');
+
     if (lifecycle.getState() !== 'running') return;
 
     time.accumulate(deltaTime);
@@ -42,6 +44,7 @@ export const createLoop = ({ tickRate = 60, maxTicksPerUpdate = 5, onTick }: iLo
   const step = (): void => {
     assertIdle();
     lifecycle.assertActive();
+
     if (lifecycle.getState() === 'running') throw new Error('Cannot step a running loop');
 
     execute(runner.step);

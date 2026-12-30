@@ -9,7 +9,9 @@ export const createLoopLifecycle = () => {
 
   const transition = (from: tLoopState, to: tLoopState): void => {
     assertActive();
+
     if (state === to) return;
+
     if (state !== from) throw new Error(`Invalid loop transition: ${state} -> ${to}`);
 
     state = to;

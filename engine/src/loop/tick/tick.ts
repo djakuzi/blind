@@ -12,6 +12,7 @@ export const createTickRunner = (time: iLoopTime, onTick: tLoopTick, maxTicksPer
     if (!callback) throw new Error('Tick runner is disposed');
 
     const result = callback(time.deltaTime, time.getNextTick());
+
     if (result !== undefined) throw new Error('Loop tick must complete synchronously without a return value');
 
     time.completeTick();
