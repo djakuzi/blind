@@ -21,22 +21,38 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
     "@types/three": "0.187.0",
     "eslint": "^10.9.1",
     "eslint-config-prettier": "^10.1.8",
     "prettier": "^3.9.9",
     "typescript": "~6.0.2",
-    "typescript-eslint": "^8.68.0"
+    "typescript-eslint": "^8.68.0",
+    "vitest": "^3.2.7"
   },
   "engines": {
     "node": "^22.13.0 || >=24.0.0"
   },
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json",
-    "lint": "eslint src",
-    "lint:fix": "eslint src --fix",
-    "format:check": "prettier --check \"src/**/*.ts\" \"*.{json,mjs}\"",
-    "format": "prettier --write \"src/**/*.ts\" \"*.{json,mjs}\"",
-    "verify": "npm run typecheck && npm run lint && npm run format:check"
+    "typecheck": "tsc -p tsconfig.json && tsc -p tests/tsconfig.json",
+    "lint": "eslint src tests",
+    "lint:fix": "eslint src tests --fix",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.{ts,json}\" \"*.{json,mjs}\"",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.{ts,json}\" \"*.{json,mjs}\"",
+    "verify": "npm run typecheck && npm run lint && npm run format:check && npm run engine:test:all",
+    "test": "npm run engine:test:all",
+    "engine:test": "vitest watch tests",
+    "engine:test:all": "vitest run tests",
+    "engine:test:math": "vitest run tests/math/",
+    "engine:test:ecs": "vitest run tests/ecs/",
+    "engine:test:loop": "vitest run tests/loop/",
+    "engine:test:physics": "vitest run tests/physics/",
+    "engine:test:physics:geometry": "vitest run tests/physics/geometry.test.ts",
+    "engine:test:physics:components": "vitest run tests/physics/components.test.ts",
+    "engine:test:physics:motion": "vitest run tests/physics/motion.test.ts",
+    "engine:test:physics:collision": "vitest run tests/physics/collision.test.ts",
+    "engine:test:physics:resolution": "vitest run tests/physics/resolution.test.ts",
+    "engine:test:physics:simulation": "vitest run tests/physics/simulation.test.ts",
+    "engine:test:architecture": "vitest run tests/architecture/"
   }
 }

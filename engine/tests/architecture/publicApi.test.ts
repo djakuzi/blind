@@ -1,0 +1,35 @@
+import * as engine from '@blind/engine';
+import { assert, test } from 'vitest';
+import ts from 'typescript';
+import { dependencies, project, localPath } from './graph';
+
+// Проверяет: публичный вход пакета → доступны только согласованные подсистемы и операции Physics.
+test('package exports only supported entry points', () => {
+  assert.sameMembers(Object.keys(engine), ['math', 'ecs', 'loop', 'physics']);
+  assert.sameMembers(Object.keys(engine.physics), ['components', 'geometry', 'motion', 'collision', 'simulation']);
+  assert.sameMembers(Object.keys(engine.physics.collision), ['bounds', 'broadPhase', 'filtering', 'narrowPhase', 'ccd']);
+});
+
+// Проверяет: обход деклараций от публичного входа → типы сторонних пакетов не выходят в API.
+test('published declarations stay inside Engine', () => {
+  const program = ts.createProgram(project.fileNames, { ...project.options, noEmit: false, declaration: true, emitDeclarationOnly: true });
+  const declarations = new Map<string, string[]>();
+  const emitted = program.emit(undefined, (name, code) => {
+    const file = name.replace(/\.d\.ts$/, '.ts');
+    const key = localPath(file);
+    declarations.set(
+      key,
+      dependencies(file, code).map((edge) => edge.to),
+    );
+  });
+  assert.isFalse(emitted.emitSkipped);
+  const pending = new Set(['index.ts']);
+  for (const file of pending) {
+    const imports = declarations.get(file);
+    assert.isDefined(imports, 'Missing declaration for ' + file);
+    for (const target of imports) {
+      assert.isFalse(target.startsWith('../'), file + ' exposes ' + target);
+      pending.add(target);
+    }
+  }
+});
