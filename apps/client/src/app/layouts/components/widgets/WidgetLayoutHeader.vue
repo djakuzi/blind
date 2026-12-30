@@ -139,7 +139,7 @@ function handleActionBeforeLeave(element: Element) {
   display: flex;
   align-items: center;
   width: 100%;
-  padding: var(--app-safe-area-vertical) var(--app-safe-area-horizontal) var(--app-space-5);
+  padding: var(--app-safe-area-vertical) var(--app-safe-area-horizontal) var(--app-space-8);
 }
 
 .layout-header__action-area {
