@@ -53,6 +53,8 @@ export interface PropsAppSegmentedCard
   optionsFrame?: iAppSegmentedCardFrameOptions;
   equalWidth?: boolean;
   direction?: 'row' | 'column';
+  itemAlign?: 'start' | 'center';
+  itemBordered?: boolean;
 }
 
 export type tAppSegmentedCardTextOptions = Pick<PropsAppText, 'color' | 'fontSize' | 'fontWeight' | 'uppercase' | 'lineHeight'>;
@@ -78,6 +80,8 @@ const props = withDefaults(defineProps<PropsAppSegmentedCard>(), {
   size: 'middle',
   equalWidth: true,
   direction: 'row',
+  itemAlign: 'center',
+  itemBordered: true,
   input: undefined,
   borderRadius: 'md',
   width: 'auto',
@@ -193,6 +197,8 @@ const { setTarget } = useInputTargets<string>(inputAction, (value, event) => {
       }"
       class="app-segmented-card__item"
       :class="{
+        'app-segmented-card__item--start': itemAlign === 'start',
+        'app-segmented-card__item--borderless': !itemBordered,
         'app-segmented-card__item--selected': isOptionSelected(option),
         'app-segmented-card__item--disabled': option.disabled,
       }"
@@ -276,6 +282,14 @@ const { setTarget } = useInputTargets<string>(inputAction, (value, event) => {
     background-color var(--app-motion-duration-base) var(--app-motion-ease-default),
     border-color var(--app-motion-duration-base) var(--app-motion-ease-default),
     color var(--app-motion-duration-base) var(--app-motion-ease-default);
+
+  &.app-segmented-card__item--start {
+    justify-content: flex-start;
+  }
+
+  &.app-segmented-card__item--borderless {
+    border-color: transparent;
+  }
 
   &.app-segmented-card__item--selected:not(:disabled) {
     border-color: var(--app-color-primary);
