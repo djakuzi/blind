@@ -4,7 +4,9 @@ import type {
   iAudioAdapter,
   iAudioLoopOptions,
   iAudioLoopVolumeOptions,
+  iAudioOutput,
   iAudioPlayOptions,
+  tAudioOutputCallback,
   iAudioPreloadResource,
   iAudioResource,
   tAudioCompleteCallback,
@@ -24,6 +26,43 @@ interface iWebAudioLoopSource {
 export function createWebAudioEngine(loadAudioData: tAudioDataLoader): iAudioAdapter {
   let audioContext: AudioContext | undefined;
   let masterGain: GainNode | undefined;
+  let onOutput: tAudioOutputCallback | undefined;
+  let stopWatchingOutput: (() => void) | undefined;
+
+  function watchOutput(context: AudioContext, callback: tAudioOutputCallback) {
+    const devices = navigator.mediaDevices;
+    let revision = 0;
+
+    async function refresh() {
+      const request = ++revision;
+      const sink = 'sinkId' in context ? context.sinkId : '';
+      if (typeof sink !== 'string') {
+        callback({ outputDevice: null, outputRoute: 'none' });
+        return;
+      }
+
+      let outputDevice: string | null = null;
+      try {
+        const list = await devices?.enumerateDevices();
+        const device = list?.find((item) => item.kind === 'audiooutput' && item.deviceId === (sink || 'default'));
+        outputDevice = device?.label || null;
+      } catch {
+        // Device labels may be unavailable without media permissions.
+      }
+
+      if (request === revision) callback({ outputDevice, outputRoute: sink ? 'selected' : 'default' });
+    }
+
+    context.addEventListener('sinkchange', refresh);
+    devices?.addEventListener('devicechange', refresh);
+    void refresh();
+
+    return () => {
+      revision++;
+      context.removeEventListener('sinkchange', refresh);
+      devices?.removeEventListener('devicechange', refresh);
+    };
+  }
 
   const resources = new Map<string, iWebAudioResource>();
   const activeSources = new Map<string, Set<AudioBufferSourceNode>>();
@@ -46,6 +85,9 @@ export function createWebAudioEngine(loadAudioData: tAudioDataLoader): iAudioAda
     } catch {
       audioContext = new AudioContext();
     }
+
+    stopWatchingOutput?.();
+    if (onOutput) stopWatchingOutput = watchOutput(audioContext, onOutput);
 
     masterGain = audioContext.createGain();
     masterGain.connect(audioContext.destination);
@@ -106,12 +148,16 @@ export function createWebAudioEngine(loadAudioData: tAudioDataLoader): iAudioAda
     stopSource(loop.source);
   }
 
-  async function createSource(audio: iAudioResource, options: iAudioPlayOptions, isLoop: boolean) {
+  async function createSource(audio: iAudioResource, options: iAudioPlayOptions, isLoop: boolean, diagnostics?: iAudioOutput) {
+    const startedAt = diagnostics ? performance.now() : 0;
+    let resumeMs = 0;
     const resource = getResource(audio);
     const context = getAudioContext();
 
     if (context.state === 'suspended') {
+      const resumeStartedAt = diagnostics ? performance.now() : 0;
       await context.resume();
+      if (diagnostics) resumeMs = performance.now() - resumeStartedAt;
     }
 
     if (context.state !== 'running') {
@@ -172,9 +218,37 @@ export function createWebAudioEngine(loadAudioData: tAudioDataLoader): iAudioAda
     }
 
     source.start(context.currentTime + delay, offset);
+
+    if (diagnostics) {
+      console.debug(`[Audio] ${audio.id}`, {
+        engine: 'WebAudio',
+        ...diagnostics,
+        isLoop,
+        preparationMs: performance.now() - startedAt - resumeMs,
+        resumeMs,
+        scheduledDelayMs: delay * 1000,
+        contextState: context.state,
+        sampleRate: context.sampleRate,
+        baseLatencyMs: context.baseLatency == null ? null : context.baseLatency * 1000,
+        outputLatencyMs: context.outputLatency == null ? null : context.outputLatency * 1000,
+      });
+    }
   }
 
   return {
+    subscribeOutput(callback) {
+      onOutput = callback;
+      if (audioContext) stopWatchingOutput = watchOutput(audioContext, callback);
+
+      return {
+        unsubscribe() {
+          stopWatchingOutput?.();
+          stopWatchingOutput = undefined;
+          onOutput = undefined;
+        },
+      };
+    },
+
     async activate() {
       const context = getAudioContext();
 
@@ -197,16 +271,16 @@ export function createWebAudioEngine(loadAudioData: tAudioDataLoader): iAudioAda
       });
     },
 
-    playResource(audio, options) {
-      return createSource(audio, options, false);
+    playResource(audio, options, diagnostics) {
+      return createSource(audio, options, false, diagnostics);
     },
 
-    startLoop(audio, options: iAudioLoopOptions) {
+    startLoop(audio, options: iAudioLoopOptions, diagnostics) {
       if (loopSources.has(audio.id)) {
         return Promise.resolve();
       }
 
-      return createSource(audio, options, true);
+      return createSource(audio, options, true, diagnostics);
     },
 
     async setLoopVolume(audio: iAudioResource, options: iAudioLoopVolumeOptions) {

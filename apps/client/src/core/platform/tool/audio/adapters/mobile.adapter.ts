@@ -134,6 +134,30 @@ async function ensureLoopPreloaded(pool: iMobileAudioPool) {
 }
 
 export const MobileAudioAdapter: iAudioAdapter = {
+  subscribeOutput(callback) {
+    let active = true;
+    let receivedChange = false;
+    const listener = NativeAudio.addListener('audioRouteChange', ({ route }) => {
+      if (!active) return;
+      receivedChange = true;
+      callback({ outputDevice: null, outputRoute: route });
+    }).catch(() => undefined);
+
+    NativeAudio.getAudioRoute()
+      .then(({ route }) => {
+        if (active && !receivedChange) callback({ outputDevice: null, outputRoute: route });
+      })
+      .catch(() => undefined);
+
+    return {
+      async unsubscribe() {
+        active = false;
+        const handle = await listener;
+        await handle?.remove().catch(() => undefined);
+      },
+    };
+  },
+
   async activate() {
     await ensureConfigured();
 
@@ -159,7 +183,7 @@ export const MobileAudioAdapter: iAudioAdapter = {
     });
   },
 
-  async playResource(audio, options) {
+  async playResource(audio, options, diagnostics) {
     const pool = getAudioPool(audio.id);
     const assetId = pool.playAssetIds[pool.nextPlayIndex];
 
@@ -169,11 +193,24 @@ export const MobileAudioAdapter: iAudioAdapter = {
 
     pool.nextPlayIndex = (pool.nextPlayIndex + 1) % pool.playAssetIds.length;
 
-    await NativeAudio.play(createPlayOptions(assetId, options, audio.volume));
+    const playOptions = createPlayOptions(assetId, options, audio.volume);
+    const startedAt = diagnostics ? performance.now() : 0;
+    await NativeAudio.play(playOptions);
+
+    if (diagnostics) {
+      console.debug(`[Audio] ${audio.id}`, {
+        engine: 'NativeAudio',
+        ...diagnostics,
+        isLoop: false,
+        playCallMs: performance.now() - startedAt,
+        scheduledDelayMs: (playOptions.delay ?? 0) * 1000,
+      });
+    }
   },
 
-  async startLoop(audio, options: iAudioLoopOptions) {
+  async startLoop(audio, options: iAudioLoopOptions, diagnostics) {
     const pool = getAudioPool(audio.id);
+    const startedAt = diagnostics ? performance.now() : 0;
 
     await ensureLoopPreloaded(pool);
 
@@ -182,9 +219,20 @@ export const MobileAudioAdapter: iAudioAdapter = {
       volume: HelperAudio.normalizeNativeVolume(HelperAudio.normalizeVolume(audio.volume) * HelperAudio.normalizeVolume(options.volume)),
     });
 
+    const loopStartedAt = diagnostics ? performance.now() : 0;
     await NativeAudio.loop({
       assetId: pool.loopAssetId,
     });
+
+    if (diagnostics) {
+      console.debug(`[Audio] ${audio.id}`, {
+        engine: 'NativeAudio',
+        ...diagnostics,
+        isLoop: true,
+        preparationMs: loopStartedAt - startedAt,
+        loopCallMs: performance.now() - loopStartedAt,
+      });
+    }
   },
 
   async setLoopVolume(audio, options: iAudioLoopVolumeOptions) {

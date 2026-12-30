@@ -16,6 +16,7 @@ export interface AppStateConfig {
 
 export interface AppConfig {
   mode: AppMode;
+  diagnostics: boolean;
   version: string;
   state: AppStateConfig;
   deepLink: AppDeepLinkConfig;

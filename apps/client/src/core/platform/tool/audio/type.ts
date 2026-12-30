@@ -27,11 +27,19 @@ export interface iAudioLoopVolumeOptions {
 
 export type tAudioCompleteCallback = (assetId: string) => void;
 
+export interface iAudioOutput {
+  outputDevice: string | null;
+  outputRoute: 'default' | 'selected' | 'none' | 'speaker' | 'earpiece' | 'external' | null;
+}
+
+export type tAudioOutputCallback = (output: iAudioOutput) => void;
+
 export interface iAudioAdapter {
+  subscribeOutput(callback: tAudioOutputCallback): iPlatformSubscription;
   activate(): Promise<iPlatformActionResult>;
   preloadResource(audio: iAudioPreloadResource): Promise<void>;
-  playResource(audio: iAudioResource, options: iAudioPlayOptions): Promise<void>;
-  startLoop(audio: iAudioResource, options: iAudioLoopOptions): Promise<void>;
+  playResource(audio: iAudioResource, options: iAudioPlayOptions, diagnostics?: iAudioOutput): Promise<void>;
+  startLoop(audio: iAudioResource, options: iAudioLoopOptions, diagnostics?: iAudioOutput): Promise<void>;
   setLoopVolume(audio: iAudioResource, options: iAudioLoopVolumeOptions): Promise<void>;
   stopResource(assetId: string): Promise<void>;
   subscribeComplete(callback: tAudioCompleteCallback): Promise<iPlatformSubscription>;

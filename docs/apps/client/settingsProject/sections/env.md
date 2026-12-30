@@ -22,6 +22,7 @@ Mode-файлы Vite и переменные, из которых `src/config` �
 | `APP_DEEPLINK_SCHEME` | схема deeplink без `://`, например `example` |
 | `APP_STATE_CHECK_VERSION` | включает проверку версии при запуске |
 | `APP_STATE_CHECK_VERSION_PROMPT` | предлагать обновиться, если версия на сервере другая и пользователь не отложил обновление |
+| `APP_DIAGNOSTICS` | `true` включает вывод диагностики в консоль через `console.debug` только при `APP_MODE=dev`. По умолчанию `false`. В `prod` флаг игнорируется. |
 | `API_TARGET` | адрес API для этого режима |
 
 ## Версия приложения

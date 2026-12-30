@@ -3,6 +3,7 @@ import type { Pinia } from 'pinia';
 import { useStaticLocale } from '@/app/features/locale/composables/useStaticLocale';
 import { useLoaderStore } from '@/app/stores/loader/loader.store';
 import { useSettingsStore } from '@/app/stores/settings/settings.store';
+import { config } from '@/config';
 import { retryPostMountSetup } from '@/core/app/setup/lifecycle/setupLifecycle.runner';
 import type { iSetup } from '@/core/app/setup/lifecycle/setupLifecycle.type';
 import { MediaAudio } from '@/core/media/audio';
@@ -97,6 +98,7 @@ export function createAudioSetup(pinia: Pinia): iSetup {
     key: 'audio',
 
     async preMount() {
+      ToolAudio.setDiagnosticsEnabled(config.app.diagnostics);
       setupAudioActivation();
 
       await settingsStore.loadSoundEnabled();

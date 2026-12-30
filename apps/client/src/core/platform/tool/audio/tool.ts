@@ -2,6 +2,7 @@ import type {
   iAudioAdapter,
   iAudioLoopOptions,
   iAudioLoopVolumeOptions,
+  iAudioOutput,
   iAudioPlayOptions,
   iAudioPreloadResource,
   iAudioResource,
@@ -20,6 +21,8 @@ function createHandledResult() {
 
 export function createAudioTool(adapter: iAudioAdapter) {
   let muted = false;
+  let diagnostics: iAudioOutput | undefined;
+  let outputSubscription: ReturnType<iAudioAdapter['subscribeOutput']> | undefined;
   let completeSubscription: Awaited<ReturnType<iAudioAdapter['subscribeComplete']>> | undefined;
   let completeSubscriptionRequest: Promise<void> | undefined;
 
@@ -29,6 +32,27 @@ export function createAudioTool(adapter: iAudioAdapter) {
   const preloadedAudioIds = new Set<string>();
   const preloadRequests = new Map<string, Promise<void>>();
   const loopRequests = new Map<string, Promise<void>>();
+
+  function setDiagnosticsEnabled(enabled: boolean) {
+    if (enabled === Boolean(outputSubscription)) return;
+
+    if (!enabled) {
+      const subscription = outputSubscription;
+      outputSubscription = undefined;
+      diagnostics = undefined;
+      return subscription?.unsubscribe();
+    }
+
+    diagnostics = { outputDevice: null, outputRoute: null };
+    let initialized = false;
+    outputSubscription = adapter.subscribeOutput((output) => {
+      if (initialized && (diagnostics?.outputRoute !== output.outputRoute || diagnostics?.outputDevice !== output.outputDevice)) {
+        console.debug('[Audio] Output changed', { from: diagnostics, to: output });
+      }
+      diagnostics = output;
+      initialized = true;
+    });
+  }
 
   function decrementActivePlay(assetId: string) {
     const count = activePlayCounts.get(assetId);
@@ -121,7 +145,7 @@ export function createAudioTool(adapter: iAudioAdapter) {
     activePlayCounts.set(audio.id, (activePlayCounts.get(audio.id) ?? 0) + 1);
 
     try {
-      await adapter.playResource(audio, options);
+      await adapter.playResource(audio, options, diagnostics);
     } catch (error) {
       decrementActivePlay(audio.id);
       throw error;
@@ -154,7 +178,7 @@ export function createAudioTool(adapter: iAudioAdapter) {
         return;
       }
 
-      await adapter.startLoop(audio, options);
+      await adapter.startLoop(audio, options, diagnostics);
 
       if (muted || !activeLoops.has(audio.id)) {
         await adapter.stopResource(audio.id);
@@ -292,6 +316,7 @@ export function createAudioTool(adapter: iAudioAdapter) {
     preloadRequests.clear();
     loopRequests.clear();
     muted = false;
+    await setDiagnosticsEnabled(false);
 
     await adapter.destroy();
 
@@ -306,6 +331,7 @@ export function createAudioTool(adapter: iAudioAdapter) {
     setLoopVolume,
     stop,
     setMuted,
+    setDiagnosticsEnabled,
     destroy,
   };
 }
