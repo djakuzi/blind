@@ -8,7 +8,13 @@
     "#math": "./src/math/index.ts",
     "#ecs": "./src/ecs/index.ts",
     "#loop": "./src/loop/index.ts",
-    "#physics": "./src/physics/index.ts"
+    "#physics": "./src/physics/index.ts",
+    "#physics/geometry": "./src/physics/geometry/geometry.ts",
+    "#physics/components": "./src/physics/components/components.ts",
+    "#physics/motion": "./src/physics/motion/motion.ts",
+    "#physics/collision": "./src/physics/collision/collision.ts",
+    "#physics/resolution": "./src/physics/resolution/resolution.ts",
+    "#physics/simulation": "./src/physics/simulation/simulation.ts"
   },
   "dependencies": {
     "three": "0.187.0"

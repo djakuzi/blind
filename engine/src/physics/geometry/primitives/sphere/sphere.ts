@@ -4,6 +4,7 @@ import type { iSphere } from './sphere.types';
 
 const create = (center: Readonly<iVector3>, radius: number): iSphere => {
   if (!math.Vector3.isFinite(center)) throw new RangeError('Geometry coordinates must be finite');
+
   if (!Number.isFinite(radius) || radius < 0) throw new RangeError('Invalid sphere radius');
 
   return { center: math.Vector3.copy(center), radius };
@@ -20,6 +21,7 @@ const closestPoint = (sphere: iSphere, point: Readonly<iVector3>, out?: iVector3
   const distance = Math.hypot(x, y, z);
 
   if (distance <= radius) return math.Vector3.copy(point, out);
+
   if (!Number.isFinite(distance)) throw new RangeError('Sphere distance exceeds the supported range');
 
   return math.Vector3.create(

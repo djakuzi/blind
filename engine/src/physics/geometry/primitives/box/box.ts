@@ -4,6 +4,7 @@ import type { iBox } from './box.types';
 
 const create = (min: Readonly<iVector3>, max: Readonly<iVector3>): iBox => {
   if (!math.Vector3.isFinite(min) || !math.Vector3.isFinite(max)) throw new RangeError('Geometry coordinates must be finite');
+
   if (min.x > max.x || min.y > max.y || min.z > max.z) throw new RangeError('Invalid box bounds');
 
   return { min: math.Vector3.copy(min), max: math.Vector3.copy(max) };
