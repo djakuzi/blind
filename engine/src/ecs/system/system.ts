@@ -10,6 +10,7 @@ export const createSystemRunner = () => {
 
   const add = (system: tSystem): boolean => {
     assertIdle();
+
     if (systems.has(system)) return false;
 
     systems.add(system);
@@ -25,12 +26,15 @@ export const createSystemRunner = () => {
 
   const run = (context: iSystemContext, deltaTime: number): void => {
     assertIdle();
+
     if (!Number.isFinite(deltaTime) || deltaTime < 0) throw new RangeError('Invalid system delta time');
 
     running = true;
 
     try {
-      for (const system of systems) system(context, deltaTime);
+      for (const system of systems) {
+        if (system(context, deltaTime) !== undefined) throw new Error('ECS system must complete synchronously without a return value');
+      }
     } finally {
       running = false;
     }

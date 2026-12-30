@@ -1,6 +1,6 @@
 import { queryEntities } from '../query/query';
 import type { iQuery } from '../query/query.types';
-import { createComponentStorage } from '../storage/component/componentStorage';
+import { createComponentStorage } from '../storage/componentStorage/componentStorage';
 import type { iComponent } from '../storage/component/component.types';
 import { createEntityStorage } from '../storage/entity/entity';
 import type { tEntityId } from '../storage/entity/entity.types';

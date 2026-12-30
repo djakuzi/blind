@@ -14,4 +14,4 @@ export interface iSystemContext {
 }
 
 /** Systems run synchronously. Delta time is provided in seconds. */
-export type tSystem = (context: iSystemContext, deltaTime: number) => void;
+export type tSystem = (context: iSystemContext, deltaTime: number) => undefined;

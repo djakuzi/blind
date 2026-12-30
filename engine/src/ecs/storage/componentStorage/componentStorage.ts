@@ -1,5 +1,5 @@
 import type { tEntityId } from '../entity/entity.types';
-import type { iComponent, iComponentKey } from './component.types';
+import type { iComponent, iComponentKey } from '../component/component.types';
 
 interface iComponentStore {
   key: iComponentKey;
@@ -19,6 +19,7 @@ export const createComponentStorage = () => {
     const existing = stores.get(component.name);
 
     if (existing?.key === component) return false;
+
     if (existing) throw new Error(`Component name already registered: ${component.name}`);
 
     stores.set(component.name, { key: component, values: new Map() });
@@ -28,6 +29,7 @@ export const createComponentStorage = () => {
 
   const set = <T extends object>(id: tEntityId, component: iComponent<T>, data: NoInfer<T>): T => {
     const store = getStore(component);
+
     if (!store) throw new Error(`Component is not registered: ${component.name}`);
 
     store.values.set(id, data);

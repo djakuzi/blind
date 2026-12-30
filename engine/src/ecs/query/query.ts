@@ -11,7 +11,9 @@ export const queryEntities = (
 
   for (const id of entities) {
     if (all?.some((component) => !hasComponent(id, component))) continue;
+
     if (any?.length && !any.some((component) => hasComponent(id, component))) continue;
+
     if (none?.some((component) => hasComponent(id, component))) continue;
 
     result.push(id);
