@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import AppFlex from '@/app/shared/components/atoms/block/AppFlex.vue';
+import AppText from '@/app/shared/components/elements/typography/AppText.vue';
 import AppSegmentedControl from '@/app/shared/components/ui/control/AppSegmentedControl.vue';
 import AppStatusBlock from '@/app/shared/components/ui/status/AppStatusBlock.vue';
-import AppMarqueeText from '@/app/shared/components/ui/text/AppMarqueeText.vue';
 import type { Locale } from '@/app/shared/types/locale';
 import { SETTINGS_SOUND_VALUES } from '../constants/settingsOptions.const';
 import { useSettings } from '../composables/useSettings';
@@ -40,14 +40,22 @@ async function handleSoundEnabledChange(value: string) {
 
 <template>
   <AppFlex direction="column" width="100%" :gap="6" class="widget-settings-sound">
-    <AppFlex align="center" justify="between" :gap="6">
-      <AppMarqueeText :text="locale.ui.sound" font-size="xl" font-weight="medium" :uppercase="true" />
+    <AppFlex align="center" justify="between" :gap="10">
+      <AppText
+        class="widget-settings-sound__label"
+        :text="locale.ui.sound"
+        font-size="xl"
+        font-weight="medium"
+        line-height="heading"
+        :uppercase="true"
+      />
       <AppSegmentedControl
         :model-value="soundEnabled ? 'on' : 'off'"
         :options="soundOptions"
         :sound="null"
         size="big"
         width="fit-content"
+        max-width="60rem"
         @update:model-value="handleSoundEnabledChange"
       />
     </AppFlex>
@@ -58,5 +66,10 @@ async function handleSoundEnabledChange(value: string) {
 <style scoped>
 .widget-settings-sound {
   padding-block: var(--app-padding-8);
+}
+
+.widget-settings-sound__label {
+  flex: 1 0 min-content;
+  white-space: normal;
 }
 </style>
