@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import AppFlex from '@/app/shared/components/atoms/block/AppFlex.vue';
-import AppMarqueeText from '@/app/shared/components/ui/text/AppMarqueeText.vue';
+import AppText from '@/app/shared/components/elements/typography/AppText.vue';
 import AppSegmentedControl from '@/app/shared/components/ui/control/AppSegmentedControl.vue';
 import WidgetList from '@/app/shared/components/widgets/list/WidgetList.vue';
 import WidgetSearchPicker from '@/app/shared/components/widgets/picker/WidgetSearchPicker.vue';
@@ -114,25 +114,26 @@ async function handleScaleModeChange(value: string) {
     width="100%"
     padding-x="0"
     :padding-y="8"
-    :options-row="{ gap: 6 }"
+    :options-row="{ gap: 10 }"
     :options-divider="{ color: 'border-default', width: 'thin' }"
     :accessibility-label="locale.ui.interface"
   >
     <template #item="{ item }">
-      <AppMarqueeText
+      <AppText
         class="widget-settings-interface__label"
         :text="settingsLabelMap[item.id]"
-        font-size="lg"
+        font-size="xl"
         font-weight="medium"
+        line-height="heading"
         :uppercase="true"
       />
 
-      <AppFlex class="widget-settings-interface__control" align="center" justify="end" width="100%" max-width="52rem">
+      <AppFlex class="widget-settings-interface__control" align="center" justify="end" width="fit-content" max-width="60rem">
         <AppSegmentedControl
           v-if="item.id === 'theme'"
           :model-value="appThemeMode"
           :options="themeOptions"
-          size="middle"
+          size="big"
           width="fit-content"
           max-width="100%"
           @update:model-value="handleThemeModeChange"
@@ -142,7 +143,7 @@ async function handleScaleModeChange(value: string) {
           v-else-if="item.id === 'scale'"
           :model-value="appScaleMode"
           :options="scaleOptions"
-          size="middle"
+          size="big"
           width="fit-content"
           max-width="100%"
           @update:model-value="handleScaleModeChange"
@@ -178,11 +179,11 @@ async function handleScaleModeChange(value: string) {
 
 <style scoped>
 .widget-settings-interface__label {
-  flex: 1 1 auto;
-  min-width: 0;
+  flex: 1 0 min-content;
+  white-space: normal;
 }
 
 .widget-settings-interface__control {
-  margin-left: auto;
+  min-width: 0;
 }
 </style>

@@ -41,12 +41,12 @@ async function handleSoundEnabledChange(value: string) {
 <template>
   <AppFlex direction="column" width="100%" :gap="6" class="widget-settings-sound">
     <AppFlex align="center" justify="between" :gap="6">
-      <AppMarqueeText :text="locale.ui.sound" font-size="lg" font-weight="medium" :uppercase="true" />
+      <AppMarqueeText :text="locale.ui.sound" font-size="xl" font-weight="medium" :uppercase="true" />
       <AppSegmentedControl
         :model-value="soundEnabled ? 'on' : 'off'"
         :options="soundOptions"
         :sound="null"
-        size="middle"
+        size="big"
         width="fit-content"
         @update:model-value="handleSoundEnabledChange"
       />
