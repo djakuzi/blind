@@ -30,7 +30,7 @@ jobs:
           cache-dependency-path: apps/client/package-lock.json
 
       - name: Verify client documentation versions
-        run: npm run verify:docs-versions
+        run: npm run app:generate:docs-versions -- --check
 
       - name: Install client dependencies
         run: npm ci
