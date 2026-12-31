@@ -8,6 +8,12 @@ export interface iSweep {
   readonly acceleration?: Readonly<iVector3>;
 }
 
+export interface iSweepOptions {
+  readonly skipInitial?: boolean;
+  readonly margin?: number;
+  readonly previousNormal?: Readonly<iVector3>;
+}
+
 export interface iSweepContact extends iContact {
   /** Fraction of the requested duration, in [0, 1]. */
   time: number;

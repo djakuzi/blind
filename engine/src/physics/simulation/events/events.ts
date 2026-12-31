@@ -1,6 +1,6 @@
 import type { iContactPair, iCollisionEvent } from './events.types';
 
-export const pairKey = ({ entityA, entityB }: iContactPair) => entityA + ':' + entityB;
+export const pairKey = ({ entityA, entityB }: Pick<iContactPair, 'entityA' | 'entityB'>) => entityA + ':' + entityB;
 
 export const collectEvents = (
   previous: readonly iContactPair[],

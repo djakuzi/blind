@@ -21,7 +21,7 @@ const create = (): iSimulation => {
 
     if (deltaTime === 0) return;
 
-    const { current, hits } = step(context, deltaTime);
+    const { current, hits } = step(context, deltaTime, previous);
     events = collectEvents(previous, current, hits);
     previous = current;
   };

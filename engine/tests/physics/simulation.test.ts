@@ -63,6 +63,43 @@ test('contact lifecycle, snapshot, removal and world isolation', () => {
   assert.throws(() => other.tick(), /another world/);
 });
 
+// Проверяет: восстановление на тонкой стене → точка скользит вдоль стены и не проходит сквозь неё под ускорением.
+test('a restored point contact keeps its impact normal while sliding', () => {
+  const { simulation, add, tick } = setup();
+  const point = add({ shape: sphere(v(), 0), position: v(0, 5), velocity: v(0, -10), acceleration: v() });
+  add({ shape: box(v(-5, 0, -5), v(5, 0, 5)) });
+  tick();
+  const snapshot = simulation.getContacts();
+  close(snapshot[0]!.normal.y, -1);
+
+  simulation.reset();
+  simulation.restoreContacts(snapshot);
+  point.velocity!.x = 1;
+  point.acceleration!.y = -10;
+  const [event] = tick();
+  assert.equal(event?.type, 'stay');
+  close(event!.normal.y, -1);
+  close(point.position.x, 1);
+  close(point.position.y, 0);
+  close(point.velocity!.y, 0);
+});
+
+// Проверяет: смена стороны объёмного тела → геометрия определяет новую нормаль независимо от истории.
+test('a contact on the opposite face of a solid box uses its actual normal', () => {
+  const { simulation, add, tick } = setup();
+  const mover = add({ shape: sphere(), position: v(2), velocity: v() });
+  add({ shape: box() });
+  tick();
+  close(simulation.getContacts()[0]!.normal.x, -1);
+
+  mover.position.x = -2;
+  mover.velocity!.x = 5;
+  const [event] = tick();
+  close(event!.normal.x, 1);
+  close(mover.position.x, -2);
+  close(mover.velocity!.x, 0);
+});
+
 // Проверяет: Переполнение координат → ни одна позиция не изменилась.
 test('failed steps leave positions intact', () => {
   const { add, tick } = setup();

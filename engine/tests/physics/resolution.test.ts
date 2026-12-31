@@ -100,18 +100,39 @@ test('a glancing impact with acceleration does not repeat at zero time', () => {
   assert.equal(tick().length, 1);
 });
 
-// Проверяет: Точка подходит к стене нулевой толщины с разных сторон → обе попытки заблокированы.
-test('a point hits a zero-thickness wall from either direction', () => {
+// Проверяет: повторное давление точки на стену нулевой толщины → сторона удара сохраняется до выхода.
+test('a point stays on its side of a zero-thickness wall in either entity order', () => {
   for (const sign of [-1, 1]) {
-    const { add, tick } = setup();
-    const point = add({ shape: sphere(v(), 0), position: v(5 * sign), velocity: v(-10 * sign) });
-    add({ shape: box(v(0, -2, -2), v(0, 2, 2)) });
-    const [event] = tick();
-    assert.isDefined(event);
-    assert.equal(event.type, 'enter');
-    close(event.normal.x, -sign);
-    close(point.position.x, 0);
-    close(point.velocity!.x, 0);
+    for (const wallFirst of [true, false]) {
+      const { add, tick, simulation } = setup();
+      const addWall = () => add({ shape: box(v(0, -2, -2), v(0, 2, 2)) });
+      if (wallFirst) addWall();
+      const point = add({ shape: sphere(v(), 0), position: v(5 * sign), velocity: v(-600 * sign) });
+      if (!wallFirst) addWall();
+
+      const expectedNormal = wallFirst ? sign : -sign;
+      const [enter] = tick(1 / 60);
+      assert.equal(enter?.type, 'enter');
+      close(enter!.time, 0.5);
+      close(enter!.normal.x, expectedNormal);
+      close(point.position.x, 0);
+      close(point.velocity!.x, 0);
+
+      point.velocity!.x = -600 * sign;
+      const [stay] = tick(1 / 60);
+      assert.equal(stay?.type, 'stay');
+      close(stay!.normal.x, expectedNormal);
+      close(simulation.getContacts()[0]!.normal.x, expectedNormal);
+      close(point.position.x, 0);
+      close(point.velocity!.x, 0);
+
+      point.velocity!.x = 600 * sign;
+      const [exit] = tick(1 / 60);
+      assert.equal(exit?.type, 'exit');
+      close(exit!.normal.x, expectedNormal);
+      close(point.position.x, 10 * sign);
+      assert.isEmpty(simulation.getContacts());
+    }
   }
 });
 

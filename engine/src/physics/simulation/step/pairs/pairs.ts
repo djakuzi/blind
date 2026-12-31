@@ -1,4 +1,5 @@
 import { worldShape, sweptBounds, pairs, canCollide } from '#physics/collision';
+import { pairKey } from '../../events/events';
 import type { iStepBody } from '../state/state.types';
 
 export const candidates = (bodies: iStepBody[], seconds: number, padding = 0) => {
@@ -21,6 +22,8 @@ export const candidates = (bodies: iStepBody[], seconds: number, padding = 0) =>
 
     if (!canCollide(a.collider.filter, b.collider.filter)) return [];
 
-    return [{ a, b, solid: a.collider.mode === 'solid' && b.collider.mode === 'solid' }];
+    const key = pairKey({ entityA: a.body.id, entityB: b.body.id });
+
+    return [{ key, a, b, solid: a.collider.mode === 'solid' && b.collider.mode === 'solid' }];
   });
 };
