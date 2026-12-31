@@ -74,6 +74,7 @@ export const readingOrder = [
   'docs/engine/systems/sections/ecs',
   'docs/engine/systems/sections/loop',
   'docs/engine/systems/sections/physics',
+  'docs/engine/systems/sections/render',
   'docs/engine/testing/index',
   'docs/engine/testing/rules/index',
   'docs/engine/testing/sections/architecture',
@@ -81,6 +82,7 @@ export const readingOrder = [
   'docs/engine/testing/sections/ecs',
   'docs/engine/testing/sections/loop',
   'docs/engine/testing/sections/physics',
+  'docs/engine/testing/sections/render',
   // Repository-wide workflow and agent rules.
   'docs/project/workflow/rules/gitRule',
   'docs/project/workflow/rules/requestRule',

@@ -6,9 +6,12 @@
 |---|---|
 | Math, ECS, Loop | Каждая работает самостоятельно |
 | Physics | Math и ECS |
-| Game | Публичный API Engine |
+| Render | Math |
+| Game | Основной вход `@blind/engine` |
 
-Только Math подключает модули Three.js для Vector2, Vector3 и MathUtils. Графический Render планируется с отдельным входом. В headless-коде нет зависимости от Game, клиента и Render.
+В headless-части только Math подключает отдельные модули Three.js для Vector2, Vector3 и MathUtils. Основной вход `@blind/engine` не зависит от Game, клиента и Render.
+
+Графический вход `@blind/engine/render` загружает Three.js. Импорт `three` разрешён только реализации в `src/render/renderer/`. Контекст WebGL создаётся при вызове `render.create`. Публичные типы Render не содержат типов Three.js.
 
 ## Внутри Physics
 
