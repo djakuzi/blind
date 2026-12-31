@@ -4,6 +4,7 @@ import type { tAppThemeMode } from '@/app/shared/styles/contracts/appTheme.contr
 import { useSettingsStore } from '@/app/stores/settings/settings.store';
 import { applyAppScaleMode } from '../helpers/applyAppScaleMode.helper';
 import { applyAppThemeMode } from '../helpers/applyAppThemeMode.helper';
+import { resolveDefaultSettings } from '../helpers/resolveDefaultSettings.helper';
 
 export interface iSettingsPatch {
   appThemeMode?: tAppThemeMode;
@@ -22,10 +23,7 @@ export function useSettings() {
   const soundSaveError = computed(() => settingsStore.soundSaveError);
 
   async function setAppThemeMode(value: tAppThemeMode) {
-    const savePromise = settingsStore.setAppThemeMode(value);
-
-    await applyAppThemeMode(value);
-    await savePromise;
+    await Promise.all([settingsStore.setAppThemeMode(value), applyAppThemeMode(value)]);
   }
 
   async function setAppScaleMode(value: tAppScalePresetMode) {
@@ -58,6 +56,12 @@ export function useSettings() {
     await Promise.all(operations);
   }
 
+  async function resetSettings() {
+    const defaults = await resolveDefaultSettings();
+
+    await updateSettings(defaults);
+  }
+
   return {
     appThemeMode,
     appScaleMode,
@@ -68,5 +72,6 @@ export function useSettings() {
     setSoundEnabled,
     toggleSoundEnabled,
     updateSettings,
+    resetSettings,
   };
 }

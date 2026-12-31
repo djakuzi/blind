@@ -1,6 +1,7 @@
 import { watch } from 'vue';
 import type { Pinia } from 'pinia';
 import { useStaticLocale } from '@/app/features/locale/composables/useStaticLocale';
+import { SETTINGS_DEFAULTS } from '@/app/features/settings/constants/settingsDefaults.const';
 import { useLoaderStore } from '@/app/stores/loader/loader.store';
 import { useSettingsStore } from '@/app/stores/settings/settings.store';
 import { config } from '@/config';
@@ -101,7 +102,7 @@ export function createAudioSetup(pinia: Pinia): iSetup {
       ToolAudio.setDiagnosticsEnabled(config.app.diagnostics);
       setupAudioActivation();
 
-      await settingsStore.loadSoundEnabled();
+      await settingsStore.loadSoundEnabled(SETTINGS_DEFAULTS.soundEnabled);
       await ToolAudio.setMuted(!settingsStore.soundEnabled);
 
       loaderStore.registerScope({
