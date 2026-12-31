@@ -205,3 +205,134 @@ test('invalid initialization avoids leaking a renderer', () => {
   assert.throws(() => render.create({ canvas }), /Cannot resize/);
   assert.equal(backend.dispose.mock.calls.length, 1);
 });
+
+// Проверяет: направление и up экстремальной длины → обе камеры смотрят вдоль +X, верх кадра остаётся вдоль +Y.
+test('camera orientation is independent of the magnitudes of direction and up', () => {
+  const { renderer, camera } = setup();
+
+  for (const factory of [render.camera.Perspective, render.camera.Orthographic]) {
+    for (const magnitude of [Number.MIN_VALUE, 1e-200, 1, 1e200, Number.MAX_VALUE]) {
+      const view = factory.create({
+        position: { x: 0, y: 7, z: 8 },
+        target: { x: magnitude, y: 7, z: 8 },
+        up: { x: 0, y: magnitude, z: 0 },
+      });
+
+      renderer.render({ camera: view, objects: [] });
+      const current = camera();
+      const direction = current.getWorldDirection(new Vector3());
+      const up = new Vector3(0, 1, 0).applyQuaternion(current.quaternion);
+      assert.deepEqual(current.position.toArray(), [0, 7, 8]);
+      close(direction.x, 1);
+      close(direction.y, 0);
+      close(direction.z, 0);
+      close(up.y, 1);
+    }
+  }
+
+  renderer.dispose();
+});
+
+// Проверяет: неверная проекция → предыдущая камера, меши и ресурсы сохраняются, следующий кадр работает.
+test('renderer rejects a collapsed or overflowing projection before changing the frame', () => {
+  const { renderer, camera, meshes, backend } = setup();
+  const options = { position: perspective.position, target };
+  const views = [
+    render.camera.Perspective.create({ ...options, fov: Number.MIN_VALUE }),
+    render.camera.Perspective.create({ ...options, near: 1e-100 }),
+    render.camera.Orthographic.create({ ...options, viewHeight: Number.MIN_VALUE }),
+    render.camera.Orthographic.create({ ...options, viewHeight: 1e100 }),
+    render.camera.Orthographic.create({ ...options, far: 1e100 }),
+  ];
+
+  renderer.render({ camera: perspective, objects: [cube] });
+  const first = meshes()[0]!;
+  const release = vi.spyOn(first.geometry, 'dispose');
+  const previous = camera();
+  const matrix = previous.projectionMatrix.clone();
+
+  for (const view of views) {
+    assert.throws(() => renderer.render({ camera: view, objects: [] }), RangeError);
+    assert.deepEqual(previous.projectionMatrix, matrix);
+    assert.strictEqual(meshes()[0], first);
+  }
+
+  assert.equal(backend.render.mock.calls.length, 1);
+  assert.equal(release.mock.calls.length, 0);
+  renderer.render({ camera: perspective, objects: [cube] });
+  assert.strictEqual(meshes()[0], first);
+  renderer.dispose();
+});
+
+// Проверяет: сужение буфера → новая матрица не помещается в Float32, возврат к исходным пропорциям восстанавливает кадр.
+test('projection validation uses the resized viewport aspect', () => {
+  const { renderer, backend, camera } = setup({ width: 100, height: 100 });
+  const options = { position: perspective.position, target };
+
+  for (const view of [
+    render.camera.Perspective.create({ ...options, fov: 1e-37 }),
+    render.camera.Orthographic.create({ ...options, viewHeight: 1e-37 }),
+  ]) {
+    const frame = { camera: view, objects: [cube] };
+    renderer.render(frame);
+    const previous = camera().projectionMatrix.clone();
+
+    renderer.resize(1, 1000);
+    assert.throws(() => renderer.render(frame), RangeError);
+    assert.deepEqual(camera().projectionMatrix, previous);
+    renderer.resize(100, 100);
+    renderer.render(frame);
+    assert.deepEqual(camera().projectionMatrix, previous);
+  }
+
+  assert.equal(backend.render.mock.calls.length, 4);
+  renderer.dispose();
+});
+
+// Проверяет: пределы буфера вершин → отклоняется вся сцена до замены, перемещения или освобождения мешей.
+test('renderer validates Float32 vertex extents before updating or removing meshes', () => {
+  const { renderer, backend, meshes } = setup();
+  const moved = render.objects.Mesh.create({ ...cube, position: { x: 12, y: 0, z: 0 } });
+
+  renderer.render({ camera: perspective, objects: [cube] });
+  const previous = meshes()[0]!;
+  const release = vi.spyOn(previous.geometry, 'dispose');
+
+  for (const size of [1e-50, 1e39, 2 ** -149]) {
+    for (const shape of [
+      render.geometry.Box.create({ width: size, height: 1, depth: 1 }),
+      render.geometry.Box.create({ width: 1, height: 1, depth: size }),
+      render.geometry.Plane.create({ width: 1, height: size }),
+      render.geometry.Sphere.create({ radius: size }),
+    ]) {
+      const invalid = render.objects.Mesh.create({ ...cube, id: 2, geometry: shape });
+      const objects = JSON.parse(JSON.stringify([moved, invalid]));
+      assert.throws(() => renderer.render({ camera: perspective, objects }), RangeError);
+      assert.strictEqual(meshes()[0], previous);
+      assert.equal(previous.position.x, 0);
+    }
+  }
+
+  assert.equal(backend.render.mock.calls.length, 1);
+  assert.equal(release.mock.calls.length, 0);
+  renderer.render({ camera: perspective, objects: [moved] });
+  assert.equal(previous.position.x, 12);
+  renderer.dispose();
+});
+
+// Проверяет: размеры ящика на границах Float32 → в буфер попадают половины размеров по каждой оси.
+test('renderer checks vertex offsets instead of full box dimensions', () => {
+  const { renderer, meshes } = setup();
+  const geometry = render.geometry.Box.create({ width: 4e38, height: 1, depth: 2 ** -125 });
+  const box = render.objects.Mesh.create({ ...cube, geometry });
+
+  renderer.render({ camera: perspective, objects: [box] });
+  const vertices = meshes()[0]!.geometry.getAttribute('position');
+  assert.equal(Math.abs(vertices.getX(0)), Math.fround(2e38));
+  assert.equal(Math.abs(vertices.getZ(0)), 2 ** -126);
+
+  const thinner = render.geometry.Box.create({ ...geometry, depth: 2 ** -126 });
+  const invalid = render.objects.Mesh.create({ ...box, geometry: thinner });
+  assert.throws(() => renderer.render({ camera: perspective, objects: [invalid] }), RangeError);
+  renderer.dispose();
+});

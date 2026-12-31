@@ -2,6 +2,7 @@ import { Mesh, Scene } from 'three';
 import { resolveObject } from '../../objects/objects';
 import type { tRenderObject } from '../../objects/objects.types';
 import { createResources } from '../resources/resources';
+import { assertVertexExtents } from '../resources/helpers/extent';
 
 export const createSynchronization = () => {
   const scene = new Scene();
@@ -44,6 +45,7 @@ export const createSynchronization = () => {
 
         if (pending.has(object.id)) throw new RangeError(`Duplicate render object ID: ${object.id}`);
 
+        assertVertexExtents(object.geometry);
         pending.set(object.id, object);
       }
 

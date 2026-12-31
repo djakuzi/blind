@@ -1,14 +1,17 @@
 import { OrthographicCamera, PerspectiveCamera } from 'three';
+import { createOrientation } from './orientation';
+import { assertProjection } from './validation';
 import type { tRenderCamera } from '../../camera/camera.types';
 
 const DEGREES_PER_RADIAN = 180 / Math.PI;
 
 export const createProjection = () => {
+  const orient = createOrientation();
   const perspective = new PerspectiveCamera();
   const orthographic = new OrthographicCamera();
 
   return (view: tRenderCamera, aspect: number) => {
-    const { position, target, up, near, far } = view;
+    const { near, far } = view;
     const camera = view.type === 'perspective' ? perspective : orthographic;
 
     if (view.type === 'perspective') {
@@ -27,9 +30,8 @@ export const createProjection = () => {
     camera.near = near;
     camera.far = far;
     camera.updateProjectionMatrix();
-    camera.position.set(position.x, position.y, position.z);
-    camera.up.set(up.x, up.y, up.z);
-    camera.lookAt(target.x, target.y, target.z);
+    assertProjection(camera);
+    orient(camera, view);
 
     return camera;
   };

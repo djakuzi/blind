@@ -17,7 +17,9 @@ export const createRenderer = (options: iRendererOptions): iRenderer => {
 
   try {
     const viewport = createViewport(renderer, width, height);
-    const project = createProjection();
+    // Prepare the next view without mutating the camera of the last successful frame.
+    let project = createProjection();
+    let spare = createProjection();
     const synchronization = createSynchronization();
     let disposed = false;
 
@@ -31,10 +33,14 @@ export const createRenderer = (options: iRendererOptions): iRenderer => {
 
         if (!Array.isArray(frame.objects)) throw new TypeError('Render frame requires an array of objects');
 
-        const camera = resolveCamera(frame.camera);
+        const camera = project(resolveCamera(frame.camera), viewport.getAspect());
         const scene = synchronization.sync(frame.objects);
 
-        renderer.render(scene, project(camera, viewport.getAspect()));
+        renderer.render(scene, camera);
+
+        const previous = spare;
+        spare = project;
+        project = previous;
       },
       resize: (nextWidth, nextHeight) => {
         assertActive();

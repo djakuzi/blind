@@ -7,7 +7,7 @@ const BOTTOM_UP = Object.freeze({ x: 0, y: 0, z: 1 });
 const PARALLEL_TOLERANCE = 8 * Number.EPSILON;
 
 // Scale before comparing directions so large or tiny coordinates do not overflow or underflow the cross product.
-const scaledDirection = (x: number, y: number, z: number): iVector3 => {
+export const scaledDirection = (x: number, y: number, z: number): iVector3 => {
   const scale = Math.max(Math.abs(x), Math.abs(y), Math.abs(z));
 
   if (!Number.isFinite(scale) || scale === 0) throw new RangeError('Camera direction must be finite and nonzero');
