@@ -7,6 +7,9 @@ export interface LocaleViewSettings {
       scale: string;
       sound: string;
       soundSaveError: string;
+      screen: string;
+      fullscreen: string;
+      fullscreenError: string;
       language: string;
       accessibilityLabel: string;
       changeLanguage: string;

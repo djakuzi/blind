@@ -72,6 +72,9 @@
           "scale": "Size",
           "sound": "Sound",
           "soundSaveError": "Your sound setting may not be saved after restarting the app.",
+          "screen": "Screen",
+          "fullscreen": "Fullscreen",
+          "fullscreenError": "Could not switch fullscreen mode.",
           "language": "Language",
           "accessibilityLabel": "Settings",
           "changeLanguage": "Change language"
@@ -105,7 +108,7 @@
       "default": "Default",
       "large": "Large"
     },
-    "sound": {
+    "toggle": {
       "on": "On",
       "off": "Off"
     }

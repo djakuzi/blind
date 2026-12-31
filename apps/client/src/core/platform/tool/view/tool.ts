@@ -1,4 +1,4 @@
-import type { iEnterViewFullscreenOptions, iSetupViewOptions, iViewAdapter } from './type';
+import type { iEnterViewFullscreenOptions, iSetupViewOptions, iViewAdapter, tViewFullscreenCallback } from './type';
 
 export function createViewTool(adapter: iViewAdapter) {
   function getViewportRatio() {
@@ -35,6 +35,10 @@ export function createViewTool(adapter: iViewAdapter) {
     };
   }
 
+  function onFullscreenChange(callback: tViewFullscreenCallback) {
+    return adapter.subscribeFullscreen?.(callback);
+  }
+
   function enterFullscreen(options: iEnterViewFullscreenOptions = {}) {
     return adapter.enterFullscreen(options);
   }
@@ -52,7 +56,9 @@ export function createViewTool(adapter: iViewAdapter) {
   return {
     getViewportRatio,
     setupView,
+    canFullscreen: adapter.canFullscreen,
     isFullscreen: adapter.isFullscreen,
+    onFullscreenChange,
     enterFullscreen,
     exitFullscreen: adapter.exitFullscreen,
     toggleFullscreen,

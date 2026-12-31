@@ -9,6 +9,14 @@ export const DesktopViewAdapter: iViewAdapter = {
   setStatusBarVisible: HelperViewAction.unsupported,
   setWebViewLimitedByStatusBar: HelperViewAction.unsupported,
 
+  canFullscreen() {
+    const view = HelperBridge.getDesktopBridge()?.view;
+
+    return (
+      typeof view?.isFullscreen === 'function' && typeof view.enterFullscreen === 'function' && typeof view.exitFullscreen === 'function'
+    );
+  },
+
   isFullscreen() {
     return HelperBridge.getCapability('view').isFullscreen();
   },

@@ -7,7 +7,9 @@ export const WebViewAdapter: iViewAdapter = {
   setOrientation: HelperBrowserView.setOrientation,
   setStatusBarVisible: HelperViewAction.unsupported,
   setWebViewLimitedByStatusBar: HelperViewAction.unsupported,
+  canFullscreen: HelperBrowserView.canFullscreen,
   isFullscreen: HelperBrowserView.isFullscreen,
+  subscribeFullscreen: HelperBrowserView.subscribeFullscreen,
   enterFullscreen: HelperBrowserView.enterFullscreen,
   exitFullscreen: HelperBrowserView.exitFullscreen,
 };

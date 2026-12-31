@@ -3,8 +3,10 @@ import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useAppLanguage } from '@/app/features/locale/composables/useAppLanguage';
 import { useLocale } from '@/app/features/locale/composables/useLocale';
+import { canShowFullscreenSetting } from '@/app/features/settings/composables/useFullscreen';
 import { useSettings } from '@/app/features/settings/composables/useSettings';
 import WidgetSettingsInterface from '@/app/features/settings/widgets/WidgetSettingsInterface.vue';
+import WidgetSettingsScreen from '@/app/features/settings/widgets/WidgetSettingsScreen.vue';
 import WidgetSettingsSound from '@/app/features/settings/widgets/WidgetSettingsSound.vue';
 import { useHeaderActions } from '@/app/layouts/composables/common/useHeaderActions';
 import AppFlex from '@/app/shared/components/atoms/block/AppFlex.vue';
@@ -17,6 +19,7 @@ import { useLoaderRegistry } from '@/app/overlay/loader/composables/useLoaderReg
 import { PlatformRuntime } from '@/core/platform';
 
 const isMobileDevice = PlatformRuntime.isMobileDevice();
+const showScreenSection = canShowFullscreenSetting();
 const route = useRoute();
 const router = useRouter();
 const dialog = useDialog();
@@ -28,6 +31,7 @@ const settingsUi = computed(() => locale.value.views.settings.index.ui);
 const sectionOptions = computed(() => [
   { value: 'interface', label: settingsUi.value.interface },
   { value: 'sound', label: settingsUi.value.sound },
+  ...(showScreenSection ? [{ value: 'screen', label: settingsUi.value.screen }] : []),
 ]);
 const activeSection = computed(() => sectionOptions.value.find(({ value }) => value === route.query.section)?.value ?? 'interface');
 const localeLanguageModal = computed(() => locale.value.views.settings.index.modals.changeLanguage);
@@ -175,6 +179,11 @@ async function handleLanguageChange(code: string) {
             :languages="languages"
             :current-language="currentLanguage"
             @select-language="handleLanguageChange"
+          />
+          <WidgetSettingsScreen
+            v-else-if="activeSection === 'screen'"
+            :stacked="isMobileDevice"
+            :locale="{ settings: locale.settings, ui: settingsUi }"
           />
           <WidgetSettingsSound v-else :stacked="isMobileDevice" :locale="{ settings: locale.settings, ui: settingsUi }" />
         </AppSwapTransition>

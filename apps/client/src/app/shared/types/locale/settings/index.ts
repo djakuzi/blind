@@ -4,5 +4,5 @@ import type { tAppThemeMode } from '@/app/shared/styles/contracts/appTheme.contr
 export interface LocaleSettings {
   theme: Record<tAppThemeMode, string>;
   scale: Record<tAppScalePresetMode, string>;
-  sound: Record<'on' | 'off', string>;
+  toggle: Record<'on' | 'off', string>;
 }

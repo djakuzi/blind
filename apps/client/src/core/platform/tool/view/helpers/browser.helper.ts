@@ -1,6 +1,6 @@
 import type { iPlatformActionResult, iPlatformValue } from '../../../type';
 import { HelperViewAction } from './action.helper';
-import type { iEnterViewFullscreenOptions, iViewSize, tViewOrientation } from '../type';
+import type { iEnterViewFullscreenOptions, iViewSize, tViewFullscreenCallback, tViewOrientation } from '../type';
 
 function getViewportSize(): iPlatformValue<iViewSize> {
   return {
@@ -30,20 +30,50 @@ async function setOrientation(orientation: tViewOrientation): Promise<iPlatformA
   };
 }
 
+function canFullscreen() {
+  return (
+    typeof document !== 'undefined' &&
+    document.fullscreenEnabled === true &&
+    document.fullscreenElement !== undefined &&
+    typeof document.documentElement?.requestFullscreen === 'function' &&
+    typeof document.exitFullscreen === 'function'
+  );
+}
+
+function hasFullscreenElement() {
+  return typeof document !== 'undefined' && Boolean(document.fullscreenElement);
+}
+
 async function isFullscreen() {
   return {
-    value: typeof document !== 'undefined' && document.fullscreenElement !== null,
+    value: hasFullscreenElement(),
+  };
+}
+
+function subscribeFullscreen(callback: tViewFullscreenCallback) {
+  if (!canFullscreen()) return;
+
+  function handleChange() {
+    callback(hasFullscreenElement());
+  }
+
+  document.addEventListener('fullscreenchange', handleChange);
+
+  return {
+    unsubscribe() {
+      document.removeEventListener('fullscreenchange', handleChange);
+    },
   };
 }
 
 async function enterFullscreen(options: iEnterViewFullscreenOptions): Promise<iPlatformActionResult> {
-  if (typeof document === 'undefined' || typeof document.documentElement.requestFullscreen !== 'function') {
+  if (!canFullscreen()) {
     return {
       isHandled: false,
     };
   }
 
-  if (document.fullscreenElement !== null) {
+  if (hasFullscreenElement()) {
     return {
       isHandled: true,
     };
@@ -67,7 +97,7 @@ async function exitFullscreen(): Promise<iPlatformActionResult> {
     };
   }
 
-  if (document.fullscreenElement === null) {
+  if (!hasFullscreenElement()) {
     return {
       isHandled: true,
     };
@@ -81,7 +111,9 @@ async function exitFullscreen(): Promise<iPlatformActionResult> {
 export const HelperBrowserView = {
   getViewportSize,
   setOrientation,
+  canFullscreen,
   isFullscreen,
+  subscribeFullscreen,
   enterFullscreen,
   exitFullscreen,
 };

@@ -45,7 +45,9 @@ export const MobileViewAdapter: iViewAdapter = {
     };
   },
 
+  canFullscreen: HelperBrowserView.canFullscreen,
   isFullscreen: HelperBrowserView.isFullscreen,
+  subscribeFullscreen: HelperBrowserView.subscribeFullscreen,
   enterFullscreen: HelperBrowserView.enterFullscreen,
   exitFullscreen: HelperBrowserView.exitFullscreen,
 };

@@ -9,4 +9,4 @@ export const SETTINGS_THEME_VALUES = ['light', 'dark', 'system'] satisfies tSett
 
 export const SETTINGS_SCALE_VALUES = ['small', 'default', 'large'] satisfies tSettingsScaleMode[];
 
-export const SETTINGS_SOUND_VALUES = ['on', 'off'] as const;
+export const SETTINGS_TOGGLE_VALUES = ['on', 'off'] as const;
