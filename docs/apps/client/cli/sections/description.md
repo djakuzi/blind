@@ -10,11 +10,17 @@
 | Build / Package | сборка и дистрибутивы |
 | Generate | обновление генерируемых файлов |
 | Verify / Fix | [проверки и исправления кода клиента](../../code/rules/codeVerification.md) |
-| Localization | проверка переводов и языков |
+| Localization | проверка [словарей и языков](../../interface/sections/localization.md) |
 | Git | ветки и состояние репозитория (общерепозиторные операции) |
 | Clean | очистка сборок и переустановка зависимостей |
 
 Команда `generate docs` запускает [генератор версий документации клиента](../../generators/sections/generate-docs-versions.md).
+
+## Проверка переводов
+
+`npm run cli -- locale check` сверяет словари с типом `Locale`, языком по умолчанию и каталогом игровых режимов. Проверяет также непустые строки, параметры шаблонов и формы множественного числа. Команда `npm run cli -- locale languages` дополнительно выводит список языков и их версии.
+
+Для проверки загрузки, кэша и ошибок в словарях запустите `node --test scripts/tests/language.test.js scripts/tests/localization.test.js`.
 
 ## Режимы приложения
 
