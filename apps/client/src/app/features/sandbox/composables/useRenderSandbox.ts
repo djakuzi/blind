@@ -1,20 +1,31 @@
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { render } from '@blind/engine/render';
-import type { iRenderer } from '@blind/engine/render';
+import type { iRenderer, tRenderObject } from '@blind/engine/render';
 import { useResizeObserver } from '@/app/shared/composables/dom/useResizeObserver';
-import { addPrimitives, createExampleCamera } from '../examples/primitives';
-import type { tCamera, tExample } from '../examples/primitives';
+import type { tCameraFactory, tPresentFrame } from '../stage/stage.types';
 
 export function useRenderSandbox() {
   const canvas = ref<HTMLCanvasElement | null>(null);
-  const example = ref<tExample>('scene');
-  const camera = ref<tCamera>('perspective');
-  const isEmpty = ref(false);
   const hasError = ref(false);
-  const scene = render.scene.create();
   let renderer: iRenderer | undefined;
+  let objects: readonly tRenderObject[] = [];
+  let camera: tCameraFactory | undefined;
+  let aspect = 0;
 
   function draw() {
+    if (!renderer || !camera || !aspect) return;
+
+    renderer.render({ camera: camera(aspect), objects });
+  }
+
+  // Держим последний кадр, чтобы перерисовать его при изменении размера даже на паузе.
+  const present: tPresentFrame = (nextObjects, nextCamera) => {
+    objects = nextObjects;
+    camera = nextCamera;
+    draw();
+  };
+
+  function resize() {
     if (!renderer || !canvas.value) return;
 
     const { clientWidth, clientHeight } = canvas.value;
@@ -25,27 +36,8 @@ export function useRenderSandbox() {
     const width = Math.max(1, Math.round(clientWidth * ratio));
     const height = Math.max(1, Math.round(clientHeight * ratio));
 
+    aspect = width / height;
     renderer.resize(width, height);
-    renderer.render({
-      camera: createExampleCamera(camera.value, example.value, width / height),
-      objects: scene.getObjects(),
-    });
-  }
-
-  function updateScene() {
-    if (!canvas.value || !renderer) return;
-
-    scene.clear();
-
-    if (!isEmpty.value) {
-      const style = getComputedStyle(canvas.value);
-      addPrimitives(scene, example.value, {
-        box: style.getPropertyValue('--app-color-blind-red').trim(),
-        sphere: style.getPropertyValue('--app-color-blind-white').trim(),
-        plane: style.getPropertyValue('--app-color-info').trim(),
-      });
-    }
-
     draw();
   }
 
@@ -60,14 +52,17 @@ export function useRenderSandbox() {
       return;
     }
 
-    updateScene();
+    canvas.value.addEventListener('webglcontextrestored', draw);
+    resize();
   });
 
-  watch([example, isEmpty], updateScene);
-  watch(camera, draw);
-  useResizeObserver([canvas], draw);
+  useResizeObserver([canvas], resize);
 
-  onBeforeUnmount(() => renderer?.dispose());
+  onBeforeUnmount(() => {
+    canvas.value?.removeEventListener('webglcontextrestored', draw);
+    renderer?.dispose();
+    renderer = undefined;
+  });
 
-  return { canvas, example, camera, isEmpty, hasError };
+  return { canvas, hasError, present };
 }

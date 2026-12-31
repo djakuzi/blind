@@ -66,7 +66,7 @@
     "sandbox": {
       "index": {
         "ui": {
-          "title": "Render sandbox",
+          "title": "Sandbox",
           "menu": "Main menu",
           "example": "Example",
           "scene": "Scene",
@@ -78,7 +78,48 @@
           "top": "Top view",
           "clear": "Clear",
           "restore": "Restore",
-          "unavailable": "Could not start the renderer. Check that WebGL 2 is available."
+          "unavailable": "Could not start the renderer. Check that WebGL 2 is available.",
+          "sections": {
+            "render": "Render",
+            "physics": "Physics",
+            "ecs": "ECS",
+            "loop": "Loop",
+            "arena": "Arena"
+          },
+          "model": "Robot",
+          "primitives": "Shapes",
+          "light": "Light",
+          "left": "Left",
+          "right": "Right",
+          "off": "Off",
+          "texture": "Checkerboard pattern",
+          "modelHint": "Switch sides and watch the shadow. The pattern is made of small planes.",
+          "shapesHint": "Switch to the top view. The cube looks square and the sphere looks round.",
+          "entities": "Entities",
+          "ecsHint": "Each shape is an entity. Remove one and create another to see its new ID.",
+          "create": "Create",
+          "remove": "Remove last",
+          "ids": "Entity IDs",
+          "empty": "No entities",
+          "hints": {
+            "physics": "The red robot pushes the crate. Watch the contact count as the crate reaches the wall.",
+            "loop": "One tick moves the hand one mark. At normal speed the clock runs at 10 ticks per second.",
+            "arena": "Push the crates using WASD, arrow keys or the pad. Esc returns to the controls."
+          },
+          "directions": {
+            "up": "Move up",
+            "down": "Move down",
+            "left": "Move left",
+            "right": "Move right"
+          },
+          "contacts": "Contacts",
+          "tick": "Tick",
+          "blocked": "The crate has reached the wall. Both have stopped.",
+          "speed": "Speed",
+          "pause": "Pause",
+          "resume": "Resume",
+          "step": "+1 tick",
+          "restart": "Restart"
         }
       }
     },
