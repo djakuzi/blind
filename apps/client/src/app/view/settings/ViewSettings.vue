@@ -3,22 +3,27 @@ import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useAppLanguage } from '@/app/features/locale/composables/useAppLanguage';
 import { useLocale } from '@/app/features/locale/composables/useLocale';
+import { useSettings } from '@/app/features/settings/composables/useSettings';
 import WidgetSettingsInterface from '@/app/features/settings/widgets/WidgetSettingsInterface.vue';
 import WidgetSettingsSound from '@/app/features/settings/widgets/WidgetSettingsSound.vue';
+import { useHeaderActions } from '@/app/layouts/composables/common/useHeaderActions';
 import AppFlex from '@/app/shared/components/atoms/block/AppFlex.vue';
 import AppSwapTransition from '@/app/shared/components/effects/transition/AppSwapTransition.vue';
 import AppCard from '@/app/shared/components/elements/card/AppCard.vue';
 import AppSegmentedCard from '@/app/shared/components/ui/control/AppSegmentedCard.vue';
 import ViewLayout from '@/app/layouts/components/view/ViewLayout.vue';
+import { useDialog } from '@/app/overlay/dialog/composables/useDialog';
 import { useLoaderRegistry } from '@/app/overlay/loader/composables/useLoaderRegistry';
 import { PlatformRuntime } from '@/core/platform';
 
 const isMobileDevice = PlatformRuntime.isMobileDevice();
 const route = useRoute();
 const router = useRouter();
+const dialog = useDialog();
 const loader = useLoaderRegistry();
 const locale = useLocale();
 const { languages, currentLanguage, setAppLanguage } = useAppLanguage();
+const { resetSettings } = useSettings();
 const settingsUi = computed(() => locale.value.views.settings.index.ui);
 const sectionOptions = computed(() => [
   { value: 'interface', label: settingsUi.value.interface },
@@ -26,17 +31,58 @@ const sectionOptions = computed(() => [
 ]);
 const activeSection = computed(() => sectionOptions.value.find(({ value }) => value === route.query.section)?.value ?? 'interface');
 const localeLanguageModal = computed(() => locale.value.views.settings.index.modals.changeLanguage);
+const localeResetModal = computed(() => locale.value.views.settings.index.modals.reset);
 const isLanguagePickerOpen = ref(false);
 const isLanguageChangeRunning = ref(false);
+const isResetting = ref(false);
 
 type tSettingsOperation =
   | { key: string; state: 'start'; title: string }
   | { key: string; state: 'success' }
-  | { key: string; state: 'error'; title: string; retryTitle: string; cancelTitle: string; retry: () => Promise<void> };
+  | { key: string; state: 'error'; title: string; retry: () => Promise<void> };
 
 function handleSectionChange(section: string) {
   return router.replace({ query: { ...route.query, section }, hash: route.hash });
 }
+
+function handleResetRequest() {
+  dialog.confirm({
+    title: localeResetModal.value.title,
+    description: localeResetModal.value.description,
+    yes: { text: settingsUi.value.reset, callback: handleReset },
+    no: { text: locale.value.common.actions.cancel },
+  });
+}
+
+async function handleReset() {
+  if (isResetting.value) return;
+  isResetting.value = true;
+
+  try {
+    await resetSettings();
+  } catch (error) {
+    console.error('Failed to reset settings:', error);
+    dialog.confirm({
+      title: localeResetModal.value.retryTitle,
+      description: localeResetModal.value.retryDescription,
+      yes: { text: locale.value.common.actions.retry, callback: handleReset },
+      no: { text: locale.value.common.actions.cancel },
+    });
+  } finally {
+    isResetting.value = false;
+  }
+}
+
+useHeaderActions(
+  computed(() => [
+    {
+      key: 'reset',
+      text: settingsUi.value.reset,
+      optionsButton: { disabled: isResetting.value },
+      onClick: handleResetRequest,
+    },
+  ]),
+);
 
 function handleOperation(operation: tSettingsOperation) {
   const scopeKey = `settings-${operation.key}`;
@@ -62,8 +108,8 @@ function handleOperation(operation: tSettingsOperation) {
     error: {
       title: operation.title,
       actions: [
-        { title: operation.retryTitle, callback: operation.retry },
-        { title: operation.cancelTitle, callback: () => loader.clearScope(scopeKey) },
+        { title: locale.value.common.actions.retry, callback: operation.retry },
+        { title: locale.value.common.actions.cancel, callback: () => loader.clearScope(scopeKey) },
       ],
     },
   });
@@ -83,8 +129,6 @@ async function handleLanguageChange(code: string) {
       key: 'language',
       state: 'error',
       title: localeLanguageModal.value.loadError,
-      retryTitle: localeLanguageModal.value.retry,
-      cancelTitle: localeLanguageModal.value.cancel,
       retry: () => handleLanguageChange(code),
     });
   } finally {
@@ -97,6 +141,7 @@ async function handleLanguageChange(code: string) {
   <ViewLayout class="view-settings" align="center" justify="center" padding="none" overflow="auto">
     <AppCard
       class="view-settings__panel"
+      :inert="isResetting"
       tag="section"
       width="140rem"
       :padding-x="8"

@@ -7,5 +7,7 @@ export interface LocaleCommon {
   actions: {
     yes: string;
     no: string;
+    cancel: string;
+    retry: string;
   };
 }

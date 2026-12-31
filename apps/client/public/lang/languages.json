@@ -3,14 +3,14 @@
     "key": "en",
     "name": "English",
     "img": "/lang/images/en.svg",
-    "version": "21",
+    "version": "24",
     "isDefault": true
   },
   {
     "key": "ru",
     "name": "Русский",
     "img": "/lang/images/ru.svg",
-    "version": "22",
+    "version": "25",
     "isDefault": false
   }
 ]

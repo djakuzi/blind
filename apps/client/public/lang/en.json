@@ -7,7 +7,9 @@
     },
     "actions": {
       "yes": "Yes",
-      "no": "No"
+      "no": "No",
+      "cancel": "Cancel",
+      "retry": "Retry"
     }
   },
   "views": {
@@ -64,6 +66,7 @@
     "settings": {
       "index": {
         "ui": {
+          "reset": "Reset",
           "interface": "Interface",
           "theme": "Theme",
           "scale": "Size",
@@ -74,14 +77,18 @@
           "changeLanguage": "Change language"
         },
         "modals": {
+          "reset": {
+            "title": "Reset settings",
+            "description": "Restore default settings? Your language won’t change.",
+            "retryTitle": "Reset failed",
+            "retryDescription": "Some settings could not be restored. Try again?"
+          },
           "changeLanguage": {
             "title": "Change language",
             "searchPlaceholder": "Search language",
             "emptyText": "No languages found",
             "loading": "Loading language",
-            "loadError": "Failed to load language",
-            "retry": "Retry",
-            "cancel": "Cancel"
+            "loadError": "Failed to load language"
           }
         }
       }

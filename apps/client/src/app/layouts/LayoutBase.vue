@@ -31,7 +31,7 @@ const headerActionsKey = ref<string | symbol | undefined>(screenKey.value);
 const { play } = useAudio();
 const { hasLayoutHeader, hasLayoutBack, hasLayoutExit } = useLayoutHeader();
 const dialog = useDialog();
-const navigationLocale = useLocale((locale) => locale.common.navigation);
+const commonLocale = useLocale((locale) => locale.common);
 const { hasLayoutVersion } = useLayoutVersion();
 const { layoutPadding, layoutPaddingHorizontal, layoutPaddingVertical } = useLayoutPadding();
 
@@ -64,8 +64,9 @@ function handleExit() {
   if (!hasLayoutExit.value || !ToolSystem.canExitApp()) return;
 
   dialog.confirm({
-    title: navigationLocale.value.exitConfirmTitle,
+    title: commonLocale.value.navigation.exitConfirmTitle,
     yes: {
+      text: commonLocale.value.navigation.exit,
       callback: async () => {
         try {
           await ToolSystem.exitApp();
@@ -74,7 +75,7 @@ function handleExit() {
         }
       },
     },
-    no: {},
+    no: { text: commonLocale.value.actions.cancel },
   });
 }
 

@@ -2,12 +2,14 @@
   "common": {
     "navigation": {
       "back": "Назад",
-      "exit": "Выход",
+      "exit": "Выйти",
       "exitConfirmTitle": "Выйти из игры?"
     },
     "actions": {
       "yes": "Да",
-      "no": "Нет"
+      "no": "Нет",
+      "cancel": "Отмена",
+      "retry": "Повторить"
     }
   },
   "views": {
@@ -64,6 +66,7 @@
     "settings": {
       "index": {
         "ui": {
+          "reset": "Сбросить",
           "interface": "Интерфейс",
           "theme": "Тема",
           "scale": "Размер",
@@ -74,14 +77,18 @@
           "changeLanguage": "Сменить язык"
         },
         "modals": {
+          "reset": {
+            "title": "Сброс настроек",
+            "description": "Восстановить настройки по умолчанию? Язык не изменится.",
+            "retryTitle": "Ошибка сброса",
+            "retryDescription": "Не удалось восстановить все настройки. Повторить попытку?"
+          },
           "changeLanguage": {
             "title": "Сменить язык",
             "searchPlaceholder": "Поиск языка",
             "emptyText": "Языки не найдены",
             "loading": "Загружаем язык",
-            "loadError": "Не удалось загрузить язык",
-            "retry": "Повторить",
-            "cancel": "Отмена"
+            "loadError": "Не удалось загрузить язык"
           }
         }
       }
