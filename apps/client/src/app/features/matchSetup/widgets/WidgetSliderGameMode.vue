@@ -4,6 +4,7 @@ import type { Locale } from '@/app/shared/types/locale';
 import UiCardGameMode from '@/app/features/matchSetup/ui/UiCardGameMode.vue';
 import AppSlider from '@/app/shared/components/interaction/slider/AppSlider.vue';
 import { useGameModeStore } from '@/app/stores/gameMode/gameMode.store';
+import { LibText } from '@/core/lib/text';
 import type { tGameModeKey } from '@blind/game';
 
 export interface iWidgetSliderGameModeSelection {
@@ -33,7 +34,7 @@ const modes = computed(() => gameModeStore.modes);
 const activeMode = computed(() => modes.value[activeIndex.value] ?? null);
 
 function formatItemAccessibilityLabel(index: number, count: number) {
-  return props.locale.matchSetup.itemAccessibilityLabel.replace('{current}', String(index + 1)).replace('{total}', String(count));
+  return LibText.formatTemplate(props.locale.matchSetup.itemAccessibilityLabel, { current: index + 1, total: count });
 }
 
 function handleModeComplete() {
