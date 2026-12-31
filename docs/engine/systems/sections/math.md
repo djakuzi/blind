@@ -25,8 +25,8 @@ Math — набор независимых математических моду
 Публичный объект `math` доступен из `@blind/engine`, внутри Engine — из `#math`. Типы экспортируются отдельно.
 
 ```ts
-import { math } from '#math';
-import type { iVector3 } from '#math';
+import { math } from '@blind/engine';
+import type { iVector3 } from '@blind/engine';
 
 const position: iVector3 = math.Vector3.create();
 ```

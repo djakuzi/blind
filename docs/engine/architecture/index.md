@@ -6,7 +6,7 @@
 
 - [Слои](./sections/layers.md) — устройство движка и ответственность слоёв.
 - [Зависимости](./sections/dependencies.md) — направление зависимостей, публичные API и изоляция реализации.
-- [Границы импортов](./rules/dependencyRules.md)
-- [Публичный API](./rules/publicApiRules.md)
-- [Как расширять подсистему](./rules/subsystemRules.md)
-- [Один тик симуляции](./sections/simulationFlow.md)
+- [Границы импортов](./rules/dependencyRules.md) — разрешённые связи, включая области Physics и Render.
+- [Публичный API](./rules/publicApiRules.md) — какие значения и типы доступны потребителям.
+- [Как расширять подсистему](./rules/subsystemRules.md) — где разместить операцию или вспомогательный расчёт.
+- [Один тик симуляции](./sections/simulationFlow.md) — порядок вызовов и события между кадрами.

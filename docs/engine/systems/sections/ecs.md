@@ -37,7 +37,7 @@ flowchart TD
 Публичный объект `ecs` доступен из `@blind/engine`, внутри Engine — из `#ecs`. Типы экспортируются отдельно.
 
 ```ts
-import { ecs } from '#ecs';
+import { ecs } from '@blind/engine';
 
 const Value = ecs.defineComponent<{ amount: number }>('value');
 const world = ecs.createWorld();
@@ -50,12 +50,46 @@ world.setComponent(entity, Value, { amount: 0 });
 world.addSystem((context, deltaTime) => {
   for (const id of context.query({ all: [Value] })) {
     const value = context.getComponent(id, Value);
+
     if (value) value.amount += deltaTime;
   }
 });
 
 world.runSystems(1 / 60);
 ```
+
+После одного шага `world.getComponent(entity, Value)?.amount` равно `1 / 60`. Система получила ссылку на тот же объект, который хранит мир.
+
+## Компонент, значение и система
+
+Возьмём два объекта в одном мире. У каждого есть координаты. Скорость задана только первому.
+
+```ts
+import { ecs, math, physics } from '@blind/engine';
+
+const world = ecs.createWorld();
+const { Position, Velocity } = physics.components;
+
+world.registerComponent(Position);
+world.registerComponent(Velocity);
+
+const first = world.createEntity();
+const second = world.createEntity();
+
+world.setComponent(first, Position, math.Vector3.create());
+world.setComponent(first, Velocity, math.Vector3.create(2, 0, 0));
+world.setComponent(second, Position, math.Vector3.create(4, 0, 0));
+
+const located = world.query({ all: [Position] });
+const moving = world.query({ all: [Position, Velocity] });
+
+world.removeComponent(first, Velocity);
+const remaining = world.query({ all: [Position, Velocity] });
+```
+
+- `Position` — один общий ключ. У `first` и `second` под этим ключом лежат разные векторы.
+- В `located` попадают оба ID. В `moving` попадает только `first`. После удаления скорости новый результат `remaining` пуст. Массив `moving` сохранил результат предыдущего запроса.
+- Сама запись `Velocity` координаты не меняет. Для движения нужны `Body` типа `kinematic` и [система движения](../../guides/sections/movement.md), которую запускает мир.
 
 ## Расширение
 
