@@ -1,5 +1,6 @@
 import { apiLanguage } from '@/app/domain/lang/api/api';
 import { ModelLanguage } from '@/app/domain/lang/models/Language.model';
+import { isLocale } from '@/app/shared/locale/locale.validation';
 import { LibLocale } from '@/core/lib/locale';
 import { ToolFilesystem, ToolStorage } from '@/core/platform';
 import { LANGUAGE_FILE_DIR, LANGUAGE_LIST_STORAGE_KEY } from '../language.const';
@@ -76,10 +77,12 @@ export async function loadDefaultLanguageFallback() {
 export async function loadLanguageLocale(language: ModelLanguage): Promise<Locale> {
   const path = getLanguageFilePath(language.key);
 
-  const { value: languageFile } = await ToolFilesystem.getJson<iLanguageFile>(path);
+  try {
+    const { value } = await ToolFilesystem.getJson<iLanguageFile>(path);
 
-  if (languageFile && languageFile.version === language.version) {
-    return languageFile.locale;
+    if (value?.version === language.version && isLocale(value.locale)) return value.locale;
+  } catch {
+    // An unreadable cache must not prevent loading a fresh dictionary.
   }
 
   const locale = await apiLanguage.getLanguageInterface(language.key);

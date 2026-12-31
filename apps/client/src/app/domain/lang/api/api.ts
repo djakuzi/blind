@@ -1,4 +1,5 @@
 import { apiClient } from '@/app/shared/api';
+import { isLocale } from '@/app/shared/locale/locale.validation';
 import { ModelLanguage } from '../models/Language.model';
 import type { iResponseLanguage, iResponseLanguageInterface } from '../type/api/res';
 
@@ -16,7 +17,11 @@ export class ApiLanguage {
   }
 
   async getLanguageInterface(code: string): Promise<iResponseLanguageInterface> {
-    return apiClient.get<iResponseLanguageInterface>(`/lang/${code}.json`);
+    const locale = await apiClient.get<unknown>(`/lang/${code}.json`);
+
+    if (!isLocale(locale)) throw new Error(`Invalid locale: ${code}`);
+
+    return locale;
   }
 
   async getDefaultLanguage(): Promise<ModelLanguage> {
