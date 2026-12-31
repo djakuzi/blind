@@ -1,6 +1,7 @@
 import { computed, inject, onScopeDispose, provide, shallowRef, toValue, watch } from 'vue';
 import type { ComputedRef, InjectionKey, MaybeRefOrGetter } from 'vue';
 import type { PropsAppButton } from '@/app/shared/components/ui/button/AppButton.vue';
+import type { iInputTargetEvent } from '@/core/input';
 import type { tIconGroup, tIconName } from '@/core/media/icons';
 
 type tHeaderActionIcon = {
@@ -15,7 +16,7 @@ export interface iHeaderAction {
   text: string;
   icon?: tHeaderActionIcon;
   optionsButton?: Partial<PropsAppButton>;
-  onClick: () => void;
+  onClick: (event?: iInputTargetEvent) => void;
 }
 
 interface iHeaderActionsContext {

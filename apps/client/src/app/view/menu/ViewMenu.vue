@@ -9,6 +9,8 @@ import WidgetSliderGameMode from '@/app/features/matchSetup/widgets/WidgetSlider
 import type { iWidgetSliderGameModeSelection } from '@/app/features/matchSetup/widgets/WidgetSliderGameMode.vue';
 import { useCreateLobby } from '@/app/features/lobby/composables/useCreateLobby';
 import { usePreGame } from '@/app/features/preGame/composables/usePreGame';
+import { resolveControlsDevice } from '@/app/features/settings/helpers/resolveControlsDevice.helper';
+import WidgetSettingsControls from '@/app/features/settings/widgets/WidgetSettingsControls.vue';
 import { useHeaderActions } from '@/app/layouts/composables/common/useHeaderActions';
 import { useSessionJoinOverlay } from '@/app/features/lobby/composables/useSessionJoinOverlay';
 import { useOnlineEntryOverlay } from '@/app/features/lobby/composables/useOnlineEntryOverlay';
@@ -18,13 +20,19 @@ import { KEY_ROUTE } from '@/app/router/constants/route.const';
 import AppFlex from '@/app/shared/components/atoms/block/AppFlex.vue';
 import AppPosition from '@/app/shared/components/atoms/layer/AppPosition.vue';
 import AppSwapTransition from '@/app/shared/components/effects/transition/AppSwapTransition.vue';
+import AppTitle from '@/app/shared/components/elements/typography/AppTitle.vue';
+import AppModal from '@/app/shared/components/interaction/overlay/AppModal.vue';
+import AppButton from '@/app/shared/components/ui/button/AppButton.vue';
 import { useGameModeStore } from '@/app/stores/gameMode/gameMode.store';
+import type { iInputTargetEvent } from '@/core/input';
 
 const router = useRouter();
 const gameModeStore = useGameModeStore();
 const { mode, players, connection, setSelection, flushSelection } = usePreGame();
 
 const activeModeIndex = ref(0);
+const isControlsOpen = ref(false);
+const controlsDevice = ref(resolveControlsDevice());
 
 const activeMode = computed(() => gameModeStore.modes[activeModeIndex.value] ?? null);
 const optionsMeasureMode = computed(() => gameModeStore.modes.find((gameMode) => !gameMode.locked) ?? null);
@@ -32,6 +40,8 @@ const { open: openSessionJoin } = useSessionJoinOverlay();
 const { open: openOnlineEntry } = useOnlineEntryOverlay();
 const { createLobby } = useCreateLobby();
 const menuLocale = useLocale((locale) => locale.views.menu.index.ui);
+const controlsLocale = useLocale((locale) => locale.settings.controls);
+const controlsCloseLabel = useLocale((locale) => locale.views.menu.index.modals.controls.close);
 const gameLocale = useLocale((locale) => locale.game);
 const localeConnection = useLocale((locale) => locale.connectionTypes);
 
@@ -72,6 +82,11 @@ async function handleModeComplete() {
   await createLobby({ mode: mode.value, players: players.value, connection: connection.value });
 }
 
+function handleControls(event?: iInputTargetEvent) {
+  controlsDevice.value = resolveControlsDevice(event?.input.source);
+  isControlsOpen.value = true;
+}
+
 function handleSettings() {
   router.push({ name: KEY_ROUTE.settings.index });
 }
@@ -94,6 +109,11 @@ watch(
 
 useHeaderActions(
   computed(() => [
+    {
+      key: 'controls',
+      text: menuLocale.value.header.controls,
+      onClick: handleControls,
+    },
     {
       key: 'connection',
       text: menuLocale.value.header.connection,
@@ -156,6 +176,24 @@ useHeaderActions(
         </AppSwapTransition>
       </AppPosition>
     </AppPosition>
+
+    <AppModal
+      v-model="isControlsOpen"
+      :aria-label="menuLocale.header.controls"
+      :max-width="controlsDevice === 'touch' ? '80rem' : '108rem'"
+    >
+      <template #header>
+        <AppTitle :text="menuLocale.header.controls" tag="h2" font-size="xl" color="text-primary" />
+      </template>
+
+      <WidgetSettingsControls :device="controlsDevice" :locale="controlsLocale" />
+
+      <template #footer>
+        <AppFlex justify="center">
+          <AppButton size="small" :options-text="{ text: controlsCloseLabel }" @click="isControlsOpen = false" />
+        </AppFlex>
+      </template>
+    </AppModal>
   </ViewLayout>
 </template>
 

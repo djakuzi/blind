@@ -3,6 +3,7 @@ export interface LocaleViewMenu {
     ui: {
       join: string;
       header: {
+        controls: string;
         connection: string;
         settings: string;
       };
@@ -14,6 +15,7 @@ export interface LocaleViewMenu {
       };
     };
     modals: {
+      controls: { close: string };
       onlineEntry: { title: string; create: string; quickMatch: string; demo: string };
       joinSession: {
         steps: {

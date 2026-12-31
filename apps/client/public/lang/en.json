@@ -18,6 +18,7 @@
         "ui": {
           "join": "Join",
           "header": {
+            "controls": "Controls",
             "connection": "Connection",
             "settings": "Settings"
           },
@@ -29,6 +30,9 @@
           }
         },
         "modals": {
+          "controls": {
+            "close": "Close"
+          },
           "joinSession": {
             "steps": {
               "connection": {
@@ -171,6 +175,38 @@
     "toggle": {
       "on": "On",
       "off": "Off"
+    },
+    "controls": {
+      "action": "Action",
+      "keyboard": "Keyboard",
+      "mouse": "Mouse",
+      "touch": "Touch",
+      "or": "or",
+      "navigate": "Navigate",
+      "select": "Select",
+      "back": "Back or close",
+      "browse": "Browse modes",
+      "confirm": "Confirm mode",
+      "hover": "Hover over an item",
+      "backButton": "Back arrow or Close button",
+      "wheel": "Scroll",
+      "drag": "drag the card",
+      "hold": "Hold until the card fills up",
+      "tap": "Tap an item",
+      "swipe": "Swipe the card left or right",
+      "holdCard": "Hold the card until it fills up",
+      "keys": {
+        "Enter": "Enter",
+        "Space": "Space",
+        "Escape": "Esc"
+      },
+      "buttons": {
+        "left": "Left button",
+        "middle": "Middle button",
+        "right": "Right button",
+        "back": "Back button",
+        "forward": "Forward button"
+      }
     }
   },
   "game": {
