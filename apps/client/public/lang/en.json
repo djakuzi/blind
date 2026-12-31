@@ -63,6 +63,25 @@
         }
       }
     },
+    "sandbox": {
+      "index": {
+        "ui": {
+          "title": "Render sandbox",
+          "menu": "Main menu",
+          "example": "Example",
+          "scene": "Scene",
+          "box": "Cube",
+          "sphere": "Sphere",
+          "plane": "Plane",
+          "camera": "Camera",
+          "perspective": "Perspective",
+          "top": "Top view",
+          "clear": "Clear",
+          "restore": "Restore",
+          "unavailable": "Could not start the renderer. Check that WebGL 2 is available."
+        }
+      }
+    },
     "settings": {
       "index": {
         "ui": {

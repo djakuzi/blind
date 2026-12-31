@@ -6,6 +6,7 @@ import { routeGame } from './routes/game';
 import { routeMenu } from './routes/menu';
 import { routeSettings } from './routes/settings';
 import { routeLobby } from './routes/lobby';
+import { createSandboxRoute } from './routes/sandbox';
 import LayoutRoot from '@/app/layouts/LayoutRoot.vue';
 import LayoutBase from '@/app/layouts/LayoutBase.vue';
 
@@ -19,7 +20,7 @@ export const rootRoute: RouteRecordRaw = {
         name: KEY_ROUTE.menu.index,
       },
       component: LayoutBase,
-      children: [routeMenu, routeLobby, routeGame, routeSettings],
+      children: [routeMenu, routeLobby, routeGame, routeSettings, ...(import.meta.env.APP_MODE === 'dev' ? [createSandboxRoute()] : [])],
     },
   ],
 };

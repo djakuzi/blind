@@ -63,6 +63,25 @@
         }
       }
     },
+    "sandbox": {
+      "index": {
+        "ui": {
+          "title": "Песочница Render",
+          "menu": "В меню",
+          "example": "Пример",
+          "scene": "Сцена",
+          "box": "Куб",
+          "sphere": "Сфера",
+          "plane": "Плоскость",
+          "camera": "Камера",
+          "perspective": "Перспектива",
+          "top": "Сверху",
+          "clear": "Очистить",
+          "restore": "Вернуть",
+          "unavailable": "Не удалось запустить рендерер. Проверь, доступен ли WebGL 2."
+        }
+      }
+    },
     "settings": {
       "index": {
         "ui": {

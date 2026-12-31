@@ -11,6 +11,9 @@ export const KEY_ROUTE = {
   lobby: {
     index: 'lobby',
   },
+  sandbox: {
+    index: 'sandbox',
+  },
 };
 
 export type tKeyRoute = typeof KEY_ROUTE;
