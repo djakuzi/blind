@@ -3,7 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "exports": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./render": "./src/render/index.ts"
+  },
   "imports": {
     "#math": "./src/math/index.ts",
     "#ecs": "./src/ecs/index.ts",
@@ -53,6 +56,12 @@
     "engine:test:physics:collision": "vitest run tests/physics/collision.test.ts",
     "engine:test:physics:resolution": "vitest run tests/physics/resolution.test.ts",
     "engine:test:physics:simulation": "vitest run tests/physics/simulation.test.ts",
+    "engine:test:render": "vitest run tests/render/",
+    "engine:test:render:geometry": "vitest run tests/render/geometry.test.ts",
+    "engine:test:render:materials": "vitest run tests/render/materials.test.ts",
+    "engine:test:render:objects": "vitest run tests/render/objects.test.ts",
+    "engine:test:render:scene": "vitest run tests/render/scene.test.ts",
+    "engine:test:render:camera": "vitest run tests/render/camera.test.ts",
     "engine:test:architecture": "vitest run tests/architecture/"
   }
 }

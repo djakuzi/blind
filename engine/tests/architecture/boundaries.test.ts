@@ -5,6 +5,14 @@ const areas: Record<string, Record<string, readonly string[]>> = {
   math: { scalar: [], angle: [], vector2: [], vector3: [] },
   ecs: { storage: [], query: ['storage'], system: ['storage', 'query'], world: ['system', 'query', 'storage'] },
   loop: { time: [], lifecycle: [], tick: ['time'], runtime: ['time', 'tick', 'lifecycle'] },
+  render: {
+    helpers: [],
+    geometry: ['helpers'],
+    materials: ['helpers'],
+    objects: ['geometry', 'materials', 'helpers'],
+    scene: ['objects'],
+    camera: ['helpers'],
+  },
   physics: {
     geometry: [],
     components: ['geometry'],

@@ -7,6 +7,7 @@ const allowed: Record<string, readonly string[]> = {
   ecs: [],
   loop: [],
   physics: ['math', 'ecs'],
+  render: ['math'],
 };
 const threeModules = new Set(['three/src/math/Vector2.js', 'three/src/math/Vector3.js', 'three/src/math/MathUtils.js']);
 
