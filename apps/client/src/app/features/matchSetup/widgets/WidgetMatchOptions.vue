@@ -13,7 +13,7 @@ export interface PropsWidgetMatchOptions {
   mode: iGameMode;
   locale: {
     matchSetup: Locale['views']['menu']['index']['ui']['matchSetup'];
-    players: Locale['game']['format']['players'];
+    players: Locale['game']['playerOptions'];
     connection: Locale['connectionTypes'];
   };
   players?: string | null;

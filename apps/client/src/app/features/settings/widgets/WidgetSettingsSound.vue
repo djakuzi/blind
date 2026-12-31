@@ -6,7 +6,7 @@ import UiSettingsToggle from '../ui/UiSettingsToggle.vue';
 export interface PropsWidgetSettingsSound {
   stacked: boolean;
   locale: {
-    settings: Pick<Locale['settings'], 'toggle'>;
+    toggle: Locale['common']['toggle'];
     ui: Locale['views']['settings']['index']['ui']['sound'];
   };
 }
@@ -28,7 +28,7 @@ async function handleSoundEnabledChange(enabled: boolean) {
     :model-value="soundEnabled"
     :stacked="stacked"
     :label="locale.ui.title"
-    :locale="locale.settings.toggle"
+    :locale="locale.toggle"
     :warning="soundSaveError ? locale.ui.saveError : undefined"
     :sound="null"
     @update:model-value="handleSoundEnabledChange"

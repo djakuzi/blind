@@ -183,9 +183,9 @@ async function handleLanguageChange(code: string) {
           <WidgetSettingsScreen
             v-else-if="activeSection === 'screen'"
             :stacked="isMobileDevice"
-            :locale="{ settings: locale.settings, ui: settingsUi.screen }"
+            :locale="{ toggle: locale.common.toggle, ui: settingsUi.screen }"
           />
-          <WidgetSettingsSound v-else :stacked="isMobileDevice" :locale="{ settings: locale.settings, ui: settingsUi.sound }" />
+          <WidgetSettingsSound v-else :stacked="isMobileDevice" :locale="{ toggle: locale.common.toggle, ui: settingsUi.sound }" />
         </AppSwapTransition>
       </AppFlex>
     </AppCard>

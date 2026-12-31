@@ -5,7 +5,7 @@ import WidgetSessionJoin from '@/app/features/lobby/widgets/WidgetSessionJoin.vu
 
 const locale = useLocale((value) => ({
   modal: value.views.menu.index.modals.joinSession,
-  join: value.views.menu.index.ui.join,
+  back: value.common.navigation.back,
   connection: value.connectionTypes,
 }));
 

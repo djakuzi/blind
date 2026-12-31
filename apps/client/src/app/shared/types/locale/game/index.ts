@@ -1,8 +1,5 @@
-export type tLocalePluralCategory = 'zero' | 'one' | 'two' | 'few' | 'many' | 'other';
-
-export type tLocalePluralForms = Partial<Record<tLocalePluralCategory, string>> & {
-  other: string;
-};
+import type { tGameModeKey } from '@blind/game';
+import type { tTextPluralForms } from '@/core/lib/text';
 
 interface iLocaleGameModeLocked {
   title: string;
@@ -10,16 +7,15 @@ interface iLocaleGameModeLocked {
 }
 
 interface iLocaleGameMode {
-  title: string;
   description: string;
   locked?: iLocaleGameModeLocked;
 }
 
 export interface LocaleGame {
-  modes: Record<string, iLocaleGameMode>;
+  modes: Record<tGameModeKey, iLocaleGameMode>;
+  playerOptions: Record<string, string>;
   format: {
-    playerCount: tLocalePluralForms;
-    players: Record<string, string>;
-    rounds: tLocalePluralForms;
+    playerCount: tTextPluralForms;
+    rounds: tTextPluralForms;
   };
 }

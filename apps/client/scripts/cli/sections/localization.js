@@ -2,7 +2,6 @@ import { readFile, access } from 'node:fs/promises';
 import { join, resolve, sep } from 'node:path';
 import { printLine } from '../core/terminal.js';
 
-const PLURAL_FORMS = new Set(['zero', 'one', 'two', 'few', 'many', 'other']);
 const LANGUAGE_CODE = /^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i;
 
 function isRecord(value) {
@@ -14,45 +13,7 @@ async function json(root, relativePath, errors) {
     return JSON.parse(await readFile(join(root, relativePath), 'utf8'));
   } catch (error) {
     errors.push(`${relativePath}: ${error.message}`);
-    return null;
-  }
-}
-
-function compare(reference, target, path, errors, base, code) {
-  if (typeof reference === 'string') {
-    if (typeof target !== 'string' || !target.trim()) {
-      errors.push(`${code}: invalid or missing string at ${path}`);
-      return;
-    }
-    const placeholders = (value) =>
-      [...value.matchAll(/\{([a-zA-Z][\w]*)\}/g)]
-        .map((match) => match[1])
-        .sort()
-        .join(',');
-    if (placeholders(reference) !== placeholders(target)) {
-      errors.push(`${code}: placeholder mismatch at ${path}`);
-    }
-    return;
-  }
-  if (!isRecord(reference) || !isRecord(target)) {
-    errors.push(`${code}: invalid structure at ${path}`);
-    return;
-  }
-
-  const plural = path.endsWith('game.format.players') || path.endsWith('game.format.rounds');
-  for (const key of Object.keys(reference)) {
-    if (plural && PLURAL_FORMS.has(key) && key !== 'other') continue;
-    if (!(key in target)) errors.push(`${code}: missing ${path}.${key}`);
-    else compare(reference[key], target[key], `${path}.${key}`, errors, base, code);
-  }
-  for (const key of Object.keys(target)) {
-    if (plural && PLURAL_FORMS.has(key)) {
-      if (typeof target[key] !== 'string' || !target[key].includes('{count}')) {
-        errors.push(`${code}: invalid plural form at ${path}.${key}`);
-      }
-    } else if (!(key in reference)) {
-      errors.push(`${code}: extra ${path}.${key}`);
-    }
+    return undefined;
   }
 }
 
@@ -101,16 +62,13 @@ async function validate(root, showLanguages = false) {
   const loaded = new Map();
   for (const key of seen) {
     const locale = await json(root, `public/lang/${key}.json`, errors);
-    if (locale !== null) loaded.set(key, locale);
+    if (locale !== undefined) loaded.set(key, locale);
   }
-  const defaultEntry = languages.find((entry) => entry?.isDefault === true);
-  const baseline = loaded.get(defaultEntry?.key?.toLowerCase()) ?? loaded.values().next().value;
-  if (baseline) {
-    if (!isRecord(baseline)) errors.push('Default locale must be a JSON object');
-    else
-      for (const [code, locale] of loaded) {
-        compare(baseline, locale, 'locale', errors, baseline, code);
-      }
+  const defaultCode = languages.find((entry) => entry?.isDefault === true)?.key;
+  if (typeof defaultCode === 'string' && loaded.has(defaultCode.toLowerCase())) {
+    const { checkDictionaries } = await import('../modules/localization/dictionaries.js');
+    const catalog = await json(root, 'public/game/gameModes.json', errors);
+    errors.push(...checkDictionaries(root, loaded, defaultCode.toLowerCase(), catalog));
   }
 
   if (errors.length) {

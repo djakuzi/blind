@@ -40,8 +40,11 @@ const { open: openSessionJoin } = useSessionJoinOverlay();
 const { open: openOnlineEntry } = useOnlineEntryOverlay();
 const { createLobby } = useCreateLobby();
 const menuLocale = useLocale((locale) => locale.views.menu.index.ui);
-const controlsLocale = useLocale((locale) => locale.settings.controls);
-const controlsCloseLabel = useLocale((locale) => locale.views.menu.index.modals.controls.close);
+const controlsLocale = useLocale((locale) => ({
+  controls: locale.controls,
+  menu: locale.views.menu.index.modals.controls,
+}));
+const controlsCloseLabel = useLocale((locale) => locale.common.actions.close);
 const gameLocale = useLocale((locale) => locale.game);
 const localeConnection = useLocale((locale) => locale.connectionTypes);
 
@@ -158,7 +161,7 @@ useHeaderActions(
         v-if="optionsMeasureMode"
         class="view-menu__options-measure"
         :mode="optionsMeasureMode"
-        :locale="{ matchSetup: menuLocale.matchSetup, players: gameLocale.format.players, connection: localeConnection }"
+        :locale="{ matchSetup: menuLocale.matchSetup, players: gameLocale.playerOptions, connection: localeConnection }"
         aria-hidden="true"
         inert
       />
@@ -168,7 +171,7 @@ useHeaderActions(
           <WidgetMatchOptions
             v-if="activeMode && !activeMode.locked"
             :mode="activeMode"
-            :locale="{ matchSetup: menuLocale.matchSetup, players: gameLocale.format.players, connection: localeConnection }"
+            :locale="{ matchSetup: menuLocale.matchSetup, players: gameLocale.playerOptions, connection: localeConnection }"
             :players="players"
             :connection="connection"
             @select="handleOptionSelect"

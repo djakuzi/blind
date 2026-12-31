@@ -17,7 +17,7 @@ import { useAppThemeMode } from '@/app/shared/composables/system/useAppThemeMode
 
 export interface PropsUiCardGameMode {
   mode: iGameMode;
-  localeMode?: Locale['game']['modes'][iGameMode['key']];
+  localeMode: Locale['game']['modes'][iGameMode['key']];
   active?: boolean;
   disabled?: boolean;
   optionsImage?: Pick<PropsAppImage, 'loading' | 'fetchPriority' | 'shouldLoad'>;
@@ -27,7 +27,6 @@ const props = withDefaults(defineProps<PropsUiCardGameMode>(), {
   active: false,
   disabled: false,
   optionsImage: undefined,
-  localeMode: undefined,
 });
 
 const emit = defineEmits<{
@@ -37,7 +36,6 @@ const emit = defineEmits<{
 const { resolvedThemeMode } = useAppThemeMode();
 
 const imageSource = computed(() => props.mode.img[resolvedThemeMode.value]);
-const modeDescription = computed(() => props.localeMode?.description ?? '');
 const isDisabled = computed(() => props.disabled || props.mode.locked);
 const isHovered = ref(false);
 const logo = ref<InstanceType<typeof AppHoldMotion> | null>(null);
@@ -126,7 +124,7 @@ function handleComplete() {
           :filled-color="mode.locked ? 'text-disabled' : 'on-primary'"
         >
           <AppText
-            :text="modeDescription"
+            :text="localeMode.description"
             color="inherit"
             font-size="lg"
             line-height="tight"

@@ -9,7 +9,7 @@ import { useGameModeStore } from '@/app/stores/gameMode/gameMode.store';
 export function useMatchPlayerOptions(
   mode: MaybeRefOrGetter<iGameMode>,
   selectedPlayerOptionKey: MaybeRefOrGetter<string>,
-  localePlayers: MaybeRefOrGetter<Locale['game']['format']['players']>,
+  localePlayers: MaybeRefOrGetter<Locale['game']['playerOptions']>,
 ) {
   const gameModeStore = useGameModeStore();
 
@@ -31,16 +31,17 @@ export function useMatchPlayerOptions(
     () => resolvePlayerOption(toValue(selectedPlayerOptionKey)) ?? resolvedPlayerOptions.value[0] ?? null,
   );
 
-  const playerOptions = computed<iAppSegmentedCardOption[]>(() =>
-    resolvedPlayerOptions.value.map((option) => ({
-      value: option.key,
-      label: toValue(localePlayers)[option.key] ?? option.key,
-      image: {
-        light: option.icon.light,
-        dark: option.icon.dark,
-      },
-    })),
-  );
+  const playerOptions = computed<iAppSegmentedCardOption[]>(() => {
+    const labels = toValue(localePlayers);
+
+    return resolvedPlayerOptions.value.map((option) => {
+      const label = labels[option.key];
+
+      if (!label) throw new Error(`Missing player option label: ${option.key}`);
+
+      return { value: option.key, label, image: option.icon };
+    });
+  });
 
   return {
     resolvePlayerOption,

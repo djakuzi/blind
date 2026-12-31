@@ -6,7 +6,7 @@ import UiSettingsToggle from '../ui/UiSettingsToggle.vue';
 export interface PropsWidgetSettingsScreen {
   stacked: boolean;
   locale: {
-    settings: Pick<Locale['settings'], 'toggle'>;
+    toggle: Locale['common']['toggle'];
     ui: Locale['views']['settings']['index']['ui']['screen'];
   };
 }
@@ -20,7 +20,7 @@ const { isFullscreen, isChanging, hasFullscreenError, setFullscreen } = useFulls
     :model-value="isFullscreen"
     :stacked="stacked"
     :label="locale.ui.fullscreen"
-    :locale="locale.settings.toggle"
+    :locale="locale.toggle"
     :disabled="isChanging"
     :warning="hasFullscreenError ? locale.ui.fullscreenError : undefined"
     @update:model-value="setFullscreen"

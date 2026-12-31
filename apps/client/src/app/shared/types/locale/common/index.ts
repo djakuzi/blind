@@ -9,5 +9,7 @@ export interface LocaleCommon {
     no: string;
     cancel: string;
     retry: string;
+    close: string;
   };
+  toggle: Record<'on' | 'off', string>;
 }

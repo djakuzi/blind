@@ -23,7 +23,7 @@ interface Props {
   selectedConnection: tKeyTypeConnection | null;
   locale: {
     modal: Locale['views']['menu']['index']['modals']['joinSession'];
-    join: string;
+    back: string;
     connection: Locale['connectionTypes'];
   };
 }
@@ -54,12 +54,12 @@ const actions = computed<Record<tSessionJoinStep, iWidgetStepsActions>>(() => ({
   lobby: {
     back: {
       optionsButton: {
-        optionsText: { text: props.locale.modal.back },
+        optionsText: { text: props.locale.back },
       },
     },
     save: {
       optionsButton: {
-        optionsText: { text: props.locale.join },
+        optionsText: { text: props.locale.modal.join },
         disabled: isJoining.value || (props.selectedConnection === 'BLUETOOTH' ? !selectedTarget.value : !code.value.trim()),
       },
     },

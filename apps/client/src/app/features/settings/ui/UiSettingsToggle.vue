@@ -12,7 +12,7 @@ export interface PropsUiSettingsToggle extends PropsDisabled, Pick<PropsSelectio
   modelValue: boolean;
   stacked: boolean;
   label: string;
-  locale: Locale['settings']['toggle'];
+  locale: Locale['common']['toggle'];
   warning?: string;
 }
 

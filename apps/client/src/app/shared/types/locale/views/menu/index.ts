@@ -1,7 +1,6 @@
 export interface LocaleViewMenu {
   index: {
     ui: {
-      join: string;
       header: {
         controls: string;
         connection: string;
@@ -15,7 +14,15 @@ export interface LocaleViewMenu {
       };
     };
     modals: {
-      controls: { close: string };
+      controls: {
+        browse: string;
+        confirm: string;
+        backButton: string;
+        drag: string;
+        hold: string;
+        swipe: string;
+        holdCard: string;
+      };
       onlineEntry: { title: string; create: string; quickMatch: string; demo: string };
       joinSession: {
         steps: {
@@ -24,14 +31,12 @@ export interface LocaleViewMenu {
           };
           lobby: {
             title: string;
-            placeholder: string;
           };
         };
         code: string;
         demoDevice: string;
         demo: string;
-        next: string;
-        back: string;
+        join: string;
       };
     };
   };

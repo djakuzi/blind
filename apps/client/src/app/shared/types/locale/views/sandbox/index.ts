@@ -1,60 +1,81 @@
 export interface LocaleViewSandbox {
   index: {
-    ui: {
-      title: string;
-      menu: string;
-      example: string;
-      scene: string;
+    ui: LocaleSandboxUi;
+  };
+}
+
+export interface LocaleSandboxUi {
+  title: string;
+  menu: string;
+  example: string;
+  unavailable: string;
+  sections: {
+    render: string;
+    physics: string;
+    ecs: string;
+    loop: string;
+    arena: string;
+  };
+  shared: {
+    primitives: string;
+    shapes: {
       box: string;
       sphere: string;
       plane: string;
-      camera: string;
+    };
+    clear: string;
+  };
+  render: {
+    model: string;
+    scene: string;
+    camera: {
+      title: string;
       perspective: string;
       top: string;
-      clear: string;
-      restore: string;
-      unavailable: string;
-      sections: {
-        render: string;
-        physics: string;
-        ecs: string;
-        loop: string;
-        arena: string;
-      };
-      model: string;
-      primitives: string;
-      light: string;
+    };
+    light: {
+      title: string;
       left: string;
       right: string;
-      off: string;
-      texture: string;
-      modelHint: string;
-      shapesHint: string;
-      entities: string;
-      ecsHint: string;
-      create: string;
-      remove: string;
-      ids: string;
-      empty: string;
-      hints: {
-        physics: string;
-        loop: string;
-        arena: string;
-      };
+    };
+    texture: string;
+    hints: {
+      model: string;
+      primitives: string;
+    };
+    restore: string;
+  };
+  ecs: {
+    entities: string;
+    hint: string;
+    create: string;
+    remove: string;
+    ids: string;
+    empty: string;
+  };
+  simulation: {
+    physics: {
+      hint: string;
+      blocked: string;
+    };
+    loop: {
+      hint: string;
+    };
+    arena: {
+      hint: string;
       directions: {
         up: string;
         down: string;
         left: string;
         right: string;
       };
-      contacts: string;
-      tick: string;
-      blocked: string;
-      speed: string;
-      pause: string;
-      resume: string;
-      step: string;
-      restart: string;
     };
+    contacts: string;
+    tick: string;
+    speed: string;
+    pause: string;
+    resume: string;
+    step: string;
+    restart: string;
   };
 }

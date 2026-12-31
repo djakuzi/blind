@@ -18,6 +18,7 @@ const SECTIONS = ['render', 'physics', 'ecs', 'loop', 'arena'] as const;
 const route = useRoute();
 const router = useRouter();
 const ui = useLocale((locale) => locale.views.sandbox.index.ui);
+const offLabel = useLocale((locale) => locale.common.toggle.off);
 const { canvas, hasError, present } = useRenderSandbox();
 const sections = computed(() => SECTIONS.map((value) => ({ value, label: ui.value.sections[value] })));
 const section = computed(() => SECTIONS.find((value) => value === route.query.section) ?? 'render');
@@ -50,9 +51,16 @@ function handleSectionChange(value: string) {
     <div v-else class="view-sandbox__body">
       <canvas ref="canvas" class="view-sandbox__canvas" role="img" :aria-label="ui.sections[section]" />
       <aside class="view-sandbox__tools">
-        <WidgetSandboxRender v-if="section === 'render'" :ui="ui" :present="present" />
-        <WidgetSandboxEcs v-else-if="section === 'ecs'" :ui="ui" :present="present" />
-        <WidgetSandboxSimulation v-else :key="section" :mode="section" :ui="ui" :present="present" />
+        <WidgetSandboxRender
+          v-if="section === 'render'"
+          :ui="ui.render"
+          :shared="ui.shared"
+          :example-label="ui.example"
+          :off-label="offLabel"
+          :present="present"
+        />
+        <WidgetSandboxEcs v-else-if="section === 'ecs'" :ui="ui.ecs" :shared="ui.shared" :present="present" />
+        <WidgetSandboxSimulation v-else :key="section" :mode="section" :ui="ui.simulation" :present="present" />
       </aside>
     </div>
   </ViewLayout>

@@ -2,13 +2,13 @@
 import { computed } from 'vue';
 import AppFlex from '@/app/shared/components/atoms/block/AppFlex.vue';
 import AppText from '@/app/shared/components/elements/typography/AppText.vue';
-import type { Locale } from '@/app/shared/types/locale';
 import { getControlsRows } from '../helpers/getControlsRows.helper';
+import type { iControlsLocale } from '../helpers/getControlsRows.helper';
 import type { tControlsDevice } from '../helpers/resolveControlsDevice.helper';
 
 export interface PropsWidgetSettingsControls {
   device: tControlsDevice;
-  locale: Locale['settings']['controls'];
+  locale: iControlsLocale;
 }
 
 const props = defineProps<PropsWidgetSettingsControls>();
@@ -21,13 +21,17 @@ const isTouch = computed(() => props.device === 'touch');
     <thead>
       <tr>
         <th scope="col">
-          <AppText :text="locale.action" color="text-secondary" :uppercase="true" />
+          <AppText :text="locale.controls.action" color="text-secondary" :uppercase="true" />
         </th>
         <th v-if="!isTouch" class="widget-settings-controls__keyboard" scope="col">
-          <AppText :text="locale.keyboard" color="text-secondary" :uppercase="true" />
+          <AppText :text="locale.controls.devices.keyboard" color="text-secondary" :uppercase="true" />
         </th>
         <th scope="col">
-          <AppText :text="isTouch ? locale.touch : locale.mouse" color="text-secondary" :uppercase="true" />
+          <AppText
+            :text="isTouch ? locale.controls.devices.touch : locale.controls.devices.mouse"
+            color="text-secondary"
+            :uppercase="true"
+          />
         </th>
       </tr>
     </thead>
@@ -40,7 +44,7 @@ const isTouch = computed(() => props.device === 'touch');
         <td v-if="!isTouch">
           <AppFlex align="center" justify="center" wrap="wrap" :gap="4">
             <template v-for="(group, index) in row.keys" :key="index">
-              <AppText v-if="index" :text="locale.or" color="text-secondary" />
+              <AppText v-if="index" :text="locale.controls.or" color="text-secondary" />
               <AppFlex :gap="2">
                 <kbd v-for="key in group" :key="key" class="widget-settings-controls__key">
                   <AppText tag="span" :text="key" font-weight="bold" line-height="control" />

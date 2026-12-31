@@ -9,14 +9,106 @@
       "yes": "Yes",
       "no": "No",
       "cancel": "Cancel",
-      "retry": "Retry"
+      "retry": "Retry",
+      "close": "Close"
+    },
+    "toggle": {
+      "on": "On",
+      "off": "Off"
+    }
+  },
+  "controls": {
+    "action": "Action",
+    "or": "or",
+    "devices": {
+      "keyboard": "Keyboard",
+      "mouse": "Mouse",
+      "touch": "Touch"
+    },
+    "actions": {
+      "navigate": "Navigate",
+      "select": "Select",
+      "back": "Back or close"
+    },
+    "keys": {
+      "Enter": "Enter",
+      "Space": "Space",
+      "Escape": "Esc"
+    },
+    "buttons": {
+      "left": "Left button",
+      "middle": "Middle button",
+      "right": "Right button",
+      "back": "Back button",
+      "forward": "Forward button"
+    },
+    "gestures": {
+      "hover": "Hover over an item",
+      "wheel": "Scroll",
+      "tap": "Tap an item"
+    }
+  },
+  "settings": {
+    "theme": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "scale": {
+      "small": "Small",
+      "default": "Default",
+      "large": "Large"
+    }
+  },
+  "game": {
+    "modes": {
+      "single-hit": {
+        "description": "One hit — one life"
+      },
+      "health": {
+        "description": "Fight until your health runs out"
+      },
+      "survival": {
+        "description": "Survive as long as you can",
+        "locked": {
+          "title": "Mode unavailable",
+          "description": "This mode is still in development"
+        }
+      }
+    },
+    "playerOptions": {
+      "1v1": "1 VS 1",
+      "2v2": "2 VS 2"
+    },
+    "format": {
+      "playerCount": {
+        "one": "{count} player",
+        "other": "{count} players"
+      },
+      "rounds": {
+        "one": "{count} round",
+        "other": "{count} rounds"
+      }
+    }
+  },
+  "connectionTypes": {
+    "BLUETOOTH": {
+      "title": "Bluetooth",
+      "description": "Nearby player"
+    },
+    "LAN": {
+      "title": "Local network",
+      "description": "Same Wi-Fi network"
+    },
+    "ONLINE": {
+      "title": "Online",
+      "description": "Play online"
     }
   },
   "views": {
     "menu": {
       "index": {
         "ui": {
-          "join": "Join",
           "header": {
             "controls": "Controls",
             "connection": "Connection",
@@ -31,7 +123,13 @@
         },
         "modals": {
           "controls": {
-            "close": "Close"
+            "browse": "Browse modes",
+            "confirm": "Confirm mode",
+            "backButton": "Back arrow or Close button",
+            "drag": "drag the card",
+            "hold": "Hold until the card fills up",
+            "swipe": "Swipe the card left or right",
+            "holdCard": "Hold the card until it fills up"
           },
           "joinSession": {
             "steps": {
@@ -39,21 +137,18 @@
                 "title": "Connection type"
               },
               "lobby": {
-                "title": "Lobby",
-                "placeholder": "Available lobbies will appear here"
+                "title": "Lobby"
               }
             },
-            "next": "Next",
-            "back": "Back",
             "code": "Room code",
             "demoDevice": "Demo device",
-            "demo": "Demo mode: no real connection will be made."
+            "demo": "Demo mode: no real connection will be made.",
+            "join": "Join"
           },
           "onlineEntry": {
             "title": "Online game",
             "create": "Create lobby",
             "quickMatch": "Quick match",
-            "unavailable": "Coming soon",
             "demo": "Demo mode: no real lobby will be created."
           }
         }
@@ -73,15 +168,6 @@
           "title": "Sandbox",
           "menu": "Main menu",
           "example": "Example",
-          "scene": "Scene",
-          "box": "Cube",
-          "sphere": "Sphere",
-          "plane": "Plane",
-          "camera": "Camera",
-          "perspective": "Perspective",
-          "top": "Top view",
-          "clear": "Clear",
-          "restore": "Restore",
           "unavailable": "Could not start the renderer. Check that WebGL 2 is available.",
           "sections": {
             "render": "Render",
@@ -90,40 +176,68 @@
             "loop": "Loop",
             "arena": "Arena"
           },
-          "model": "Robot",
-          "primitives": "Shapes",
-          "light": "Light",
-          "left": "Left",
-          "right": "Right",
-          "off": "Off",
-          "texture": "Checkerboard pattern",
-          "modelHint": "Switch sides and watch the shadow. The pattern is made of small planes.",
-          "shapesHint": "Switch to the top view. The cube looks square and the sphere looks round.",
-          "entities": "Entities",
-          "ecsHint": "Each shape is an entity. Remove one and create another to see its new ID.",
-          "create": "Create",
-          "remove": "Remove last",
-          "ids": "Entity IDs",
-          "empty": "No entities",
-          "hints": {
-            "physics": "The red robot pushes the crate. Watch the contact count as the crate reaches the wall.",
-            "loop": "One tick moves the hand one mark. At normal speed the clock runs at 10 ticks per second.",
-            "arena": "Push the crates using WASD, arrow keys or the pad. Esc returns to the controls."
+          "shared": {
+            "primitives": "Shapes",
+            "shapes": {
+              "box": "Cube",
+              "sphere": "Sphere",
+              "plane": "Plane"
+            },
+            "clear": "Clear"
           },
-          "directions": {
-            "up": "Move up",
-            "down": "Move down",
-            "left": "Move left",
-            "right": "Move right"
+          "render": {
+            "model": "Robot",
+            "scene": "Scene",
+            "camera": {
+              "title": "Camera",
+              "perspective": "Perspective",
+              "top": "Top view"
+            },
+            "light": {
+              "title": "Light",
+              "left": "Left",
+              "right": "Right"
+            },
+            "texture": "Checkerboard pattern",
+            "hints": {
+              "model": "Switch sides and watch the shadow. The pattern is made of small planes.",
+              "primitives": "Switch to the top view. The cube looks square and the sphere looks round."
+            },
+            "restore": "Restore"
           },
-          "contacts": "Contacts",
-          "tick": "Tick",
-          "blocked": "The crate has reached the wall. Both have stopped.",
-          "speed": "Speed",
-          "pause": "Pause",
-          "resume": "Resume",
-          "step": "+1 tick",
-          "restart": "Restart"
+          "ecs": {
+            "entities": "Entities",
+            "hint": "Each shape is an entity. Remove one and create another to see its new ID.",
+            "create": "Create",
+            "remove": "Remove last",
+            "ids": "Entity IDs",
+            "empty": "No entities"
+          },
+          "simulation": {
+            "physics": {
+              "hint": "The red robot pushes the crate. Watch the contact count as the crate reaches the wall.",
+              "blocked": "The crate has reached the wall. Both have stopped."
+            },
+            "loop": {
+              "hint": "One tick moves the hand one mark. At normal speed the clock runs at 10 ticks per second."
+            },
+            "arena": {
+              "hint": "Push the crates using WASD, arrow keys or the pad. Esc returns to the controls.",
+              "directions": {
+                "up": "Move up",
+                "down": "Move down",
+                "left": "Move left",
+                "right": "Move right"
+              }
+            },
+            "contacts": "Contacts",
+            "tick": "Tick",
+            "speed": "Speed",
+            "pause": "Pause",
+            "resume": "Resume",
+            "step": "+1 tick",
+            "restart": "Restart"
+          }
         }
       }
     },
@@ -165,106 +279,6 @@
           }
         }
       }
-    }
-  },
-  "settings": {
-    "theme": {
-      "system": "System",
-      "light": "Light",
-      "dark": "Dark"
-    },
-    "scale": {
-      "small": "Small",
-      "default": "Default",
-      "large": "Large"
-    },
-    "toggle": {
-      "on": "On",
-      "off": "Off"
-    },
-    "controls": {
-      "action": "Action",
-      "keyboard": "Keyboard",
-      "mouse": "Mouse",
-      "touch": "Touch",
-      "or": "or",
-      "navigate": "Navigate",
-      "select": "Select",
-      "back": "Back or close",
-      "browse": "Browse modes",
-      "confirm": "Confirm mode",
-      "hover": "Hover over an item",
-      "backButton": "Back arrow or Close button",
-      "wheel": "Scroll",
-      "drag": "drag the card",
-      "hold": "Hold until the card fills up",
-      "tap": "Tap an item",
-      "swipe": "Swipe the card left or right",
-      "holdCard": "Hold the card until it fills up",
-      "keys": {
-        "Enter": "Enter",
-        "Space": "Space",
-        "Escape": "Esc"
-      },
-      "buttons": {
-        "left": "Left button",
-        "middle": "Middle button",
-        "right": "Right button",
-        "back": "Back button",
-        "forward": "Forward button"
-      }
-    }
-  },
-  "game": {
-    "modes": {
-      "single-hit": {
-        "title": "DUEL",
-        "description": "One hit — one life"
-      },
-      "health": {
-        "title": "COMBAT",
-        "description": "Fight until your health runs out"
-      },
-      "survival": {
-        "title": "SURVIVAL",
-        "description": "Survive as long as you can",
-        "locked": {
-          "title": "Mode unavailable",
-          "description": "This mode is still in development"
-        }
-      }
-    },
-    "format": {
-      "playerCount": {
-        "one": "{count} player",
-        "few": "{count} players",
-        "many": "{count} players",
-        "other": "{count} players"
-      },
-      "players": {
-        "1v1": "1 VS 1",
-        "2v2": "2 VS 2"
-      },
-      "rounds": {
-        "one": "{count} round",
-        "few": "{count} rounds",
-        "many": "{count} rounds",
-        "other": "{count} rounds"
-      }
-    }
-  },
-  "connectionTypes": {
-    "BLUETOOTH": {
-      "title": "Bluetooth",
-      "description": "Nearby player"
-    },
-    "LAN": {
-      "title": "Local network",
-      "description": "Same Wi-Fi network"
-    },
-    "ONLINE": {
-      "title": "Online",
-      "description": "Play online"
     }
   }
 }

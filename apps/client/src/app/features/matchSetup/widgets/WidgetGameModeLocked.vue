@@ -8,22 +8,25 @@ import AppTitle from '@/app/shared/components/elements/typography/AppTitle.vue';
 
 export interface PropsWidgetGameModeLocked {
   mode: iGameMode;
-  localeMode?: Locale['game']['modes'][iGameMode['key']];
+  localeMode: Locale['game']['modes'][iGameMode['key']];
 }
 
 const props = defineProps<PropsWidgetGameModeLocked>();
 
-const lockedTitle = computed(() => props.localeMode?.locked?.title ?? '');
-const lockedDescription = computed(() => props.localeMode?.locked?.description ?? '');
+const locked = computed(() => {
+  if (!props.localeMode.locked) throw new Error(`Missing locked mode text: ${props.mode.key}`);
+
+  return props.localeMode.locked;
+});
 </script>
 
 <template>
   <AppFlex class="widget-game-mode-locked" direction="column" align="center" justify="center" width="100%" :gap="4" role="status">
-    <AppTitle :text="lockedTitle" tag="h3" color="error-text" font-size="xl" font-weight="medium" />
+    <AppTitle :text="locked.title" tag="h3" color="error-text" font-size="xl" font-weight="medium" />
 
     <AppText
       class="widget-game-mode-locked__description"
-      :text="lockedDescription"
+      :text="locked.description"
       color="text-secondary"
       font-size="md"
       font-weight="medium"

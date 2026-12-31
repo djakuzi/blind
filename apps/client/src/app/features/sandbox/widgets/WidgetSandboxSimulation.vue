@@ -4,6 +4,7 @@ import AppFlex from '@/app/shared/components/atoms/block/AppFlex.vue';
 import AppText from '@/app/shared/components/elements/typography/AppText.vue';
 import AppButton from '@/app/shared/components/ui/button/AppButton.vue';
 import AppSegmentedControl from '@/app/shared/components/ui/control/AppSegmentedControl.vue';
+import type { LocaleSandboxUi } from '@/app/shared/types/locale/views/sandbox';
 import UiArenaControls from '../controls/UiArenaControls.vue';
 import { useSandboxLoop } from '../composables/useSandboxLoop';
 import { createDial, createDialCamera } from '../examples/loop/dial';
@@ -13,6 +14,7 @@ import { getSandboxPalette } from '../stage/palette';
 import type { PropsSandboxExample } from '../stage/stage.types';
 
 interface PropsWidgetSandboxSimulation extends PropsSandboxExample {
+  ui: LocaleSandboxUi['simulation'];
   mode: 'physics' | 'arena' | 'loop';
 }
 
@@ -59,9 +61,9 @@ function handleReset() {
 </script>
 
 <template>
-  <AppText :text="ui.hints[mode]" />
+  <AppText :text="ui[mode].hint" />
   <AppFlex v-if="mode === 'arena'" justify="center">
-    <UiArenaControls :labels="ui.directions" @move="handleMove" />
+    <UiArenaControls :labels="ui.arena.directions" @move="handleMove" />
   </AppFlex>
   <AppFlex v-if="mode !== 'loop'" align="center" justify="between" aria-live="polite">
     <AppText :text="ui.contacts" color="text-secondary" />
@@ -71,7 +73,7 @@ function handleReset() {
     <AppText :text="ui.tick" color="text-secondary" />
     <AppText :text="String(tick)" font-size="xl" line-height="tight" font-weight="bold" />
   </AppFlex>
-  <AppText v-if="finished" :text="ui.blocked" color="text-secondary" role="status" />
+  <AppText v-if="finished" :text="ui.physics.blocked" color="text-secondary" role="status" />
   <template v-else>
     <AppText :text="ui.speed" color="text-secondary" />
     <AppSegmentedControl v-model="speed" :options="SPEEDS" :aria-label="ui.speed" width="100%" />
