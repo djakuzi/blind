@@ -198,8 +198,8 @@ async function handleLanguageChange(code: string) {
   scrollbar-gutter: stable;
 }
 
-.view-settings__panel {
-  flex: 0 1 75rem;
+.view-settings > .view-settings__panel {
+  height: 75rem;
   min-height: 0;
   margin-inline: auto;
 }
