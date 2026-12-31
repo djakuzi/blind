@@ -201,6 +201,7 @@ async function handleLanguageChange(code: string) {
 .view-settings > .view-settings__panel {
   height: 75rem;
   min-height: 0;
+  max-height: 100%;
   margin-inline: auto;
 }
 
