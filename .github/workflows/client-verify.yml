@@ -27,10 +27,16 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: apps/client/package-lock.json
+          cache-dependency-path: |
+            apps/client/package-lock.json
+            engine/package-lock.json
 
       - name: Verify client documentation versions
         run: npm run app:generate:docs-versions -- --check
+
+      - name: Install Engine dependencies
+        working-directory: engine
+        run: npm ci
 
       - name: Install client dependencies
         run: npm ci
