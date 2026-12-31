@@ -1,9 +1,5 @@
 import { onScopeDispose, ref } from 'vue';
-import { PlatformRuntime, ToolView } from '@/core/platform';
-
-export function canShowFullscreenSetting() {
-  return PlatformRuntime.isWeb() && ToolView.canFullscreen();
-}
+import { ToolView } from '@/core/platform';
 
 export function useFullscreen() {
   const isFullscreen = ref(false);
