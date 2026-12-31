@@ -11,10 +11,11 @@ test('package exports only supported entry points', () => {
   assert.sameMembers(Object.keys(engine.physics.collision), ['bounds', 'broadPhase', 'filtering', 'narrowPhase', 'ccd']);
 });
 
-// Проверяет: отдельный вход Render → доступны описания, сцена и камеры.
-test('render entry exposes descriptions, scene and cameras', () => {
+// Проверяет: отдельный вход Render → доступны описания, сцена, камеры и создание рендерера.
+test('render entry exposes descriptions, scene, cameras and renderer creation', () => {
   assert.sameMembers(Object.keys(renderEntry), ['render']);
-  assert.sameMembers(Object.keys(renderEntry.render), ['geometry', 'materials', 'objects', 'scene', 'camera']);
+  assert.sameMembers(Object.keys(renderEntry.render), ['geometry', 'materials', 'objects', 'scene', 'camera', 'create']);
+  assert.isFunction(renderEntry.render.create);
   assert.sameMembers(Object.keys(renderEntry.render.geometry), ['Box', 'Sphere', 'Plane']);
   assert.sameMembers(Object.keys(renderEntry.render.materials), ['Basic']);
   assert.sameMembers(Object.keys(renderEntry.render.materials.Basic), ['create']);

@@ -3,8 +3,9 @@ import { materials } from './materials/materials';
 import { objects } from './objects/objects';
 import { scene } from './scene/scene';
 import { camera } from './camera/camera';
+import { createRenderer } from './renderer/renderer';
 
-export const render = { geometry, materials, objects, scene, camera };
+export const render = { geometry, materials, objects, scene, camera, create: createRenderer };
 
 export type {
   iBoxGeometry,
@@ -25,3 +26,4 @@ export type {
   iOrthographicCameraOptions,
   tRenderCamera,
 } from './camera/camera';
+export type { iRenderer, iRendererOptions, iRenderFrame } from './renderer/renderer.types';

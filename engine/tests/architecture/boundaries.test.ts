@@ -12,6 +12,7 @@ const areas: Record<string, Record<string, readonly string[]>> = {
     objects: ['geometry', 'materials', 'helpers'],
     scene: ['objects'],
     camera: ['helpers'],
+    renderer: ['geometry', 'materials', 'objects', 'camera'],
   },
   physics: {
     geometry: [],
