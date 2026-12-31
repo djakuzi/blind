@@ -44,5 +44,4 @@ const create = (): iSimulation => {
 
 export const simulation = { create };
 
-export type { iSimulation } from './simulation.types';
-export type { iContactPair, iCollisionEvent } from './events/events.types';
+export type * from './simulation.types';

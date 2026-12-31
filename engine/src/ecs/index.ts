@@ -6,8 +6,8 @@ export const ecs = {
   createWorld,
 };
 
-export type { iComponent, iComponentKey } from './storage/component/component.types';
-export type { tEntityId } from './storage/entity/entity.types';
-export type { iQuery } from './query/query.types';
-export type { iSystemContext, tSystem } from './system/system.types';
-export type { iWorld } from './world/world.types';
+export type * from './storage/component/component.types';
+export type * from './storage/entity/entity.types';
+export type * from './query/query.types';
+export type * from './system/system.types';
+export type * from './world/world.types';

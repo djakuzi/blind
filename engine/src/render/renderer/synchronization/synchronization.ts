@@ -1,6 +1,6 @@
 import { Mesh, Scene } from 'three';
 import { resolveObject } from '../../objects/objects';
-import type { tRenderObject } from '../../objects/objects';
+import type { tRenderObject } from '../../objects/objects.types';
 import { createResources } from '../resources/resources';
 
 export const createSynchronization = () => {

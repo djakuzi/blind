@@ -1,5 +1,5 @@
 import { resolveObject } from '../objects/objects';
-import type { tRenderObject } from '../objects/objects';
+import type { tRenderObject } from '../objects/objects.types';
 import type { iScene } from './scene.types';
 
 const create = (): iScene => {
@@ -53,5 +53,3 @@ const create = (): iScene => {
 };
 
 export const scene = { create };
-
-export type { iScene } from './scene.types';

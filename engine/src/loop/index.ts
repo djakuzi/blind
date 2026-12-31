@@ -4,6 +4,6 @@ export const loop = {
   createLoop,
 };
 
-export type { tLoopState } from './lifecycle/lifecycle.types';
-export type { iLoop, iLoopOptions } from './runtime/runtime.types';
-export type { tLoopTick } from './tick/tick.types';
+export type * from './lifecycle/lifecycle.types';
+export type * from './runtime/runtime.types';
+export type * from './tick/tick.types';

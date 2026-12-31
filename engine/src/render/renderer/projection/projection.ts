@@ -1,5 +1,5 @@
 import { OrthographicCamera, PerspectiveCamera } from 'three';
-import type { tRenderCamera } from '../../camera/camera';
+import type { tRenderCamera } from '../../camera/camera.types';
 
 const DEGREES_PER_RADIAN = 180 / Math.PI;
 

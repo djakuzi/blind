@@ -1,4 +1,4 @@
-import type { tRenderObject } from '../objects/objects';
+import type { tRenderObject } from '../objects/objects.types';
 
 export interface iScene {
   /** Returns false if the ID is already present. */

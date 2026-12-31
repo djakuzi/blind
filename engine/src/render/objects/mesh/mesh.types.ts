@@ -1,6 +1,6 @@
 import type { iVector3 } from '#math';
-import type { tRenderGeometry } from '../../geometry/geometry';
-import type { tRenderMaterial } from '../../materials/materials';
+import type { tRenderGeometry } from '../../geometry/geometry.types';
+import type { tRenderMaterial } from '../../materials/materials.types';
 
 export interface iMeshOptions {
   readonly id: number;

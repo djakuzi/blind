@@ -1,7 +1,7 @@
 import { BoxGeometry, MeshBasicMaterial, PlaneGeometry, SphereGeometry } from 'three';
 import type { BufferGeometry } from 'three';
-import type { tRenderGeometry } from '../../geometry/geometry';
-import type { tRenderMaterial } from '../../materials/materials';
+import type { tRenderGeometry } from '../../geometry/geometry.types';
+import type { tRenderMaterial } from '../../materials/materials.types';
 import { createResourceCache } from './helpers/cache';
 
 const getGeometryKey = (value: tRenderGeometry): string => {

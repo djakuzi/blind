@@ -1,5 +1,5 @@
-import type { tRenderCamera } from '../camera/camera';
-import type { tRenderObject } from '../objects/objects';
+import type { tRenderCamera } from '../camera/camera.types';
+import type { tRenderObject } from '../objects/objects.types';
 
 export interface iRendererOptions {
   readonly canvas: HTMLCanvasElement;
