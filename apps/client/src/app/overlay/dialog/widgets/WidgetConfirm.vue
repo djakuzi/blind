@@ -39,23 +39,32 @@ function handleOpenChange(value: boolean) {
     :aria-label="title"
     :aria-describedby="description ? descriptionId : undefined"
     :close-on-backdrop="false"
-    width="auto"
+    max-width="60rem"
+    :options-header="{ paddingX: 8, paddingY: 6 }"
+    :options-body="{ paddingX: 8, paddingY: 6 }"
     @update:model-value="handleOpenChange"
   >
     <template #header>
-      <AppTitle :text="title" tag="h2" font-size="3xl" />
+      <AppTitle class="widget-confirm__title" :text="title" tag="h2" font-size="xl" color="text-primary" />
     </template>
 
-    <AppFlex direction="column" align="center" :gap="5">
-      <AppText v-if="description" :id="descriptionId" class="widget-confirm__description" :text="description" />
+    <AppFlex direction="column" align="center" :gap="12">
+      <AppText
+        v-if="description"
+        :id="descriptionId"
+        class="widget-confirm__description"
+        :text="description"
+        font-size="lg"
+        color="text-secondary"
+      />
 
-      <AppFlex class="widget-confirm__actions" align="center" justify="center" wrap="wrap" width="100%" :gap="3">
+      <AppFlex width="100%" :gap="6">
         <AppButton
           v-if="noText !== undefined"
           :key="`no-${id}`"
           class="widget-confirm__button"
           variant="secondary"
-          width="auto"
+          size="small"
           :options-text="{ text: noText }"
           @click="handleSelect('no')"
         />
@@ -63,7 +72,7 @@ function handleOpenChange(value: boolean) {
           v-if="yesText !== undefined"
           :key="`yes-${id}`"
           class="widget-confirm__button"
-          width="auto"
+          size="small"
           :options-text="{ text: yesText }"
           @click="handleSelect('yes')"
         />
@@ -73,18 +82,20 @@ function handleOpenChange(value: boolean) {
 </template>
 
 <style scoped>
+.widget-confirm__title {
+  letter-spacing: var(--app-letter-spacing-wide);
+}
+
+.widget-confirm__title,
 .widget-confirm__description {
   text-align: center;
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
-.widget-confirm__actions {
-  min-width: 0;
-}
-
 .widget-confirm__button {
-  flex: 0 0 auto;
-  max-width: 100%;
+  flex: 1 1 0;
+  height: auto;
 }
 
 .widget-confirm__button :deep(.app-button__text) {
