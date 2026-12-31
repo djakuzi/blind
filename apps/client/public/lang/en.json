@@ -131,17 +131,23 @@
       "index": {
         "ui": {
           "reset": "Reset",
-          "interface": "Interface",
-          "theme": "Theme",
-          "scale": "Size",
-          "sound": "Sound",
-          "soundSaveError": "Your sound setting may not be saved after restarting the app.",
-          "screen": "Screen",
-          "fullscreen": "Fullscreen",
-          "fullscreenError": "Could not switch fullscreen mode.",
-          "language": "Language",
           "accessibilityLabel": "Settings",
-          "changeLanguage": "Change language"
+          "interface": {
+            "title": "Interface",
+            "theme": "Theme",
+            "scale": "Size",
+            "language": "Language",
+            "changeLanguage": "Change language"
+          },
+          "sound": {
+            "title": "Sound",
+            "saveError": "Your sound setting may not be saved after restarting the app."
+          },
+          "screen": {
+            "title": "Screen",
+            "fullscreen": "Fullscreen",
+            "fullscreenError": "Could not switch fullscreen mode."
+          }
         },
         "modals": {
           "reset": {

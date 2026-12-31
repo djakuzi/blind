@@ -131,17 +131,23 @@
       "index": {
         "ui": {
           "reset": "Сбросить",
-          "interface": "Интерфейс",
-          "theme": "Тема",
-          "scale": "Размер",
-          "sound": "Звук",
-          "soundSaveError": "Настройка звука могла не сохраниться после перезапуска приложения.",
-          "screen": "Экран",
-          "fullscreen": "Во весь экран",
-          "fullscreenError": "Не удалось переключить полноэкранный режим.",
-          "language": "Язык",
           "accessibilityLabel": "Настройки",
-          "changeLanguage": "Сменить язык"
+          "interface": {
+            "title": "Интерфейс",
+            "theme": "Тема",
+            "scale": "Размер",
+            "language": "Язык",
+            "changeLanguage": "Сменить язык"
+          },
+          "sound": {
+            "title": "Звук",
+            "saveError": "Настройка звука могла не сохраниться после перезапуска приложения."
+          },
+          "screen": {
+            "title": "Экран",
+            "fullscreen": "Во весь экран",
+            "fullscreenError": "Не удалось переключить полноэкранный режим."
+          }
         },
         "modals": {
           "reset": {

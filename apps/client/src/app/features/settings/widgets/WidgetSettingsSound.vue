@@ -7,7 +7,7 @@ export interface PropsWidgetSettingsSound {
   stacked: boolean;
   locale: {
     settings: Pick<Locale['settings'], 'toggle'>;
-    ui: Pick<Locale['views']['settings']['index']['ui'], 'sound' | 'soundSaveError'>;
+    ui: Locale['views']['settings']['index']['ui']['sound'];
   };
 }
 
@@ -27,9 +27,9 @@ async function handleSoundEnabledChange(enabled: boolean) {
   <UiSettingsToggle
     :model-value="soundEnabled"
     :stacked="stacked"
-    :label="locale.ui.sound"
+    :label="locale.ui.title"
     :locale="locale.settings.toggle"
-    :warning="soundSaveError ? locale.ui.soundSaveError : undefined"
+    :warning="soundSaveError ? locale.ui.saveError : undefined"
     :sound="null"
     @update:model-value="handleSoundEnabledChange"
   />

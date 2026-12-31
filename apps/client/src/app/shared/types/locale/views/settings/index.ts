@@ -2,17 +2,23 @@ export interface LocaleViewSettings {
   index: {
     ui: {
       reset: string;
-      interface: string;
-      theme: string;
-      scale: string;
-      sound: string;
-      soundSaveError: string;
-      screen: string;
-      fullscreen: string;
-      fullscreenError: string;
-      language: string;
       accessibilityLabel: string;
-      changeLanguage: string;
+      interface: {
+        title: string;
+        theme: string;
+        scale: string;
+        language: string;
+        changeLanguage: string;
+      };
+      sound: {
+        title: string;
+        saveError: string;
+      };
+      screen: {
+        title: string;
+        fullscreen: string;
+        fullscreenError: string;
+      };
     };
     modals: {
       reset: {

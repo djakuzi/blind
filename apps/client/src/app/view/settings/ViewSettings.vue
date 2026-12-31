@@ -29,9 +29,9 @@ const { languages, currentLanguage, setAppLanguage } = useAppLanguage();
 const { resetSettings } = useSettings();
 const settingsUi = computed(() => locale.value.views.settings.index.ui);
 const sectionOptions = computed(() => [
-  { value: 'interface', label: settingsUi.value.interface },
-  { value: 'sound', label: settingsUi.value.sound },
-  ...(showScreenSection ? [{ value: 'screen', label: settingsUi.value.screen }] : []),
+  { value: 'interface', label: settingsUi.value.interface.title },
+  { value: 'sound', label: settingsUi.value.sound.title },
+  ...(showScreenSection ? [{ value: 'screen', label: settingsUi.value.screen.title }] : []),
 ]);
 const activeSection = computed(() => sectionOptions.value.find(({ value }) => value === route.query.section)?.value ?? 'interface');
 const localeLanguageModal = computed(() => locale.value.views.settings.index.modals.changeLanguage);
@@ -175,7 +175,7 @@ async function handleLanguageChange(code: string) {
             v-if="activeSection === 'interface'"
             v-model:language-picker-open="isLanguagePickerOpen"
             :stacked="isMobileDevice"
-            :locale="{ settings: locale.settings, ui: settingsUi, languageModal: localeLanguageModal }"
+            :locale="{ settings: locale.settings, ui: settingsUi.interface, languageModal: localeLanguageModal }"
             :languages="languages"
             :current-language="currentLanguage"
             @select-language="handleLanguageChange"
@@ -183,9 +183,9 @@ async function handleLanguageChange(code: string) {
           <WidgetSettingsScreen
             v-else-if="activeSection === 'screen'"
             :stacked="isMobileDevice"
-            :locale="{ settings: locale.settings, ui: settingsUi }"
+            :locale="{ settings: locale.settings, ui: settingsUi.screen }"
           />
-          <WidgetSettingsSound v-else :stacked="isMobileDevice" :locale="{ settings: locale.settings, ui: settingsUi }" />
+          <WidgetSettingsSound v-else :stacked="isMobileDevice" :locale="{ settings: locale.settings, ui: settingsUi.sound }" />
         </AppSwapTransition>
       </AppFlex>
     </AppCard>

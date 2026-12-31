@@ -18,7 +18,7 @@ export interface PropsWidgetSettingsInterface {
   stacked: boolean;
   locale: {
     settings: Pick<Locale['settings'], 'theme' | 'scale'>;
-    ui: Pick<Locale['views']['settings']['index']['ui'], 'interface' | 'theme' | 'scale' | 'language' | 'changeLanguage'>;
+    ui: Locale['views']['settings']['index']['ui']['interface'];
     languageModal: Locale['views']['settings']['index']['modals']['changeLanguage'];
   };
   languages: readonly ModelLanguage[];
@@ -117,7 +117,7 @@ async function handleScaleModeChange(value: string) {
     :padding-y="8"
     :options-row="{ direction: stacked ? 'column' : 'row', align: stacked ? 'start' : 'center', gap: 10 }"
     :options-divider="{ color: 'border-default', width: 'thin' }"
-    :accessibility-label="locale.ui.interface"
+    :accessibility-label="locale.ui.title"
   >
     <template #item="{ item }">
       <AppText

@@ -7,7 +7,7 @@ export interface PropsWidgetSettingsScreen {
   stacked: boolean;
   locale: {
     settings: Pick<Locale['settings'], 'toggle'>;
-    ui: Pick<Locale['views']['settings']['index']['ui'], 'fullscreen' | 'fullscreenError'>;
+    ui: Locale['views']['settings']['index']['ui']['screen'];
   };
 }
 
